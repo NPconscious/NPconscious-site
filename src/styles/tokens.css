@@ -7,46 +7,68 @@
 :root {
   color-scheme: light;
 
+  /* Prototype Background & Ink Tokens */
+  --bg: #fbfbf9;                    /* warm off-white base */
+  --grid: rgba(20, 40, 70, 0.07);   /* fine navy grid lines */
+  --ink: #101a33;                   /* headline navy */
+  --text-muted: #4a5568;
+  --brand-green: #2b6b52;
+  --pill-bg: #e3efe8;               /* also used by the orb labels */
+  --lo-glow-1: rgba(70, 130, 255, 0.26);    /* halo behind the orb */
+  --lo-glow-2: rgba(60, 200, 170, 0.10);
+  --lo-under-1: rgba(12, 20, 40, 0.38);    /* dark shadow penumbra under the orb */
+  --lo-under-2: rgba(16, 26, 51, 0.16);
+  --lo-under-core: rgba(8, 14, 28, 0.56);  /* dark floating shadow core */
+
   /* 1. Surface & Canvas Palette */
-  --bg-primary: #FFFFFF;
-  --bg-secondary: #F5F1EA;       /* Warm beige sanctuary canvas */
-  --bg-elevated-soft: #FAF8F4;   /* Light beige nested cards / panels */
-  --bg-sand-soft: #ECE5D8;       /* Warm sand pill tags & subtle fills */
-  --bg-inverse: #161615;         /* Editorial charcoal dark bands */
+  --bg-primary: #ffffff;
+  --bg-nav-scrolled: rgba(255, 255, 255, 0.96);
+  --bg-secondary: var(--pill-bg);   /* Used by active nav pill & subtle tag fills */
+  --bg-elevated-soft: #ffffff;      /* Clean nested cards / panels */
+  --bg-sand-soft: var(--pill-bg);   /* Pill tags & subtle fills */
+  --bg-icon-muted: #f1f5f9;
+  --bg-icon-muted-hover: #e2e8f0;
+  --bg-inverse: #101a33;            /* Deep navy CTA bands */
   --gradient-sanctuary-dark: linear-gradient(
     135deg,
-    #161615 58%,
-    #1E2823 84%,
-    #26231C 100%
+    #101a33 58%,
+    #182b3a 84%,
+    #1b3634 100%
   );
 
   /* 2. Typography Ink Hierarchy (WCAG AA >= 4.5:1) */
-  --text-primary: #141414;
-  --text-secondary: #3B3B38;
-  --text-muted: #5F5D57;
-  --text-inverse: #F5F1EA;
-  --text-inverse-muted: #CFC9BE;
+  --text-primary: var(--ink);
+  --text-secondary: var(--text-muted);
+  --text-inverse: #fbfbf9;
+  --text-inverse-muted: #cbd5e1;
 
   /* 3. Borders */
-  --border-subtle: #E3DDD3;
-  --border-strong: #CFC7BA;
+  --border-subtle: rgba(20, 40, 70, 0.10);
+  --border-strong: rgba(20, 40, 70, 0.20);
 
-  /* 4. Interactive Accents (Charcoal Primary + Soft Sage + Warm Ochre) */
-  --cta-primary: #141414;
-  --cta-primary-hover: #292927;
-  --cta-primary-lip: #000000;
+  /* 4. Interactive Accents */
+  --cta-primary: var(--ink);
+  --cta-primary-fg: #ffffff;
+  --cta-primary-hover: #1e2d4d;
+  --cta-primary-lip: #050a14;
 
-  --accent-sage: #2F6B55;
+  --accent-sage: var(--brand-green);
+  --accent-sage-fg: #ffffff;
   --accent-sage-hover: #245543;
-  --accent-sage-lip: #193D30;
-  --accent-sage-soft: #E7F2EC;
+  --accent-sage-lip: #193d30;
+  --accent-sage-soft: var(--pill-bg);
 
-  --accent-ochre: #9A5B13;
-  --accent-ochre-soft: #F6EBDC;
+  --accent-ochre: #9a5b13;
+  --accent-ochre-soft: #f6ebdc;
 
-  --btn-secondary-bg: #FFFFFF;
-  --btn-secondary-hover: #FAF8F4;
-  --btn-secondary-lip: #D9D2C7;
+  --btn-secondary-bg: #ffffff;
+  --btn-secondary-hover: #f3f6fa;
+  --btn-secondary-lip: rgba(20, 40, 70, 0.20);
+
+  --inverse-btn-bg: #fbfbf9;
+  --inverse-btn-fg: #101a33;
+  --inverse-btn-lip: #cbd5e1;
+  --inverse-border: rgba(255, 255, 255, 0.22);
 
   /* 5. Typography Scale */
   --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
@@ -81,10 +103,10 @@
   --space-section-y: clamp(3.5rem, 6.5vw, 6.25rem);     /* 56px -> 100px */
 
   /* 7. Elevation & Tactile Shadows */
-  --shadow-subtle: 0 1px 3px rgba(20, 20, 20, 0.04);
-  --shadow-pill: 0 4px 10px 0 rgba(20, 20, 20, 0.05);
-  --shadow-card: 0 12px 40px 0 rgba(20, 20, 20, 0.06);
-  --shadow-nav-scrolled: 0 10px 30px -10px rgba(20, 20, 20, 0.09);
+  --shadow-subtle: 0 1px 3px rgba(16, 26, 51, 0.05);
+  --shadow-pill: 0 4px 10px 0 rgba(16, 26, 51, 0.05);
+  --shadow-card: 0 12px 40px 0 rgba(16, 26, 51, 0.07);
+  --shadow-nav-scrolled: 0 10px 30px -10px rgba(16, 26, 51, 0.10);
 
   /* 8. Calm Sanctuary Motion Tokens (GPU-only) */
   --ease-sanctuary: cubic-bezier(0.22, 1, 0.36, 1);
@@ -93,6 +115,142 @@
   --duration-tab: 220ms;
   --duration-nav: 250ms;
   --duration-reveal: 650ms;
+}
+
+/* Dark: explicit choice */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1420;
+  --grid: rgba(255, 255, 255, 0.06);
+  --ink: #eef2fb;
+  --text-muted: #a7b0c4;
+  --brand-green: #7fd1ad;
+  --pill-bg: #1b2a2a;
+  --lo-glow-1: rgba(90, 150, 255, 0.35);
+  --lo-glow-2: rgba(60, 210, 180, 0.14);
+  --lo-under-1: rgba(90, 165, 255, 0.72);
+  --lo-under-2: rgba(55, 215, 185, 0.32);
+  --lo-under-core: rgba(130, 205, 255, 0.42);
+
+  --bg-primary: #161d2e;
+  --bg-nav-scrolled: rgba(22, 29, 46, 0.96);
+  --bg-secondary: var(--pill-bg);
+  --bg-elevated-soft: #1c253a;
+  --bg-sand-soft: var(--pill-bg);
+  --bg-icon-muted: #1e293b;
+  --bg-icon-muted-hover: #293548;
+  --bg-inverse: #141c2c;
+  --gradient-sanctuary-dark: linear-gradient(
+    135deg,
+    #141c2c 55%,
+    #172733 85%,
+    #1b2a2a 100%
+  );
+
+  --text-primary: var(--ink);
+  --text-secondary: var(--text-muted);
+  --text-inverse: #eef2fb;
+  --text-inverse-muted: #a7b0c4;
+
+  --border-subtle: rgba(238, 242, 251, 0.12);
+  --border-strong: rgba(238, 242, 251, 0.24);
+
+  --cta-primary: var(--ink);
+  --cta-primary-fg: #0f1420;
+  --cta-primary-hover: #dce4f5;
+  --cta-primary-lip: #8c98b3;
+
+  --accent-sage: var(--brand-green);
+  --accent-sage-fg: #0f1420;
+  --accent-sage-hover: #69c29c;
+  --accent-sage-lip: #2b6b52;
+  --accent-sage-soft: var(--pill-bg);
+
+  --accent-ochre: #f6c478;
+  --accent-ochre-soft: #2e2416;
+
+  --btn-secondary-bg: #161d2e;
+  --btn-secondary-hover: #1e283e;
+  --btn-secondary-lip: rgba(0, 0, 0, 0.55);
+
+  --inverse-btn-bg: #eef2fb;
+  --inverse-btn-fg: #0f1420;
+  --inverse-btn-lip: #8c98b3;
+  --inverse-border: rgba(238, 242, 251, 0.22);
+
+  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-pill: 0 4px 12px 0 rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 14px 42px 0 rgba(0, 0, 0, 0.45);
+  --shadow-nav-scrolled: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+}
+
+/* Dark: no explicit choice, so follow the device */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f1420;
+    --grid: rgba(255, 255, 255, 0.06);
+    --ink: #eef2fb;
+    --text-muted: #a7b0c4;
+    --brand-green: #7fd1ad;
+    --pill-bg: #1b2a2a;
+    --lo-glow-1: rgba(90, 150, 255, 0.35);
+    --lo-glow-2: rgba(60, 210, 180, 0.14);
+    --lo-under-1: rgba(90, 165, 255, 0.72);
+    --lo-under-2: rgba(55, 215, 185, 0.32);
+    --lo-under-core: rgba(130, 205, 255, 0.42);
+
+    --bg-primary: #161d2e;
+    --bg-nav-scrolled: rgba(22, 29, 46, 0.96);
+    --bg-secondary: var(--pill-bg);
+    --bg-elevated-soft: #1c253a;
+    --bg-sand-soft: var(--pill-bg);
+    --bg-icon-muted: #1e293b;
+    --bg-icon-muted-hover: #293548;
+    --bg-inverse: #141c2c;
+    --gradient-sanctuary-dark: linear-gradient(
+      135deg,
+      #141c2c 55%,
+      #172733 85%,
+      #1b2a2a 100%
+    );
+
+    --text-primary: var(--ink);
+    --text-secondary: var(--text-muted);
+    --text-inverse: #eef2fb;
+    --text-inverse-muted: #a7b0c4;
+
+    --border-subtle: rgba(238, 242, 251, 0.12);
+    --border-strong: rgba(238, 242, 251, 0.24);
+
+    --cta-primary: var(--ink);
+    --cta-primary-fg: #0f1420;
+    --cta-primary-hover: #dce4f5;
+    --cta-primary-lip: #8c98b3;
+
+    --accent-sage: var(--brand-green);
+    --accent-sage-fg: #0f1420;
+    --accent-sage-hover: #69c29c;
+    --accent-sage-lip: #2b6b52;
+    --accent-sage-soft: var(--pill-bg);
+
+    --accent-ochre: #f6c478;
+    --accent-ochre-soft: #2e2416;
+
+    --btn-secondary-bg: #161d2e;
+    --btn-secondary-hover: #1e283e;
+    --btn-secondary-lip: rgba(0, 0, 0, 0.55);
+
+    --inverse-btn-bg: #eef2fb;
+    --inverse-btn-fg: #0f1420;
+    --inverse-btn-lip: #8c98b3;
+    --inverse-border: rgba(238, 242, 251, 0.22);
+
+    --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow-pill: 0 4px 12px 0 rgba(0, 0, 0, 0.35);
+    --shadow-card: 0 14px 42px 0 rgba(0, 0, 0, 0.45);
+    --shadow-nav-scrolled: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -10,7 +10,8 @@
   },
   "dependencies": {
     "astro": "^6.4.3",
-    "motion": "^14.14.0"
+    "motion": "^14.14.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.0",

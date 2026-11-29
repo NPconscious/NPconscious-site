@@ -1,0 +1,159 @@
+---
+/**
+ * LiquidOrb.astro  —  NPconscious hero visual
+ * ------------------------------------------------------------------
+ * A transparent WebGL liquid orb. Click / tap / Enter toggles between
+ *   • one living orb, and
+ *   • three droplets (Maths + - % /  ·  Coding </>  ·  Career Guidance $)
+ * The liquid is a real metaball fission (stretch → neck → pinch-off), not a fade.
+ *
+ * Requirements:  npm i three
+ * Usage:         <LiquidOrb />   (drop it into the right column of the hero)
+ *
+ * Background-agnostic: the canvas is transparent, so it works on beige,
+ * white or anything else. Only the soft glow + label pills are tinted; they
+ * read CSS variables (see :root defaults in <style>) so they can follow your tokens.
+ */
+const {
+  labels = ['Maths', 'Coding', 'Career Guidance'],
+  hint = true,
+  maxWidth = '560px',
+} = Astro.props;
+---
+
+<div class="lo-root" data-liquid-orb style={`--lo-max:${maxWidth}`}>
+  <div
+    class="lo-stage"
+    role="button"
+    tabindex="0"
+    aria-pressed="false"
+    aria-label="Unfold the orb into Maths, Coding and Career Guidance"
+  >
+    <div class="lo-glow" aria-hidden="true"></div>
+    <div class="lo-shadow" aria-hidden="true"></div>
+    {labels.map((l, i) => <span class="lo-label" data-i={i} aria-hidden="true">{l}</span>)}
+  </div>
+  {hint && (
+    <p class="lo-hint" data-open="Click again to gather them back" data-closed="Click the orb to unfold">
+      Click the orb to unfold
+    </p>
+  )}
+</div>
+
+<style>
+  .lo-root {
+    --lo-label-bg: var(--pill-bg, #e3efe8);
+    --lo-label-fg: var(--brand-green, #2b6b52);
+    --lo-hint-fg: var(--text-muted, #5b6472);
+    width: 100%;
+    max-width: var(--lo-max, 560px);
+    margin-inline: auto;
+    text-align: center;
+  }
+  .lo-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    cursor: pointer;
+    outline: none;
+    touch-action: pan-y;           /* vertical page scroll still works on touch */
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lo-stage:focus-visible { outline: 2px solid var(--lo-label-fg); outline-offset: 6px; border-radius: 24px; }
+  .lo-glow {
+    position: absolute; inset: 6%; border-radius: 50%; pointer-events: none; filter: blur(14px);
+    background: radial-gradient(closest-side, var(--lo-glow-1, rgba(70,130,255,.26)), var(--lo-glow-2, rgba(60,200,170,.10)) 55%, transparent 75%);
+  }
+  .lo-stage :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* Floating: the orb bobs gently while a soft glow + shadow below breathes in sync */
+  .lo-shadow {
+    position: absolute; left: 50%; top: 84%; width: 56%; height: 11%; translate: -50% 0;
+    pointer-events: none;
+    animation: lo-shadow 6s ease-in-out infinite;
+    transition: top .9s ease, width .9s ease;
+  }
+  .lo-shadow::before {
+    content: ''; position: absolute; inset: 0; border-radius: 50%; filter: blur(11px);
+    background: radial-gradient(closest-side, var(--lo-under-1, rgba(12,20,40,.38)), var(--lo-under-2, rgba(16,26,51,.16)) 60%, transparent 100%);
+  }
+  .lo-shadow::after {
+    content: ''; position: absolute; inset: 14% 14%; border-radius: 50%; filter: blur(5px);
+    background: radial-gradient(closest-side, var(--lo-under-core, rgba(8,14,28,.56)), transparent 92%);
+  }
+  .lo-stage[aria-pressed="true"] .lo-shadow { top: 90%; width: 64%; }
+  .lo-stage :global(canvas), .lo-label { animation: lo-float 6s ease-in-out infinite; }
+  @keyframes lo-float  { 0%, 100% { translate: 0 -7px; } 50% { translate: 0 7px; } }
+  @keyframes lo-shadow { 0%, 100% { scale: .84; opacity: .72; } 50% { scale: 1.04; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .lo-shadow, .lo-stage :global(canvas), .lo-label { animation: none; }
+  }
+  .lo-label {
+    position: absolute; transform: translate(-50%, 0); opacity: 0; pointer-events: none; white-space: nowrap;
+    background: var(--lo-label-bg); color: var(--lo-label-fg);
+    padding: 6px 13px; border-radius: 99px; font-size: 13px; font-weight: 600;
+  }
+  .lo-hint { margin: 26px 0 0; font-size: 13px; color: var(--lo-hint-fg); }
+  /* WebGL unavailable: static soft orb, no interaction */
+  .lo-stage.lo-fallback { cursor: default; }
+  .lo-stage.lo-fallback::after {
+    content: ''; position: absolute; inset: 19%; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #bfe0ff, #4d9ef7 40%, #1238b8 85%);
+  }
+  .lo-stage.lo-fallback .lo-label { display: none; }
+</style>
+
+<script>
+  // @ts-nocheck
+  const cleanups = [];
+  let swapGen = 0;
+
+  function scheduleOrbMount(fn) {
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(fn, { timeout: 200 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(fn, 0);
+    return () => window.clearTimeout(id);
+  }
+
+  function init() {
+    const roots = Array.from(document.querySelectorAll('[data-liquid-orb]')).filter(
+      (root) => !root.dataset.loReady
+    );
+    if (roots.length === 0) return;
+
+    roots.forEach((root) => {
+      root.dataset.loReady = 'pending';
+    });
+
+    const gen = ++swapGen;
+    let mounted = false;
+    const cancelSchedule = scheduleOrbMount(() => {
+      if (gen !== swapGen) return;
+      import('../scripts/liquid-orb').then(({ mountLiquidOrb }) => {
+        if (gen !== swapGen) return;
+        mounted = true;
+        roots.forEach((root) => {
+          if (!document.body.contains(root) || root.dataset.loReady === '1') return;
+          root.dataset.loReady = '1';
+          cleanups.push(mountLiquidOrb(root));
+        });
+      });
+    });
+    cleanups.push(() => {
+      cancelSchedule();
+      if (!mounted) {
+        roots.forEach((root) => {
+          if (root.dataset.loReady === 'pending') delete root.dataset.loReady;
+        });
+      }
+    });
+  }
+
+  init();
+  document.addEventListener('astro:before-swap', () => {
+    swapGen++;
+    cleanups.splice(0).forEach((fn) => fn());
+  });
+  document.addEventListener('astro:page-load', init); // re-mounts after view-transition navigations
+</script>
