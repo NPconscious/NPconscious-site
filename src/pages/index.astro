@@ -1,5 +1,6 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+import Hero from "../components/Hero.astro";
 import SanctuaryCta from "../components/SanctuaryCta.astro";
 import ComputerScienceSection from "../components/ComputerScienceSection.astro";
 
@@ -35,170 +36,145 @@ const carouselSlides = [
   title="A Sanctuary for Young Minds"
   description="NPconscious is a student-friendly sanctuary for young minds offering Mathematics, Computer Science, and free Career Guidance, listening first to help every learner find their right next step."
 >
-  <!-- Band 1: Umbrella Identity Hero (Warm Beige Canvas) -->
-  <section class="surface-beige px-5 pt-14 pb-16 sm:pt-20 sm:pb-24 lg:px-8 lg:min-h-[calc(100svh_-_71px)] lg:flex lg:items-center">
-    <div class="container-nav">
-      <div class="mx-auto max-w-3xl text-center space-y-7">
-        <h1 class="display-h1 text-[var(--text-primary)]" data-hero-reveal>
-          NPconscious —<br class="hidden sm:inline" />
-          A Sanctuary for Young Minds
-        </h1>
+  <!-- Module 1: Restructured Hero Section -->
+  <Hero />
 
-        <p
-          class="mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-[var(--text-secondary)]"
-          data-hero-reveal
-        >
-          We listen first, understand what each student needs, and support them through
-          <strong class="font-semibold text-[var(--text-primary)]">Mathematics</strong>,
-          <strong class="font-semibold text-[var(--text-primary)]">Computer Science</strong>, and
-          <strong class="font-semibold text-[var(--text-primary)]">free Career Guidance</strong> without pressure or rigid tracks.
-        </p>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-1" data-hero-reveal>
-          <a href="/admission" class="btn-pill-primary w-full sm:w-auto">
-            <span>Talk to Us — Free First Step</span>
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </a>
-          <a href="#not-sure-yet" class="btn-pill-secondary w-full sm:w-auto">
-            <span>Not sure yet? Start here</span>
-            <svg class="h-4 w-4 text-[var(--text-muted)]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-            </svg>
-          </a>
-        </div>
-
-        <dl
-          class="mx-auto mt-10 grid max-w-2xl grid-cols-1 gap-4 border-t border-[var(--border-subtle)] pt-7 text-left sm:grid-cols-2 sm:gap-8 sm:text-center"
-          data-hero-reveal
-        >
-          <div>
-            <dt class="text-sm font-semibold text-[var(--text-primary)]">1-on-1 &amp; Small Groups</dt>
-            <dd class="mt-1 text-xs text-[var(--text-muted)]">Across CBSE, ICSE, IGCSE, IB &amp; B.Tech</dd>
-          </div>
-          <div>
-            <dt class="text-sm font-semibold text-[var(--accent-sage)]">Free Career Counselling</dt>
-            <dd class="mt-1 text-xs text-[var(--text-muted)]">Zero charges for career guidance</dd>
-          </div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- Band 2: Three Clear Offerings (Alternating 2-Column Visual Split Rows) -->
-  <section id="offerings" class="surface-white section-pad scroll-mt-24 border-y border-[var(--border-subtle)]">
+  <!-- Band 2: Offerings (Alternating 2-Column Visual Split Rows) -->
+  <section id="offerings" class="surface-white section-pad !pt-2 sm:!pt-6 lg:!pt-[76px] scroll-mt-24">
     <div class="container-feature">
-      <div class="max-w-2xl space-y-3 pb-10 sm:pb-14 border-b border-[var(--border-subtle)]" data-reveal>
-        <h2 class="section-h2">Three Clear Ways We Support Students</h2>
-        <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-          Every learner enters with different questions. Explore the offering that fits where you are right now.
-        </p>
-      </div>
-
       <!-- Row 1: Mathematics (Visual Left, Copy Right) -->
-      <div class="grid gap-10 py-14 sm:py-20 lg:grid-cols-12 lg:items-center lg:gap-16 border-b border-[var(--border-subtle)]">
-        <div class="lg:col-span-6" data-reveal>
-          <div class="rounded-[28px] border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-6 sm:p-8">
-            <div class="rounded-2xl border border-[var(--border-subtle)] bg-white p-5 sm:p-6 shadow-[var(--shadow-subtle)] space-y-4">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                  Visual Intuition Preview
-                </span>
-                <div class="inline-flex rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated-soft)] p-0.5 text-[11px] font-semibold" role="tablist" aria-label="Square identity explanation mode">
-                  <button
-                    type="button"
-                    id="math-preview-visual-btn"
-                    role="tab"
-                    aria-selected="true"
-                    class="rounded-full bg-white px-3 py-1 text-[var(--text-primary)] shadow-[var(--shadow-subtle)] cursor-pointer transition"
-                  >
-                    See It
-                  </button>
-                  <button
-                    type="button"
-                    id="math-preview-rule-btn"
-                    role="tab"
-                    aria-selected="false"
-                    class="rounded-full px-3 py-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer transition"
-                  >
-                    Memorize
-                  </button>
-                </div>
+      <div class="offering-row">
+        <div class="offering-panel-col min-w-0" data-reveal>
+          <div class="offer-panel offer-panel--liquid offer-panel--maths gap-4">
+            <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+              <defs>
+                <filter id="maths-lens-displace" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.006 0.008" numOctaves="1" seed="7" result="noise" />
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
+              </defs>
+            </svg>
+            <div class="lens" aria-hidden="true"></div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="offering-panel-label">
+                Visual Intuition Preview
+              </span>
+              <div
+                class="inline-flex rounded-full bg-[var(--offer-track-bg)] p-1 text-xs font-semibold"
+                role="tablist"
+                aria-label="Square identity explanation mode"
+              >
+                <button
+                  type="button"
+                  id="math-preview-visual-btn"
+                  role="tab"
+                  aria-selected="true"
+                  class="min-h-[44px] rounded-full bg-[var(--offer-active-seg-bg)] px-3.5 py-1 text-[var(--text-primary)] shadow-[var(--offer-tile-shadow)] cursor-pointer transition"
+                >
+                  See It
+                </button>
+                <button
+                  type="button"
+                  id="math-preview-rule-btn"
+                  role="tab"
+                  aria-selected="false"
+                  class="min-h-[44px] rounded-full px-3.5 py-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer transition"
+                >
+                  Memorize
+                </button>
               </div>
+            </div>
 
-              <p class="text-base font-semibold text-[var(--text-primary)]">
-                Why does <span class="font-mono bg-[var(--bg-sand-soft)] px-1.5 py-0.5 rounded">(a + b)² = a² + 2ab + b²</span>?
-              </p>
+            <p class="text-base font-semibold text-[var(--text-primary)] leading-snug">
+              Why does <span class="inline-block font-mono text-[12px] sm:text-[15px] rounded-lg bg-[var(--offer-eq-bg)] px-2 py-0.5 shadow-[var(--offer-tile-shadow)]">(a + b)² = a² + 2ab + b²</span>?
+            </p>
 
+            <!-- Tab Panels (grid-stacked for stable height across tab switches) -->
+            <div class="math-tab-panels">
               <!-- Visual Geometric Proof -->
-              <div id="math-preview-visual" class="grid grid-cols-12 gap-4 items-center pt-1">
-                <div class="col-span-5">
-                  <svg viewBox="0 0 120 120" class="w-full max-w-[140px] mx-auto" role="img" aria-label="Geometric area model of (a + b) squared showing a squared, two a-b rectangles, and b squared">
+              <div id="math-preview-visual" role="tabpanel" aria-labelledby="math-preview-visual-btn" class="math-tab-panel math-tab-panel--active mx-auto grid w-full max-w-[420px] grid-cols-1 sm:grid-cols-[minmax(116px,140px)_minmax(0,1fr)] items-center gap-4 sm:gap-6">
+                <div class="mx-auto sm:mx-0">
+                  <svg viewBox="0 0 120 120" class="block w-full max-w-[140px]" role="img" aria-label="Geometric area model of (a + b) squared showing a squared, two a-b rectangles, and b squared">
                     <!-- a^2 -->
-                    <rect x="4" y="4" width="72" height="72" rx="6" fill="#ECE5D8" stroke="#CFC7BA" stroke-width="1.5" />
-                    <text x="40" y="45" text-anchor="middle" font-size="14" font-weight="600" fill="#141414">a²</text>
+                    <rect x="4" y="4" width="72" height="72" rx="8" fill="var(--offer-a2-bg)" />
+                    <text x="40" y="45" text-anchor="middle" font-size="14" font-weight="600" fill="var(--offer-a2-ink)">a²</text>
                     <!-- a*b right -->
-                    <rect x="80" y="4" width="36" height="72" rx="6" fill="#E7F2EC" stroke="#B7D6C6" stroke-width="1.5" />
-                    <text x="98" y="44" text-anchor="middle" font-size="12" font-weight="600" fill="#2F6B55">ab</text>
+                    <rect x="80" y="4" width="36" height="72" rx="8" fill="var(--offer-ab-tile-bg)" />
+                    <text x="98" y="44" text-anchor="middle" font-size="12" font-weight="600" fill="var(--offer-ab-ink)">ab</text>
                     <!-- a*b bottom -->
-                    <rect x="4" y="80" width="72" height="36" rx="6" fill="#E7F2EC" stroke="#B7D6C6" stroke-width="1.5" />
-                    <text x="40" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="#2F6B55">ab</text>
+                    <rect x="4" y="80" width="72" height="36" rx="8" fill="var(--offer-ab-tile-bg)" />
+                    <text x="40" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="var(--offer-ab-ink)">ab</text>
                     <!-- b^2 -->
-                    <rect x="80" y="80" width="36" height="36" rx="6" fill="#F6EBDC" stroke="#DFC5A0" stroke-width="1.5" />
-                    <text x="98" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="#9A5B13">b²</text>
+                    <rect x="80" y="80" width="36" height="36" rx="8" fill="var(--offer-ochre-tile-bg)" />
+                    <text x="98" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="var(--offer-b2-ink)">b²</text>
                   </svg>
                 </div>
-                <div class="col-span-7 space-y-2">
-                  <p class="text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
-                    Split a square of side <span class="font-mono font-semibold text-[var(--text-primary)]">(a + b)</span>. Four pieces appear naturally—so you never forget the middle <span class="font-mono font-semibold text-[var(--accent-sage)]">2ab</span>.
-                  </p>
-                  <p class="text-[11px] font-medium text-[var(--accent-sage)]">
+                <div class="space-y-2.5 text-left">
+                  <ul class="space-y-2 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-[7px] sm:mt-2 h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)] shrink-0" aria-hidden="true"></span>
+                      <span>Split a square of side <span class="font-mono font-semibold text-[var(--text-primary)]">(a + b)</span>.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-[7px] sm:mt-2 h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)] shrink-0" aria-hidden="true"></span>
+                      <span>Four pieces appear naturally—so you never forget the middle <span class="font-mono font-semibold text-[var(--accent-sage)]">2ab</span>.</span>
+                    </li>
+                  </ul>
+                  <p class="text-xs font-medium text-[var(--accent-sage)]">
                     Visual derivation before symbols
                   </p>
                 </div>
               </div>
 
               <!-- Rote Comparison -->
-              <div id="math-preview-rule" class="hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated-soft)] p-4 space-y-1.5">
-                <p class="text-xs font-semibold text-[var(--accent-ochre)]">Without visual understanding</p>
-                <p class="text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
-                  "Just memorize the identity and write a² + b²... wait, was there a 2ab?" Without seeing the square, formulas slip under exam pressure.
-                </p>
+              <div id="math-preview-rule" role="tabpanel" aria-labelledby="math-preview-rule-btn" class="math-tab-panel flex items-center justify-center">
+                <div class="mx-auto w-full max-w-[420px] space-y-2.5 text-left">
+                  <p class="text-xs font-semibold text-[var(--accent-ochre)]">Without visual understanding</p>
+                  <ul class="space-y-2 text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-[7px] sm:mt-2 h-1.5 w-1.5 rounded-full bg-[var(--accent-ochre)] shrink-0" aria-hidden="true"></span>
+                      <span>"Just memorize the identity and write a² + b²... wait, was there a 2ab?"</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                      <span class="mt-[7px] sm:mt-2 h-1.5 w-1.5 rounded-full bg-[var(--accent-ochre)] shrink-0" aria-hidden="true"></span>
+                      <span>Without seeing the square, formulas slip under exam pressure.</span>
+                    </li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="space-y-5 lg:col-span-6" data-reveal>
-          <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-            <span class="text-[var(--text-primary)]">Core Service</span>
-            <span aria-hidden="true">·</span>
-            <span>Course Fees</span>
+        <div class="offering-copy offering-copy--maths" data-reveal>
+          <div class="offering-head--maths">
+            <h2 class="section-h2 !text-3xl sm:!text-4xl">Mathematics</h2>
+            <span class="offer-tag offer-tag--strong">Core service</span>
           </div>
 
-          <h3 class="section-h2 !text-3xl sm:!text-4xl">Mathematics</h3>
-
-          <p class="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
-            Curiosity-first mathematics mentorship building visual intuition and lasting conceptual clarity across school boards, practical finance, and engineering maths.
-          </p>
-
-          <ul class="space-y-2 border-t border-[var(--border-subtle)] pt-4 text-sm text-[var(--text-secondary)]">
-            <li class="flex items-center gap-2.5">
-              <span class="h-1.5 w-1.5 rounded-full bg-[var(--text-primary)] shrink-0"></span>
-              <span>Grades 1–12, Money &amp; Math, and B.Tech Engineering</span>
+          <ul class="offering-bullets--maths">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-[10px] h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)] shrink-0" aria-hidden="true"></span>
+              <span>
+                <strong class="font-semibold text-[var(--text-primary)]">Levels:</strong> Grades 1–12, money maths, B.Tech engineering
+              </span>
             </li>
-            <li class="flex items-center gap-2.5">
-              <span class="h-1.5 w-1.5 rounded-full bg-[var(--text-primary)] shrink-0"></span>
-              <span>1-on-1 mentorship &amp; visual derivations</span>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-[10px] h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)] shrink-0" aria-hidden="true"></span>
+              <span>
+                <strong class="font-semibold text-[var(--text-primary)]">Format:</strong> 1-on-1, visual first, symbols second
+              </span>
             </li>
-            <li class="flex items-center gap-2.5">
-              <span class="h-1.5 w-1.5 rounded-full bg-[var(--text-primary)] shrink-0"></span>
-              <span>Aligned with CBSE, ICSE, IGCSE, IB &amp; State boards</span>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-[10px] h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)] shrink-0" aria-hidden="true"></span>
+              <span>
+                <strong class="font-semibold text-[var(--text-primary)]">Boards:</strong> CBSE, ICSE, IGCSE, IB, State
+              </span>
             </li>
           </ul>
 
-          <div class="pt-2">
+          <div>
             <a href="/mathematics" class="btn-pill-primary">
               <span>Explore Mathematics</span>
               <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -212,72 +188,121 @@ const carouselSlides = [
       <ComputerScienceSection />
 
       <!-- Row 3: Free Career Guidance (Visual Left, Copy Right) -->
-      <div class="grid gap-10 pt-14 sm:pt-20 lg:grid-cols-12 lg:items-center lg:gap-16">
-        <div class="lg:col-span-6" data-reveal>
-          <div class="rounded-[28px] border border-[var(--border-subtle)] bg-[var(--bg-secondary)] p-6 sm:p-8">
-            <div class="rounded-2xl border border-[var(--border-subtle)] bg-white p-5 sm:p-6 shadow-[var(--shadow-subtle)] space-y-4">
-              <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
-                <span class="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-                  Listen-First Guidance Map
-                </span>
-                <span class="rounded-full bg-[var(--accent-sage-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-sage)]">
-                  Always Free
-                </span>
-              </div>
+      <div class="offering-row">
+        <div class="offering-panel-col min-w-0" data-reveal>
+          <div class="offer-panel offer-panel--liquid offer-panel--career gap-5">
+            <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+              <defs>
+                <filter id="career-lens-displace" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.006 0.008" numOctaves="1" seed="7" result="noise" />
+                  <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" xChannelSelector="R" yChannelSelector="G" />
+                </filter>
+              </defs>
+            </svg>
+            <div class="lens" style="filter: url(#career-lens-displace);" aria-hidden="true"></div>
 
-              <div class="grid grid-cols-2 gap-2.5 text-xs">
-                <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated-soft)] p-3">
-                  <p class="font-semibold text-[var(--text-primary)]">Your Goals</p>
-                  <p class="mt-0.5 text-[11px] text-[var(--text-muted)]">Interests &amp; strengths</p>
-                </div>
-                <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated-soft)] p-3">
-                  <p class="font-semibold text-[var(--text-primary)]">Real Constraints</p>
-                  <p class="mt-0.5 text-[11px] text-[var(--text-muted)]">Eligibility &amp; budget</p>
-                </div>
-              </div>
-
-              <div class="rounded-xl border border-[var(--accent-sage)]/25 bg-[var(--accent-sage-soft)] p-3.5 text-xs">
-                <p class="font-semibold text-[var(--accent-sage)]">Clear Next Paths</p>
-                <p class="mt-1 text-[var(--text-secondary)]">
-                  Academic streams · Career options · Coaching · Overseas study
+            <div class="mx-auto w-full max-w-[440px] flex flex-col gap-3.5" data-guidance-carousel>
+              <div class="space-y-1">
+                <span class="offering-panel-label block">YOUR JOURNEY</span>
+                <p class="text-[22px] sm:text-2xl font-semibold leading-snug tracking-[-0.015em] text-[var(--text-primary)]">
+                  It starts with listening.
                 </p>
               </div>
 
-              <p class="text-[11px] leading-relaxed text-[var(--text-muted)]">
-                Basic counselling is never charged. Partner referrals are disclosed transparently and based on student fit, never commission.
-              </p>
+              <div class="vc-carousel">
+                <div class="vc-top-bar">
+                  <button
+                    type="button"
+                    class="vc-arrow"
+                    data-vc-prev
+                    data-visible="false"
+                    aria-label="Previous step"
+                    tabindex="-1"
+                  >
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M5 15l7-7 7 7" />
+                    </svg>
+                  </button>
+                  <span class="text-xs font-medium text-[var(--text-muted)] tabular-nums" data-vc-counter>
+                    1 / 3
+                  </span>
+                </div>
+
+                <div class="vc-stage" aria-live="polite" aria-label="Guidance steps">
+                  <div class="vc-step" data-vc-step="0" data-state="active" aria-hidden="false">
+                    <p class="vc-step-title">Understand</p>
+                    <p class="vc-step-desc">We start with the student, not a course.</p>
+                  </div>
+                  <div class="vc-step" data-vc-step="1" data-state="next" aria-hidden="true">
+                    <p class="vc-step-title">Explore</p>
+                    <p class="vc-step-desc">Discover paths and their trade-offs.</p>
+                  </div>
+                  <div class="vc-step" data-vc-step="2" data-state="next" aria-hidden="true">
+                    <p class="vc-step-title">Decide</p>
+                    <p class="vc-step-desc">Take the next step with clarity.</p>
+                  </div>
+                </div>
+
+                <div class="vc-bottom-slot">
+                  <button
+                    type="button"
+                    class="vc-arrow vc-arrow--down is-bouncing"
+                    data-vc-next
+                    data-visible="true"
+                    aria-label="Next step"
+                  >
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+
+                  <a
+                    data-vc-cta
+                    data-visible="false"
+                    tabindex="-1"
+                    href="https://wa.me/918011236456?text=Hi%2C%20I%27d%20like%20to%20talk%20through%20options%20for%20my%20child.%20Could%20we%20start%20with%20a%20conversation%3F"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="vc-cta btn-pill-secondary !min-h-[44px] !px-4 !py-2 !text-xs"
+                  >
+                    <span>Start the conversation</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="space-y-5 lg:col-span-6" data-reveal>
-          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--accent-sage)]">
-            <span>Zero Counselling Fee</span>
+        <div class="offering-copy offering-copy--career" data-reveal>
+          <div class="offering-head--career">
+            <h2 class="section-h2 !text-3xl sm:!text-4xl">Career Guidance</h2>
+            <span class="offer-tag offer-tag--strong">Zero counselling fee</span>
           </div>
 
-          <h3 class="section-h2 !text-3xl sm:!text-4xl">Career Guidance</h3>
-
-          <p class="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
-            Free, honest counselling to explore academic choices, career paths, coaching options, and overseas education—always grounded in the student's own goals, eligibility, and budget.
-          </p>
-
-          <ul class="space-y-2 border-t border-[var(--border-subtle)] pt-4 text-sm text-[var(--text-secondary)]">
-            <li class="flex items-center gap-2.5">
-              <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)] shrink-0"></span>
-              <span>Stream, degree &amp; career direction clarity</span>
+          <ul class="offering-bullets--career">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-[10px] h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)] shrink-0" aria-hidden="true"></span>
+              <span>
+                <strong class="font-semibold text-[var(--text-primary)]">Direction:</strong> Stream, degree &amp; career clarity
+              </span>
             </li>
-            <li class="flex items-center gap-2.5">
-              <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)] shrink-0"></span>
-              <span>Coaching &amp; overseas education exploration</span>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-[10px] h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)] shrink-0" aria-hidden="true"></span>
+              <span>
+                <strong class="font-semibold text-[var(--text-primary)]">Options:</strong> Coaching &amp; overseas education
+              </span>
             </li>
-            <li class="flex items-center gap-2.5">
-              <span class="h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)] shrink-0"></span>
-              <span>Plain-language partner referral disclosure</span>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-[10px] h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)] shrink-0" aria-hidden="true"></span>
+              <span>
+                <strong class="font-semibold text-[var(--text-primary)]">Referrals:</strong> Plain-language disclosure, student fit first
+              </span>
             </li>
           </ul>
 
-          <div class="pt-2">
-            <a href="/career-guidance" class="btn-pill-sage">
+          <div>
+            <a href="/career-guidance" class="btn-pill-primary">
               <span>Explore Free Career Guidance</span>
               <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -292,11 +317,8 @@ const carouselSlides = [
   <!-- Band 3: Real Stories (Brilliant-Style Sliding Carousel + Curved Rotating Wheel Slider, Beige Surface) -->
   <section id="stories" class="surface-beige section-pad scroll-mt-24 overflow-hidden">
     <div class="container-feature space-y-10">
-      <div class="mx-auto max-w-2xl text-center space-y-3" data-reveal>
+      <div class="mx-auto max-w-2xl text-center" data-reveal>
         <h2 class="section-h2">Real Stories of Transformation</h2>
-        <p class="text-sm sm:text-base text-[var(--text-secondary)]">
-          Seeing a child go from "I hate maths" to eagerly explaining a proof at the dinner table is why we exist.
-        </p>
       </div>
 
       <!-- Draggable / Clickable Center-Focus Card Stage -->
@@ -315,7 +337,7 @@ const carouselSlides = [
               data-slide-idx={idx}
               data-logical-idx={slide.logicalIndex}
               aria-hidden={slide.isClone ? "true" : "false"}
-              class="absolute left-1/2 top-1/2 w-[296px] sm:w-[336px] min-h-[325px] rounded-[28px] border border-[var(--border-subtle)] bg-white p-7 sm:p-8 flex flex-col justify-between will-change-transform"
+              class="absolute left-1/2 top-1/2 w-[296px] sm:w-[336px] min-h-[325px] rounded-[28px] border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-7 sm:p-8 flex flex-col justify-between will-change-transform"
               style="transform: translate3d(-50%, -50%, 0); opacity: 0;"
             >
               <div class="space-y-4">
@@ -353,7 +375,7 @@ const carouselSlides = [
             type="button"
             id="reviews-prev-btn"
             aria-label="Previous review"
-            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-white text-[var(--text-primary)] shadow-[var(--shadow-subtle)] transition hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated-soft)] cursor-pointer"
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-primary)] shadow-[var(--shadow-subtle)] transition hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated-soft)] cursor-pointer"
           >
             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
@@ -385,7 +407,7 @@ const carouselSlides = [
 
               <g mask="url(#wheel-edge-mask)">
                 <!-- Subtle Curved Track Horizon (pivot at 160, 380, r = 360) -->
-                <circle cx="160" cy="380" r="360" fill="none" stroke="#CFC7BA" stroke-width="1.75" />
+                <circle cx="160" cy="380" r="360" fill="none" stroke="var(--border-strong)" stroke-width="1.75" />
 
                 <!-- Rotating 360-deg Wheel Spoke Ticks (seamless continuous spinning) -->
                 <g
@@ -409,7 +431,7 @@ const carouselSlides = [
                           y1={y1.toFixed(2)}
                           x2={x2.toFixed(2)}
                           y2={y2.toFixed(2)}
-                          stroke={isMajor ? "#2F6B55" : "#B8B0A2"}
+                          stroke={isMajor ? "var(--brand-green)" : "var(--border-strong)"}
                           stroke-width={isMajor ? "2" : "1.25"}
                           stroke-linecap="round"
                         />
@@ -420,8 +442,8 @@ const carouselSlides = [
               </g>
 
               <!-- Fixed Top Center Wheel Pointer & Grip Knob -->
-              <line x1="160" y1="8" x2="160" y2="27" stroke="#141414" stroke-width="2" stroke-linecap="round" />
-              <circle cx="160" cy="20" r="5" fill="#2F6B55" stroke="#FFFFFF" stroke-width="2" />
+              <line x1="160" y1="8" x2="160" y2="27" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" />
+              <circle cx="160" cy="20" r="5" fill="var(--brand-green)" stroke="var(--bg)" stroke-width="2" />
             </svg>
           </div>
 
@@ -429,7 +451,7 @@ const carouselSlides = [
             type="button"
             id="reviews-next-btn"
             aria-label="Next review"
-            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-white text-[var(--text-primary)] shadow-[var(--shadow-subtle)] transition hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated-soft)] cursor-pointer"
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-primary)] text-[var(--text-primary)] shadow-[var(--shadow-subtle)] transition hover:border-[var(--border-strong)] hover:bg-[var(--bg-elevated-soft)] cursor-pointer"
           >
             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -440,89 +462,6 @@ const carouselSlides = [
         <p class="text-xs font-medium text-[var(--text-muted)]">
           Drag cards or turn the wheel · <span id="reviews-active-label" class="text-[var(--text-primary)] font-semibold">Maaz · Grade 10 Learner</span>
         </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Band 4: "Not Sure Yet?" Listen-First Entry Point (White Surface) -->
-  <section id="not-sure-yet" class="surface-white section-pad scroll-mt-24 border-y border-[var(--border-subtle)]">
-    <div class="container-feature">
-      <div class="w-full grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
-        <div class="space-y-5 lg:col-span-5" data-reveal>
-          <h2 class="section-h2">Not Sure What You Need Yet?</h2>
-          <p class="text-base font-normal leading-relaxed text-[var(--text-primary)]">
-            Whether it's maths, CS, or career questions, we are here for you.
-          </p>
-          <div class="flex flex-wrap lg:flex-nowrap items-center gap-x-4 gap-y-3 pt-2">
-            <a
-              href="/admission?interest=not-sure"
-              class="btn-pill-primary !px-5 !text-sm !shadow-none hover:!-translate-y-0.5 hover:!shadow-none hover:!bg-[var(--cta-primary-hover)] active:!translate-y-0 active:!shadow-none focus-visible:!outline-2 focus-visible:!outline-offset-2 focus-visible:!outline-[var(--accent-sage)]"
-            >
-              <span>Start a Free Conversation</span>
-            </a>
-            <a
-              href="https://wa.me/918011236456?text=Hi%20NPconscious%20team%2C%20we%20are%20not%20sure%20which%20path%20fits%20best%20yet%20and%20would%20love%20to%20talk."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group inline-flex min-h-[46px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-sm text-sm leading-[1.25] font-semibold text-[var(--accent-sage-hover)] transition-colors hover:text-[var(--accent-sage-lip)] hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-sage)]"
-            >
-              <svg class="h-4 w-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
-              </svg>
-              <span>Message on WhatsApp</span>
-              <span class="transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-
-        <ol class="w-full space-y-3.5 lg:col-span-7">
-          <li class="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated-soft)] px-5 py-4 sm:px-6 sm:py-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex items-center justify-between gap-4" data-reveal data-reveal-delay="0">
-            <div class="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-1.5">
-              <span class="text-xl sm:text-2xl font-bold leading-none text-[var(--accent-sage)] tabular-nums">01</span>
-              <h3 class="text-base sm:text-lg font-bold leading-none text-[var(--text-primary)]">Share where you are</h3>
-              <p class="col-start-2 text-[15px] font-normal leading-snug text-[#2A2A2A]">
-                Grade, interests, and questions.
-              </p>
-            </div>
-            <span class="hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white border border-[var(--border-subtle)] text-[var(--accent-sage)]" aria-hidden="true">
-              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-              </svg>
-            </span>
-          </li>
-
-          <li class="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated-soft)] px-5 py-4 sm:px-6 sm:py-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex items-center justify-between gap-4" data-reveal data-reveal-delay="60">
-            <div class="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-1.5">
-              <span class="text-xl sm:text-2xl font-bold leading-none text-[var(--accent-sage)] tabular-nums">02</span>
-              <h3 class="text-base sm:text-lg font-bold leading-none text-[var(--text-primary)]">We listen first</h3>
-              <p class="col-start-2 text-[15px] font-normal leading-snug text-[#2A2A2A]">
-                No course pushed.
-              </p>
-            </div>
-            <span class="hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white border border-[var(--border-subtle)] text-[var(--accent-sage)]" aria-hidden="true">
-              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
-                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
-              </svg>
-            </span>
-          </li>
-
-          <li class="rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated-soft)] px-5 py-4 sm:px-6 sm:py-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)] flex items-center justify-between gap-4" data-reveal data-reveal-delay="120">
-            <div class="grid grid-cols-[auto_1fr] items-baseline gap-x-4 gap-y-1.5">
-              <span class="text-xl sm:text-2xl font-bold leading-none text-[var(--accent-sage)] tabular-nums">03</span>
-              <h3 class="text-base sm:text-lg font-bold leading-none text-[var(--text-primary)]">Agree on a next step</h3>
-              <p class="col-start-2 text-[15px] font-normal leading-snug text-[#2A2A2A]">
-                A track, free guidance, or a better external option.
-              </p>
-            </div>
-            <span class="hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white border border-[var(--border-subtle)] text-[var(--accent-sage)]" aria-hidden="true">
-              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </span>
-          </li>
-        </ol>
       </div>
     </div>
   </section>
@@ -603,7 +542,7 @@ const carouselSlides = [
 
   <!-- Band 7: Full-Bleed Dark Sanctuary Closing CTA -->
   <SanctuaryCta
-    heading="Start With a First Conversation"
+    heading="Let's find your next step."
     description="Whether you are looking for Mathematics mentorship, exploring Computer Science, seeking free Career Guidance, or unsure where to begin, we are here to listen."
     primaryLabel="Let's start our Conversation"
     secondaryLabel="Go to Admission & Intake"
@@ -625,19 +564,18 @@ const carouselSlides = [
       visualBtn.setAttribute("aria-selected", String(isVisual));
       ruleBtn.setAttribute("aria-selected", String(!isVisual));
 
-      visualBtn.classList.toggle("bg-white", isVisual);
+      visualBtn.classList.toggle("bg-[var(--offer-active-seg-bg)]", isVisual);
       visualBtn.classList.toggle("text-[var(--text-primary)]", isVisual);
-      visualBtn.classList.toggle("shadow-[var(--shadow-subtle)]", isVisual);
+      visualBtn.classList.toggle("shadow-[var(--offer-tile-shadow)]", isVisual);
       visualBtn.classList.toggle("text-[var(--text-muted)]", !isVisual);
 
-      ruleBtn.classList.toggle("bg-white", !isVisual);
+      ruleBtn.classList.toggle("bg-[var(--offer-active-seg-bg)]", !isVisual);
       ruleBtn.classList.toggle("text-[var(--text-primary)]", !isVisual);
-      ruleBtn.classList.toggle("shadow-[var(--shadow-subtle)]", !isVisual);
+      ruleBtn.classList.toggle("shadow-[var(--offer-tile-shadow)]", !isVisual);
       ruleBtn.classList.toggle("text-[var(--text-muted)]", isVisual);
 
-      visualPanel.classList.toggle("hidden", !isVisual);
-      rulePanel.classList.toggle("hidden", isVisual);
-      (isVisual ? visualPanel : rulePanel).classList.add("tab-panel-enter");
+      visualPanel.classList.toggle("math-tab-panel--active", isVisual);
+      rulePanel.classList.toggle("math-tab-panel--active", !isVisual);
     };
 
     visualBtn.onclick = () => setMode("visual");
@@ -708,8 +646,8 @@ const carouselSlides = [
         card.style.filter = blur > 0.05 && !reducedMotion ? `blur(${blur.toFixed(2)}px)` : "none";
         card.style.zIndex = String(zIndex);
         card.style.boxShadow = isCenter
-          ? "0 12px 40px 0 rgba(20, 20, 20, 0.08)"
-          : "0 1px 3px rgba(20, 20, 20, 0.04)";
+          ? "var(--shadow-card)"
+          : "var(--shadow-subtle)";
         card.style.borderColor = isCenter ? "var(--border-strong)" : "var(--border-subtle)";
         card.style.pointerEvents = absOffset > 1.8 ? "none" : "auto";
         card.style.cursor = isCenter ? "grab" : "pointer";
@@ -829,8 +767,89 @@ const carouselSlides = [
     renderCarousel(true);
   }
 
+  function initGuidanceCarousel() {
+    const root = document.querySelector<HTMLElement>("[data-guidance-carousel]");
+    if (!root) return;
+
+    const prevBtn = root.querySelector<HTMLButtonElement>("[data-vc-prev]");
+    const nextBtn = root.querySelector<HTMLButtonElement>("[data-vc-next]");
+    const counter = root.querySelector<HTMLElement>("[data-vc-counter]");
+    const cta = root.querySelector<HTMLAnchorElement>("[data-vc-cta]");
+    const steps = Array.from(root.querySelectorAll<HTMLElement>("[data-vc-step]"));
+
+    if (!prevBtn || !nextBtn || !counter || !cta || steps.length === 0) return;
+
+    let activeIdx = 0;
+    let hasInteracted = false;
+
+    const render = (focusTarget: "prev" | "next" | null = null) => {
+      steps.forEach((step, i) => {
+        let state: "active" | "prev" | "past" | "next";
+        if (i === activeIdx) state = "active";
+        else if (i === activeIdx - 1) state = "prev";
+        else if (i < activeIdx - 1) state = "past";
+        else state = "next";
+
+        step.dataset.state = state;
+        step.setAttribute("aria-hidden", String(i !== activeIdx));
+      });
+
+      const showPrev = activeIdx > 0;
+      const showNext = activeIdx < steps.length - 1;
+      const showCta = activeIdx === steps.length - 1;
+
+      prevBtn.dataset.visible = String(showPrev);
+      prevBtn.tabIndex = showPrev ? 0 : -1;
+
+      nextBtn.dataset.visible = String(showNext);
+      nextBtn.tabIndex = showNext ? 0 : -1;
+      if (hasInteracted) {
+        nextBtn.classList.remove("is-bouncing");
+      }
+
+      cta.dataset.visible = String(showCta);
+      cta.tabIndex = showCta ? 0 : -1;
+
+      counter.textContent = `${activeIdx + 1} / ${steps.length}`;
+
+      if (focusTarget === "next" && !showNext) {
+        prevBtn.focus();
+      } else if (focusTarget === "prev" && !showPrev) {
+        nextBtn.focus();
+      }
+    };
+
+    const goTo = (nextIdx: number, viaKeyboard = false, direction: "prev" | "next" | null = null) => {
+      const clamped = Math.max(0, Math.min(steps.length - 1, nextIdx));
+      if (clamped === activeIdx) return;
+      hasInteracted = true;
+      activeIdx = clamped;
+      render(viaKeyboard ? direction : null);
+    };
+
+    prevBtn.onclick = () => goTo(activeIdx - 1, false, "prev");
+    nextBtn.onclick = () => goTo(activeIdx + 1, false, "next");
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        goTo(activeIdx + 1, true, "next");
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        goTo(activeIdx - 1, true, "prev");
+      }
+    };
+
+    prevBtn.addEventListener("keydown", onKeyDown);
+    nextBtn.addEventListener("keydown", onKeyDown);
+    cta.addEventListener("keydown", onKeyDown);
+
+    render();
+  }
+
   document.addEventListener("astro:page-load", () => {
     initHomeOfferingsPreview();
     initReviewsCarousel();
+    initGuidanceCarousel();
   });
 </script>

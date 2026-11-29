@@ -1,6 +1,4 @@
-import { animate, stagger } from "motion";
-
-const CALM_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+const CALM_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
 const cleanups: Array<() => void> = [];
 
 function prefersReducedMotion(): boolean {
@@ -106,19 +104,96 @@ function initHeroEntrance(): void {
   }
 
   // Animate from a visible baseline (small vertical settle only, never hiding content)
-  animate(
-    heroItems,
-    { opacity: [0.85, 1], y: [8, 0] },
-    { duration: 0.45, delay: stagger(0.05), ease: CALM_EASE }
+  heroItems.forEach((el, idx) => {
+    if (typeof el.animate !== "function") return;
+    const anim = el.animate(
+      [
+        { opacity: 0.85, transform: "translateY(8px)" },
+        { opacity: 1, transform: "translateY(0)" },
+      ],
+      {
+        duration: 450,
+        delay: idx * 50,
+        easing: CALM_EASING,
+        fill: "both",
+      }
+    );
+    cleanups.push(() => anim.cancel());
+  });
+}
+
+function getEffectiveTheme(): "light" | "dark" {
+  const explicit = document.documentElement.dataset.theme;
+  if (explicit === "light" || explicit === "dark") {
+    return explicit;
+  }
+  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+}
+
+function syncThemeToggleLabel(btn: HTMLElement): void {
+  const effective = getEffectiveTheme();
+  btn.setAttribute(
+    "aria-label",
+    effective === "dark" ? "Switch to light mode" : "Switch to dark mode"
   );
+}
+
+function initThemeToggle(): void {
+  const btn = document.getElementById("theme-toggle");
+  if (!btn) return;
+
+  syncThemeToggleLabel(btn);
+
+  const onClick = () => {
+    const next = getEffectiveTheme() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // ignore storage failures
+    }
+    syncThemeToggleLabel(btn);
+  };
+
+  btn.addEventListener("click", onClick);
+
+  const mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  const onSystemChange = () => syncThemeToggleLabel(btn);
+  mq?.addEventListener("change", onSystemChange);
+
+  cleanups.push(() => {
+    btn.removeEventListener("click", onClick);
+    mq?.removeEventListener("change", onSystemChange);
+  });
 }
 
 function initSanctuary(): void {
   cleanupMotion();
+  initThemeToggle();
   initScrollHeader();
   initMobileMenu();
   initHeroEntrance();
 }
 
-document.addEventListener("astro:before-swap", cleanupMotion);
+document.addEventListener("astro:before-swap", (ev: Event) => {
+  cleanupMotion();
+  const swapEvent = ev as Event & { newDocument?: Document };
+  if (swapEvent.newDocument) {
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") {
+        swapEvent.newDocument.documentElement.dataset.theme = saved;
+      } else {
+        delete swapEvent.newDocument.documentElement.dataset.theme;
+      }
+    } catch {
+      const current = document.documentElement.dataset.theme;
+      if (current === "light" || current === "dark") {
+        swapEvent.newDocument.documentElement.dataset.theme = current;
+      }
+    }
+  }
+});
 document.addEventListener("astro:page-load", initSanctuary);

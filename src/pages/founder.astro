@@ -53,12 +53,16 @@ import SanctuaryCta from "../components/SanctuaryCta.astro";
 
         <!-- Right Visual -->
         <div class="lg:col-span-5" data-hero-reveal>
-          <div class="overflow-hidden rounded-[24px] border border-[var(--border-subtle)] bg-white">
+          <div class="overflow-hidden rounded-[24px] border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
             <img
               src="/vision.webp"
               alt="NPconscious learner-focused vision"
               class="w-full h-auto object-cover"
+              width="1024"
+              height="683"
               loading="eager"
+              fetchpriority="high"
+              decoding="async"
             />
           </div>
         </div>

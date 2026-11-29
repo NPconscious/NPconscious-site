@@ -34,12 +34,16 @@ import MainLayout from "../layouts/MainLayout.astro";
         </div>
 
         <div class="lg:col-span-5" data-hero-reveal>
-          <div class="overflow-hidden rounded-[24px] border border-[var(--border-subtle)] bg-white">
+          <div class="overflow-hidden rounded-[24px] border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
             <img
-              src="/mountain-reflection.jpg"
+              src="/mountain-reflection.webp"
               alt="Mountain lake reflection representing NPconscious Sanctuary for Young Minds"
               class="w-full h-auto object-cover"
+              width="800"
+              height="800"
               loading="eager"
+              fetchpriority="high"
+              decoding="async"
             />
           </div>
         </div>
@@ -343,7 +347,7 @@ import MainLayout from "../layouts/MainLayout.astro";
               <select
                 id="interest-area"
                 name="interest-area"
-                class="w-full rounded-xl border border-[var(--border-strong)] bg-white px-4 py-3 text-sm text-[var(--text-primary)]"
+                class="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)]"
               >
                 <option value="Mathematics Assessment">Mathematics Assessment</option>
                 <option value="Free Career Guidance">Free Career Guidance (Always Free)</option>
@@ -359,7 +363,7 @@ import MainLayout from "../layouts/MainLayout.astro";
               <select
                 id="lead-source"
                 name="lead-source"
-                class="w-full rounded-xl border border-[var(--border-strong)] bg-white px-4 py-3 text-sm text-[var(--text-primary)]"
+                class="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)]"
               >
                 <option value="">Select source (optional)</option>
                 <option value="Google Search">Google Search</option>
@@ -381,7 +385,7 @@ import MainLayout from "../layouts/MainLayout.astro";
                 id="student-name"
                 name="student-name"
                 placeholder="e.g. Aarav Sharma"
-                class="w-full rounded-xl border border-[var(--border-strong)] bg-white px-4 py-3 text-sm text-[var(--text-primary)]"
+                class="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)]"
               />
             </div>
 
@@ -392,7 +396,7 @@ import MainLayout from "../layouts/MainLayout.astro";
               <select
                 id="student-grade"
                 name="student-grade"
-                class="w-full rounded-xl border border-[var(--border-strong)] bg-white px-4 py-3 text-sm text-[var(--text-primary)]"
+                class="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)]"
               >
                 <option value="">Select Grade / Track</option>
                 <option value="Money & Mathematics">Money &amp; Mathematics</option>
@@ -416,7 +420,7 @@ import MainLayout from "../layouts/MainLayout.astro";
                 id="parent-phone"
                 name="parent-phone"
                 placeholder="+91 98765 43210"
-                class="w-full rounded-xl border border-[var(--border-strong)] bg-white px-4 py-3 text-sm text-[var(--text-primary)]"
+                class="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)]"
               />
             </div>
 
@@ -427,7 +431,7 @@ import MainLayout from "../layouts/MainLayout.astro";
               <select
                 id="preferred-time"
                 name="preferred-time"
-                class="w-full rounded-xl border border-[var(--border-strong)] bg-white px-4 py-3 text-sm text-[var(--text-primary)]"
+                class="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)]"
               >
                 <option value="Flexible / Anytime">Flexible / Any time</option>
                 <option value="Weekday Evening (5 PM - 8 PM)">Weekday Evening (5 PM – 8 PM)</option>
