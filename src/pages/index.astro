@@ -1,6 +1,7 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
 import Hero from "../components/Hero.astro";
+import LiquidOrb from "../components/LiquidOrb.astro";
 import SanctuaryCta from "../components/SanctuaryCta.astro";
 import ComputerScienceSection from "../components/ComputerScienceSection.astro";
 
@@ -45,7 +46,9 @@ const carouselSlides = [
       <!-- Row 1: Mathematics (Visual Left, Copy Right) -->
       <div class="offering-row">
         <div class="offering-panel-col min-w-0" data-reveal>
-          <div class="offer-panel offer-panel--liquid offer-panel--maths gap-4">
+          <div class="orb-preview-reveal" data-orb-reveal>
+            <div class="orb-preview-reveal__content" data-orb-reveal-content data-locked inert aria-hidden="true">
+              <div class="offer-panel offer-panel--liquid offer-panel--maths gap-4">
             <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
               <defs>
                 <filter id="maths-lens-displace" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
@@ -144,38 +147,27 @@ const carouselSlides = [
                 </div>
               </div>
             </div>
+              </div>
+            </div>
+            <LiquidOrb labels={[]} behavior="reveal" variant="maths" maxWidth="350px" />
           </div>
         </div>
 
         <div class="offering-copy offering-copy--maths" data-reveal>
           <div class="offering-head--maths">
             <h2 class="section-h2 !text-3xl sm:!text-4xl">Mathematics</h2>
-            <span class="offer-tag offer-tag--strong">Core service</span>
           </div>
 
-          <ul class="offering-bullets--maths">
-            <li class="flex items-start gap-2.5">
-              <span class="mt-[10px] h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)] shrink-0" aria-hidden="true"></span>
-              <span>
-                <strong class="font-semibold text-[var(--text-primary)]">Levels:</strong> Grades 1–12, money maths, B.Tech engineering
-              </span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-[10px] h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)] shrink-0" aria-hidden="true"></span>
-              <span>
-                <strong class="font-semibold text-[var(--text-primary)]">Format:</strong> 1-on-1, visual first, symbols second
-              </span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-[10px] h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)] shrink-0" aria-hidden="true"></span>
-              <span>
-                <strong class="font-semibold text-[var(--text-primary)]">Boards:</strong> CBSE, ICSE, IGCSE, IB, State
-              </span>
-            </li>
-          </ul>
+          <div class="space-y-2">
+            <div class="home-slogan home-slogan--maths">
+              <img class="home-slogan__art" src="/home-maths-student.webp" alt="" aria-hidden="true" width="1200" height="675" loading="lazy" decoding="async" style="display:none" />
+              <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)]">Making Mathematics Natural Again.</h3>
+            </div>
+            <p class="text-base sm:text-lg leading-relaxed text-[var(--text-secondary)]">1-to-1 personalised maths classes with daily and weekly reports.</p>
+          </div>
 
           <div>
-            <a href="/mathematics" class="btn-pill-primary">
+            <a href="/mathematics" class="btn-pill-primary btn-pill-subject btn-pill-subject--maths">
               <span>Explore Mathematics</span>
               <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -190,7 +182,9 @@ const carouselSlides = [
       <!-- Row 3: Free Career Guidance (Visual Left, Copy Right) -->
       <div class="offering-row">
         <div class="offering-panel-col min-w-0" data-reveal>
-          <div class="offer-panel offer-panel--liquid offer-panel--career gap-5">
+          <div class="orb-preview-reveal" data-orb-reveal>
+            <div class="orb-preview-reveal__content" data-orb-reveal-content data-locked inert aria-hidden="true">
+              <div class="offer-panel offer-panel--liquid offer-panel--career gap-5">
             <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
               <defs>
                 <filter id="career-lens-displace" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
@@ -270,39 +264,29 @@ const carouselSlides = [
                   </a>
                 </div>
               </div>
+              </div>
             </div>
+            </div>
+            <LiquidOrb labels={[]} behavior="reveal" variant="career" maxWidth="350px" />
           </div>
         </div>
 
         <div class="offering-copy offering-copy--career" data-reveal>
           <div class="offering-head--career">
             <h2 class="section-h2 !text-3xl sm:!text-4xl">Career Guidance</h2>
-            <span class="offer-tag offer-tag--strong">Zero counselling fee</span>
           </div>
 
-          <ul class="offering-bullets--career">
-            <li class="flex items-start gap-2.5">
-              <span class="mt-[10px] h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)] shrink-0" aria-hidden="true"></span>
-              <span>
-                <strong class="font-semibold text-[var(--text-primary)]">Direction:</strong> Stream, degree &amp; career clarity
-              </span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-[10px] h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)] shrink-0" aria-hidden="true"></span>
-              <span>
-                <strong class="font-semibold text-[var(--text-primary)]">Options:</strong> Coaching &amp; overseas education
-              </span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="mt-[10px] h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)] shrink-0" aria-hidden="true"></span>
-              <span>
-                <strong class="font-semibold text-[var(--text-primary)]">Referrals:</strong> Plain-language disclosure, student fit first
-              </span>
-            </li>
-          </ul>
+          <div class="space-y-2">
+            <div class="home-slogan home-slogan--career">
+              <img class="home-slogan__art" src="/home-career-guide.webp" alt="" aria-hidden="true" width="1200" height="675" loading="lazy" decoding="async" style="display:none" />
+              <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)]">Let's Broaden Your Perspective.</h3>
+            </div>
+            <p class="text-base sm:text-lg leading-relaxed italic text-[var(--text-secondary)]">A Broader Perspective Leads to a Better Direction.</p>
+            <p class="text-base sm:text-lg leading-relaxed italic text-[var(--text-secondary)]">Let's Give Your Future the Clarity It Deserves.</p>
+          </div>
 
           <div>
-            <a href="/career-guidance" class="btn-pill-primary">
+            <a href="/career-guidance" class="btn-pill-primary btn-pill-subject btn-pill-subject--career">
               <span>Explore Free Career Guidance</span>
               <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -542,6 +526,7 @@ const carouselSlides = [
 
   <!-- Band 7: Full-Bleed Dark Sanctuary Closing CTA -->
   <SanctuaryCta
+    variant="home"
     heading="Let's find your next step."
     description="Whether you are looking for Mathematics mentorship, exploring Computer Science, seeking free Career Guidance, or unsure where to begin, we are here to listen."
     primaryLabel="Let's start our Conversation"
@@ -549,6 +534,7 @@ const carouselSlides = [
     secondaryHref="/admission"
   />
 </MainLayout>
+
 
 <script>
   function initHomeOfferingsPreview() {

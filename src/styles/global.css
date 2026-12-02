@@ -27,6 +27,18 @@
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
+  body.home-theme {
+    --home-grid: rgba(31, 126, 220, 0.085);
+    background-image:
+      linear-gradient(112deg,
+        rgba(31, 126, 220, 0.055) 0 40%,
+        rgba(242, 140, 40, 0.045) 40% 70%,
+        rgba(88, 204, 2, 0.045) 70% 100%),
+      linear-gradient(var(--home-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--home-grid) 1px, transparent 1px);
+    background-size: 100% 100%, 22px 22px, 22px 22px;
+  }
+
   ::selection {
     background-color: var(--accent-sage-soft);
     color: var(--text-primary);
@@ -184,6 +196,107 @@
     box-shadow: var(--shadow-subtle);
   }
 
+  .orb-preview-reveal {
+    position: relative;
+    min-width: 0;
+    min-height: 400px;
+    overflow: hidden;
+    border-radius: var(--radius-panel);
+  }
+
+  .home-slogan {
+    position: relative;
+    isolation: isolate;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .home-slogan__art {
+    display: block !important;
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    right: -72px;
+    width: 380px;
+    height: 220px;
+    object-fit: contain;
+    object-position: center;
+    transform: translateY(-50%);
+    pointer-events: none;
+    opacity: 1;
+  }
+
+  .home-slogan > :not(img) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .home-slogan--hero { width: max-content; }
+  .home-slogan--hero .home-slogan__art {
+    left: -365px;
+    right: auto;
+    width: 365px;
+    height: 206px;
+    object-position: left center;
+    transform: translateY(-50%);
+    clip-path: inset(0 0 0 55%);
+  }
+
+  .home-slogan--maths .home-slogan__art {
+    top: -58px;
+    right: -218px;
+    width: 330px;
+    height: 186px;
+    object-position: right center;
+    transform: translateY(-15%);
+    clip-path: inset(8% 0 0 55%);
+  }
+
+  .home-slogan--computer-science .home-slogan__art {
+    top: 0;
+    left: -150px;
+    right: auto;
+    width: 340px;
+    height: 191px;
+    object-position: left center;
+    transform: translateY(-15%);
+    clip-path: inset(18% 55% 0 0);
+  }
+
+  .home-slogan--career .home-slogan__art {
+    top: -40px;
+    right: -265px;
+    width: 280px;
+    height: 158px;
+    object-position: right center;
+    transform: none;
+    clip-path: inset(0 0 0 42%);
+  }
+
+  .home-hero-orb {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 560px);
+  }
+
+  @media (max-width: 819px) {
+    .home-slogan__art { right: -44px; width: 300px; height: 169px; }
+    .home-slogan--hero .home-slogan__art { left: -135px; right: auto; width: 280px; height: 158px; transform: translateY(-50%); clip-path: inset(0 0 0 55%); }
+    .home-slogan--maths .home-slogan__art { top: -54px; right: -170px; left: auto; width: 275px; height: 155px; transform: translateY(-15%); clip-path: inset(8% 0 0 55%); }
+    .home-slogan--computer-science .home-slogan__art { top: 0; left: -280px; right: auto; width: 280px; height: 158px; transform: translateY(-15%); clip-path: inset(18% 55% 0 0); }
+    .home-slogan--career .home-slogan__art { top: -28px; right: -215px; left: auto; width: 240px; height: 135px; transform: none; clip-path: inset(0 0 0 42%); }
+  }
+
+  .orb-preview-reveal__content[data-locked] {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .orb-preview-reveal:not(:has([data-liquid-orb])) .orb-preview-reveal__content[data-locked] {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
   /* Tactile Pill Buttons */
   .btn-pill-primary,
   .btn-pill-sage,
@@ -224,6 +337,42 @@
   .btn-pill-primary:active {
     transform: translateY(3px);
     box-shadow: 0 1px 0 0 var(--cta-primary-lip);
+  }
+
+  .btn-pill-subject {
+    background-color: var(--subject-bg);
+    color: var(--subject-fg);
+    box-shadow: 0 4px 0 0 var(--subject-lip);
+  }
+
+  .btn-pill-subject:hover {
+    background-color: var(--subject-hover);
+    box-shadow: 0 3px 0 0 var(--subject-lip);
+  }
+
+  .btn-pill-subject:active {
+    box-shadow: 0 1px 0 0 var(--subject-lip);
+  }
+
+  .btn-pill-subject--maths {
+    --subject-bg: #ffad32;
+    --subject-hover: #ffbd53;
+    --subject-fg: #392607;
+    --subject-lip: #d48000;
+  }
+
+  .btn-pill-subject--computer-science {
+    --subject-bg: #1cb0f6;
+    --subject-hover: #43bdfa;
+    --subject-fg: #06354c;
+    --subject-lip: #1488bf;
+  }
+
+  .btn-pill-subject--career {
+    --subject-bg: #58cc02;
+    --subject-hover: #6add12;
+    --subject-fg: #173a13;
+    --subject-lip: #389d00;
   }
 
   .btn-pill-sage {
@@ -331,12 +480,12 @@
   }
 
   :root[data-theme="dark"] .brand-logo-chip img {
-    filter: brightness(1.16) drop-shadow(0 1px 8px rgba(130, 185, 255, 0.22));
+    filter: brightness(1.08) drop-shadow(0 1px 8px rgba(137, 226, 25, 0.22));
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .brand-logo-chip img {
-      filter: brightness(1.16) drop-shadow(0 1px 8px rgba(130, 185, 255, 0.22));
+      filter: brightness(1.08) drop-shadow(0 1px 8px rgba(137, 226, 25, 0.22));
     }
   }
 
@@ -344,13 +493,13 @@
   #offerings {
     overflow-x: clip;
     --offer-tile-bg: color-mix(in srgb, #fff 70%, transparent);
-    --offer-tile-shadow: 0 1px 2px rgba(16, 26, 51, 0.06);
-    --offer-track-bg: rgba(16, 26, 51, 0.05);
+    --offer-tile-shadow: 0 1px 2px rgba(75, 75, 75, 0.06);
+    --offer-track-bg: rgba(75, 75, 75, 0.05);
     --offer-active-seg-bg: color-mix(in srgb, #fff 88%, transparent);
-    --offer-ab-tile-bg: color-mix(in srgb, #2b6b52 14%, rgba(255, 255, 255, 0.65));
-    --offer-ochre-tile-bg: color-mix(in srgb, #9a5b13 13%, rgba(255, 255, 255, 0.68));
-    --offer-next-bg: color-mix(in srgb, #2b6b52 11%, rgba(255, 255, 255, 0.72));
-    --offer-step-active-bg: color-mix(in srgb, #2b6b52 14%, rgba(255, 255, 255, 0.72));
+    --offer-ab-tile-bg: color-mix(in srgb, #58cc02 14%, rgba(255, 255, 255, 0.65));
+    --offer-ochre-tile-bg: color-mix(in srgb, #f28c28 18%, rgba(255, 255, 255, 0.68));
+    --offer-next-bg: color-mix(in srgb, #58cc02 11%, rgba(255, 255, 255, 0.72));
+    --offer-step-active-bg: color-mix(in srgb, #58cc02 14%, rgba(255, 255, 255, 0.72));
     --offer-pill-idle-bg: color-mix(in srgb, #fff 78%, transparent);
   }
 
@@ -359,10 +508,10 @@
     --offer-tile-shadow: none;
     --offer-track-bg: rgba(0, 0, 0, 0.22);
     --offer-active-seg-bg: rgba(255, 255, 255, 0.14);
-    --offer-ab-tile-bg: rgba(60, 210, 180, 0.14);
-    --offer-ochre-tile-bg: rgba(246, 196, 120, 0.14);
-    --offer-next-bg: rgba(127, 209, 173, 0.13);
-    --offer-step-active-bg: rgba(127, 209, 173, 0.16);
+    --offer-ab-tile-bg: rgba(88, 204, 2, 0.16);
+    --offer-ochre-tile-bg: rgba(242, 140, 40, 0.16);
+    --offer-next-bg: rgba(137, 226, 25, 0.15);
+    --offer-step-active-bg: rgba(137, 226, 25, 0.18);
     --offer-pill-idle-bg: rgba(255, 255, 255, 0.08);
   }
 
@@ -372,10 +521,10 @@
       --offer-tile-shadow: none;
       --offer-track-bg: rgba(0, 0, 0, 0.22);
       --offer-active-seg-bg: rgba(255, 255, 255, 0.14);
-      --offer-ab-tile-bg: rgba(60, 210, 180, 0.14);
-      --offer-ochre-tile-bg: rgba(246, 196, 120, 0.14);
-      --offer-next-bg: rgba(127, 209, 173, 0.13);
-      --offer-step-active-bg: rgba(127, 209, 173, 0.16);
+      --offer-ab-tile-bg: rgba(88, 204, 2, 0.16);
+      --offer-ochre-tile-bg: rgba(242, 140, 40, 0.16);
+      --offer-next-bg: rgba(137, 226, 25, 0.15);
+      --offer-step-active-bg: rgba(137, 226, 25, 0.18);
       --offer-pill-idle-bg: rgba(255, 255, 255, 0.08);
     }
   }
@@ -397,8 +546,8 @@
   }
 
   .offer-panel {
-    --glow-a: rgba(70, 130, 255, 0.20);
-    --glow-b: rgba(34, 184, 140, 0.18);
+    --glow-a: rgba(88, 204, 2, 0.24);
+    --glow-b: rgba(137, 226, 25, 0.18);
     position: relative;
     isolation: isolate;
     width: 100%;
@@ -411,7 +560,7 @@
     border-radius: var(--radius-panel);
     padding: clamp(20px, 3vw, 36px);
     background: color-mix(in srgb, #fff 62%, transparent);
-    box-shadow: 0 12px 36px rgba(16, 26, 51, 0.07);
+    box-shadow: 0 12px 36px rgba(75, 75, 75, 0.07);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
     backdrop-filter: blur(16px) saturate(140%);
   }
@@ -439,16 +588,16 @@
   :root[data-theme="dark"] .offer-panel {
     background: rgba(255, 255, 255, 0.07);
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.30);
-    --glow-a: rgba(90, 150, 255, 0.22);
-    --glow-b: rgba(60, 210, 180, 0.16);
+    --glow-a: rgba(88, 204, 2, 0.28);
+    --glow-b: rgba(242, 140, 40, 0.14);
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .offer-panel {
       background: rgba(255, 255, 255, 0.07);
       box-shadow: 0 12px 36px rgba(0, 0, 0, 0.30);
-      --glow-a: rgba(90, 150, 255, 0.22);
-      --glow-b: rgba(60, 210, 180, 0.16);
+      --glow-a: rgba(88, 204, 2, 0.28);
+      --glow-b: rgba(242, 140, 40, 0.14);
     }
   }
 
@@ -456,29 +605,29 @@
   .offer-panel--cs,
   .offer-panel--career {
     --panel-fill: color-mix(in srgb, #fff 66%, transparent);
-    --glow-a: rgba(37, 99, 235, 0.34);
-    --glow-b: rgba(13, 148, 136, 0.30);
-    --glow-c: rgba(56, 189, 248, 0.22);
+    --glow-a: rgba(88, 204, 2, 0.32);
+    --glow-b: rgba(137, 226, 25, 0.24);
+    --glow-c: rgba(242, 140, 40, 0.16);
     --caustic-edge: rgba(255, 255, 255, 0.56);
-    --offer-tile-shadow: 0 1px 3px rgba(30, 64, 175, 0.12);
+    --offer-tile-shadow: 0 1px 3px rgba(49, 112, 0, 0.12);
   }
 
   .offer-panel--maths {
-    --offer-track-bg: rgba(59, 130, 246, 0.12);
+    --offer-track-bg: rgba(88, 204, 2, 0.12);
     --offer-active-seg-bg: rgba(255, 255, 255, 0.90);
-    --offer-eq-bg: rgba(219, 234, 254, 0.68);
-    --offer-a2-bg: rgba(191, 219, 254, 0.72);
-    --offer-a2-ink: #1e3a8a;
-    --offer-ab-tile-bg: rgba(153, 246, 228, 0.64);
-    --offer-ab-ink: #0f766e;
-    --offer-ochre-tile-bg: rgba(253, 230, 138, 0.74);
-    --offer-b2-ink: #92400e;
+    --offer-eq-bg: rgba(239, 255, 229, 0.80);
+    --offer-a2-bg: rgba(137, 226, 25, 0.28);
+    --offer-a2-ink: #285c00;
+    --offer-ab-tile-bg: rgba(88, 204, 2, 0.16);
+    --offer-ab-ink: #397f00;
+    --offer-ochre-tile-bg: rgba(242, 140, 40, 0.24);
+    --offer-b2-ink: #6b4c00;
   }
 
   .offer-panel--liquid {
     overflow: hidden;
     background: var(--panel-fill, color-mix(in srgb, #fff 58%, transparent));
-    box-shadow: 0 18px 36px -10px rgba(16, 26, 51, 0.18);
+    box-shadow: 0 18px 36px -10px rgba(75, 75, 75, 0.18);
     -webkit-backdrop-filter: blur(6px) saturate(140%);
     backdrop-filter: blur(6px) saturate(140%);
   }
@@ -532,23 +681,23 @@
   :root[data-theme="dark"] .offer-panel--cs,
   :root[data-theme="dark"] .offer-panel--career {
     --panel-fill: rgba(255, 255, 255, 0.095);
-    --glow-a: rgba(59, 130, 246, 0.36);
-    --glow-b: rgba(20, 184, 166, 0.28);
-    --glow-c: rgba(56, 189, 248, 0.18);
-    --caustic-edge: rgba(219, 234, 254, 0.14);
+    --glow-a: rgba(88, 204, 2, 0.36);
+    --glow-b: rgba(137, 226, 25, 0.28);
+    --glow-c: rgba(242, 140, 40, 0.18);
+    --caustic-edge: rgba(239, 255, 229, 0.18);
     --offer-tile-shadow: none;
   }
 
   :root[data-theme="dark"] .offer-panel--maths {
-    --offer-track-bg: rgba(59, 130, 246, 0.18);
+    --offer-track-bg: rgba(88, 204, 2, 0.18);
     --offer-active-seg-bg: rgba(219, 234, 254, 0.30);
-    --offer-eq-bg: rgba(96, 165, 250, 0.20);
-    --offer-a2-bg: rgba(96, 165, 250, 0.26);
-    --offer-a2-ink: #dbeafe;
-    --offer-ab-tile-bg: rgba(45, 212, 191, 0.24);
-    --offer-ab-ink: #99f6e4;
-    --offer-ochre-tile-bg: rgba(251, 191, 36, 0.24);
-    --offer-b2-ink: #fde68a;
+    --offer-eq-bg: rgba(137, 226, 25, 0.16);
+    --offer-a2-bg: rgba(137, 226, 25, 0.22);
+    --offer-a2-ink: #c8f58a;
+    --offer-ab-tile-bg: rgba(88, 204, 2, 0.20);
+    --offer-ab-ink: #a9ef70;
+    --offer-ochre-tile-bg: rgba(242, 140, 40, 0.20);
+    --offer-b2-ink: #ffdf69;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -561,23 +710,23 @@
     :root:not([data-theme="light"]) .offer-panel--cs,
     :root:not([data-theme="light"]) .offer-panel--career {
       --panel-fill: rgba(255, 255, 255, 0.095);
-      --glow-a: rgba(59, 130, 246, 0.36);
-      --glow-b: rgba(20, 184, 166, 0.28);
-      --glow-c: rgba(56, 189, 248, 0.18);
-      --caustic-edge: rgba(219, 234, 254, 0.14);
+      --glow-a: rgba(88, 204, 2, 0.36);
+      --glow-b: rgba(137, 226, 25, 0.28);
+      --glow-c: rgba(242, 140, 40, 0.18);
+      --caustic-edge: rgba(239, 255, 229, 0.18);
       --offer-tile-shadow: none;
     }
 
     :root:not([data-theme="light"]) .offer-panel--maths {
-      --offer-track-bg: rgba(59, 130, 246, 0.18);
+      --offer-track-bg: rgba(88, 204, 2, 0.18);
       --offer-active-seg-bg: rgba(219, 234, 254, 0.30);
-      --offer-eq-bg: rgba(96, 165, 250, 0.20);
-      --offer-a2-bg: rgba(96, 165, 250, 0.26);
-      --offer-a2-ink: #dbeafe;
-      --offer-ab-tile-bg: rgba(45, 212, 191, 0.24);
-      --offer-ab-ink: #99f6e4;
-      --offer-ochre-tile-bg: rgba(251, 191, 36, 0.24);
-      --offer-b2-ink: #fde68a;
+      --offer-eq-bg: rgba(137, 226, 25, 0.16);
+      --offer-a2-bg: rgba(137, 226, 25, 0.22);
+      --offer-a2-ink: #c8f58a;
+      --offer-ab-tile-bg: rgba(88, 204, 2, 0.20);
+      --offer-ab-ink: #a9ef70;
+      --offer-ochre-tile-bg: rgba(242, 140, 40, 0.20);
+      --offer-b2-ink: #ffdf69;
     }
   }
 

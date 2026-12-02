@@ -6,6 +6,7 @@ interface Props {
   primaryHref?: string;
   secondaryLabel?: string;
   secondaryHref?: string;
+  variant?: "default" | "home";
 }
 
 const {
@@ -15,11 +16,44 @@ const {
   primaryHref = "https://wa.me/918011236456?text=Hi%20NPconscious%20team%2C%20I%27d%20like%20to%20talk%20about%20the%20right%20next%20step.",
   secondaryLabel = "Open Intake Form",
   secondaryHref = "/admission",
+  variant = "default",
 } = Astro.props;
 ---
 
-<section class="surface-dark section-pad border-y border-[var(--border-subtle)]">
-  <div class="container-reading text-center space-y-6">
+<section class:list={["sanctuary-cta surface-dark section-pad border-y border-[var(--border-subtle)]", variant === "home" && "sanctuary-cta--home"]}>
+  {variant === "home" && <>
+    <svg class="sanctuary-cta__basin" viewBox="0 0 1920 850" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0H1920V236C1800 236 1690 242 1590 282C1485 324 1450 410 1380 506C1285 636 1160 742 960 742C760 742 635 636 540 506C470 410 435 324 330 282C230 242 120 236 0 236Z" />
+    </svg>
+    <span class="sanctuary-cta__symbol sanctuary-cta__symbol--pi" aria-hidden="true">&pi;</span>
+    <span class="sanctuary-cta__symbol sanctuary-cta__symbol--sum" aria-hidden="true">&sum;</span>
+    <span class="sanctuary-cta__symbol sanctuary-cta__symbol--code" aria-hidden="true">&lt;/&gt;</span>
+    <span class="sanctuary-cta__symbol sanctuary-cta__symbol--money" aria-hidden="true">$</span>
+    <span class="sanctuary-cta__symbol sanctuary-cta__symbol--career" aria-hidden="true">&#8599;</span>
+    <span class="sanctuary-cta__float sanctuary-cta__float--coin" aria-hidden="true"></span>
+    <span class="sanctuary-cta__float sanctuary-cta__float--spark" aria-hidden="true">✦</span>
+  </>}
+
+  {variant === "home" && <div class="sanctuary-cta__top-action">
+    <a
+      href={primaryHref}
+      target={primaryHref.startsWith("http") ? "_blank" : undefined}
+      rel={primaryHref.startsWith("http") ? "noopener noreferrer" : undefined}
+      class="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[var(--inverse-btn-bg)] px-7 py-3 text-sm font-semibold text-[var(--inverse-btn-fg)] shadow-[0_4px_0_0_var(--inverse-btn-lip)] transition-all duration-100 hover:translate-y-[1px] hover:shadow-[0_3px_0_0_var(--inverse-btn-lip)] active:translate-y-[3px] active:shadow-[0_1px_0_0_var(--inverse-btn-lip)] sanctuary-cta__primary-link"
+    >
+      <span>{primaryLabel}</span>
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+      </svg>
+    </a>
+  </div>}
+
+  <div class:list={["container-reading text-center space-y-6", variant === "home" && "sanctuary-cta__content"]}>
+    {variant === "home" && <div class="sanctuary-cta__logo">
+      <img src="/npconscious-logo.webp" alt="Blue and green NP monogram topped with a graduation cap" width="180" height="180" loading="eager" decoding="async" />
+      <span>NPconscious</span>
+    </div>}
+
     <h2 class="section-h2 !text-[var(--text-inverse)]">
       {heading}
     </h2>
@@ -29,21 +63,21 @@ const {
     </p>
 
     <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-1">
-      <a
+      {variant !== "home" && <a
         href={primaryHref}
         target={primaryHref.startsWith("http") ? "_blank" : undefined}
         rel={primaryHref.startsWith("http") ? "noopener noreferrer" : undefined}
-        class="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[var(--inverse-btn-bg)] px-7 py-3 text-sm font-semibold text-[var(--inverse-btn-fg)] shadow-[0_4px_0_0_var(--inverse-btn-lip)] transition-all duration-100 hover:translate-y-[1px] hover:shadow-[0_3px_0_0_var(--inverse-btn-lip)] active:translate-y-[3px] active:shadow-[0_1px_0_0_var(--inverse-btn-lip)]"
+        class="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[var(--inverse-btn-bg)] px-7 py-3 text-sm font-semibold text-[var(--inverse-btn-fg)] shadow-[0_4px_0_0_var(--inverse-btn-lip)] transition-all duration-100 hover:translate-y-[1px] hover:shadow-[0_3px_0_0_var(--inverse-btn-lip)] active:translate-y-[3px] active:shadow-[0_1px_0_0_var(--inverse-btn-lip)] sanctuary-cta__primary-link"
       >
         <span>{primaryLabel}</span>
         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
         </svg>
-      </a>
+      </a>}
 
       <a
         href={secondaryHref}
-        class="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[var(--inverse-border)] bg-white/5 px-6 py-3 text-sm font-medium text-[var(--text-inverse)] transition hover:bg-white/10"
+        class="inline-flex min-h-[46px] w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[var(--inverse-border)] bg-white/5 px-6 py-3 text-sm font-medium text-[var(--text-inverse)] transition hover:bg-white/10 sanctuary-cta__secondary-link"
       >
         <span>{secondaryLabel}</span>
       </a>
@@ -67,3 +101,258 @@ const {
     </div>
   </div>
 </section>
+
+<style>
+  .sanctuary-cta--home {
+    --cta-green: #58cc02;
+    --cta-green-dark: #2b8300;
+    --cta-orange: #ff9600;
+    --cta-blue: #1cb0f6;
+    position: relative;
+    isolation: isolate;
+    min-height: 710px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5.5rem 1.5rem 4.5rem;
+    border: 0;
+    background: var(--cta-green);
+    color: #303b32;
+  }
+
+  .sanctuary-cta__basin {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: #fff;
+  }
+
+  .sanctuary-cta__content {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 800px);
+    margin: 0 auto;
+    padding-top: 0;
+    padding-bottom: 52px;
+    color: #303b32;
+  }
+
+  .sanctuary-cta__content h2 {
+    color: #203727 !important;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    letter-spacing: -0.045em;
+  }
+
+  .sanctuary-cta__content > p {
+    color: #526259 !important;
+    font-size: clamp(1rem, 1.55vw, 1.18rem);
+  }
+
+  .sanctuary-cta__content > div:nth-of-type(1) a:first-child {
+    background: #fff !important;
+    color: #31513a !important;
+  }
+
+  .sanctuary-cta--home .sanctuary-cta__primary-link {
+    background: var(--cta-green) !important;
+    color: #173a13 !important;
+    --inverse-btn-lip: #389d00;
+  }
+
+  .sanctuary-cta--home .sanctuary-cta__secondary-link {
+    border-color: #d17c00 !important;
+    background: var(--cta-orange) !important;
+    color: #3f2b06 !important;
+    font-weight: 650;
+    box-shadow: 0 4px 0 #d17c00;
+  }
+
+  .sanctuary-cta__top-action {
+    position: absolute;
+    z-index: 3;
+    top: 30px;
+    left: 50%;
+    width: min(340px, calc(100% - 40px));
+    transform: translateX(-50%);
+    text-align: center;
+  }
+
+  .sanctuary-cta__top-action a { width: 100%; }
+
+  .sanctuary-cta__content > div:last-child {
+    border-color: #e1e9df !important;
+    color: #526259 !important;
+  }
+
+  .sanctuary-cta__content > div:last-child a {
+    color: #31513a !important;
+  }
+
+  .sanctuary-cta__logo {
+    position: relative;
+    z-index: 2;
+    width: 200px;
+    min-height: 194px;
+    margin: 0 auto;
+    padding: 9px 12px 11px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    border: 1px solid #d9efc8;
+    border-radius: 30px;
+    background: #fff;
+    box-shadow: 0 8px 0 rgb(44 117 10 / 10%), 0 16px 32px rgb(34 77 18 / 10%);
+  }
+
+  .sanctuary-cta__logo img {
+    width: 164px;
+    height: 164px;
+    flex: 0 0 auto;
+    object-fit: contain;
+  }
+
+  .sanctuary-cta__logo span {
+    color: #145b83;
+    font-size: 0.95rem;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  .sanctuary-cta__float {
+    position: absolute;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    display: none;
+  }
+
+  .sanctuary-cta__symbol {
+    position: absolute;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 1.15rem;
+    font-weight: 750;
+    pointer-events: none;
+    box-shadow: 0 4px 0 rgb(35 67 32 / 12%), 0 10px 18px rgb(35 67 32 / 8%);
+  }
+
+  .sanctuary-cta__symbol--pi {
+    top: 23%;
+    left: calc(50% - 320px);
+    color: #8a4e00;
+    background: #ffbf59;
+    transform: rotate(-9deg);
+  }
+
+  .sanctuary-cta__symbol--sum {
+    top: 42%;
+    left: calc(50% - 410px);
+    color: #347800;
+    background: #c4ff75;
+    transform: rotate(8deg);
+  }
+
+  .sanctuary-cta__symbol--code {
+    top: 23%;
+    right: calc(50% - 330px);
+    width: 60px;
+    color: #fff;
+    background: var(--cta-blue);
+    font-size: 0.95rem;
+    transform: rotate(8deg);
+  }
+
+  .sanctuary-cta__symbol--money {
+    top: 42%;
+    right: calc(50% - 410px);
+    color: #8a4e00;
+    background: #ffbf59;
+    transform: rotate(-8deg);
+  }
+
+  .sanctuary-cta__symbol--career {
+    top: 52%;
+    right: calc(50% - 315px);
+    width: 42px;
+    height: 42px;
+    color: #075f92;
+    background: #b7ecff;
+    transform: rotate(8deg);
+  }
+
+  .sanctuary-cta__float--coin {
+    top: 24%;
+    left: calc(50% - 270px);
+    width: 66px;
+    height: 28px;
+    border: 3px solid #e28a00;
+    border-radius: 50%;
+    background: var(--cta-orange);
+    box-shadow: 0 5px 0 #d57e00;
+    transform: rotate(-13deg);
+  }
+
+  .sanctuary-cta__float--spark {
+    top: 23%;
+    right: calc(50% - 275px);
+    color: var(--cta-blue);
+    font-size: 2.4rem;
+    text-shadow: 0 3px 0 #168fcb;
+  }
+
+  .sanctuary-cta__float--tile {
+    top: 38%;
+    left: calc(50% - 360px);
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #c4ff75;
+    color: #3c8e00;
+    font-size: 0.75rem;
+    font-weight: 800;
+    transform: rotate(-17deg);
+  }
+
+  @media (max-width: 640px) {
+    .sanctuary-cta--home {
+      min-height: 690px;
+      padding: 4rem 1.25rem 3rem;
+    }
+
+    .sanctuary-cta__basin {
+      transform: scaleX(1.8);
+    }
+
+    .sanctuary-cta__content { padding-bottom: 28px; }
+
+    .sanctuary-cta__top-action { top: 18px; width: min(310px, calc(100% - 40px)); }
+
+    .sanctuary-cta__logo { width: 174px; min-height: 172px; border-radius: 26px; }
+    .sanctuary-cta__logo img { width: 144px; height: 144px; }
+
+    .sanctuary-cta__symbol { width: 40px; height: 40px; border-radius: 13px; font-size: 1rem; }
+    .sanctuary-cta__symbol--pi { top: 24%; left: 8%; }
+    .sanctuary-cta__symbol--sum { top: 44%; left: 7%; }
+    .sanctuary-cta__symbol--code { top: 24%; right: 8%; width: 52px; font-size: 0.82rem; }
+    .sanctuary-cta__symbol--money { top: 44%; right: 7%; }
+    .sanctuary-cta__symbol--career { top: 52%; right: 15%; width: 36px; height: 36px; }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sanctuary-cta__logo img { animation: none; }
+  }
+</style>

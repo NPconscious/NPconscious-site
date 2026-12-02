@@ -30,9 +30,9 @@ const defaultFlowData: FlowDemoData = {
   </button>
 </div>
 <style>
-  .card { background: #e6f0ea; padding: 14px; }
-  h1 { color: #2f6b52; margin: 0 0 4px; }
-  button { background: #2f6b52; color: #fff; }
+  .card { background: #efffe5; padding: 14px; }
+  h1 { color: #397f00; margin: 0 0 4px; }
+  button { background: #58cc02; color: #1c3300; }
 </style>`,
   steps: [
     { number: "01", title: "Understand the problem", tag: "Ask why" },
@@ -68,32 +68,32 @@ const previewSrcdoc = `<!doctype html>
     <meta charset="utf-8" />
     <style>
       :root {
-        --pv-bg: #fbfbf9;
-        --pv-ink: #101a33;
-        --pv-card-bg: #e6f0ea;
-        --pv-h1: #2f6b52;
-        --pv-p: #3b3b38;
-        --pv-btn-bg: #2f6b52;
-        --pv-btn-fg: #ffffff;
+        --pv-bg: #ffffff;
+        --pv-ink: #4b4b4b;
+        --pv-card-bg: #efffe5;
+        --pv-h1: #397f00;
+        --pv-p: #4b4b4b;
+        --pv-btn-bg: #58cc02;
+        --pv-btn-fg: #1c3300;
       }
       html[data-theme="dark"] {
-        --pv-bg: #0f1420;
-        --pv-ink: #eef2fb;
-        --pv-card-bg: #1b2a2a;
-        --pv-h1: #7fd1ad;
-        --pv-p: #a7b0c4;
-        --pv-btn-bg: #7fd1ad;
-        --pv-btn-fg: #0f1420;
+        --pv-bg: #131f24;
+        --pv-ink: #f7f7f7;
+        --pv-card-bg: #263a25;
+        --pv-h1: #89e219;
+        --pv-p: #c3d1d8;
+        --pv-btn-bg: #89e219;
+        --pv-btn-fg: #1c3300;
       }
       @media (prefers-color-scheme: dark) {
         html:not([data-theme="light"]) {
-          --pv-bg: #0f1420;
-          --pv-ink: #eef2fb;
-          --pv-card-bg: #1b2a2a;
-          --pv-h1: #7fd1ad;
-          --pv-p: #a7b0c4;
-          --pv-btn-bg: #7fd1ad;
-          --pv-btn-fg: #0f1420;
+          --pv-bg: #131f24;
+          --pv-ink: #f7f7f7;
+          --pv-card-bg: #263a25;
+          --pv-h1: #89e219;
+          --pv-p: #c3d1d8;
+          --pv-btn-bg: #89e219;
+          --pv-btn-fg: #1c3300;
         }
       }
       * { box-sizing: border-box; }
@@ -249,17 +249,17 @@ const lensFilterId = `${instanceId}-lens-displace`;
     --editor-bg: #1e1e1e;
     --editor-gutter: #858e99;
     --editor-text: #d4d4d4;
-    --editor-line-active: rgba(47, 107, 85, 0.34);
-    --editor-line-border: #4ec9b0;
+    --editor-line-active: rgba(88, 204, 2, 0.22);
+    --editor-line-border: #58cc02;
   }
 
   :global(:root[data-theme="dark"]) [data-flow-card] {
-    --editor-bg: #242c3d;
+    --editor-bg: #263238;
   }
 
   @media (prefers-color-scheme: dark) {
     :global(:root:not([data-theme="light"])) [data-flow-card] {
-      --editor-bg: #242c3d;
+      --editor-bg: #263238;
     }
   }
 
@@ -297,7 +297,7 @@ const lensFilterId = `${instanceId}-lens-displace`;
   }
 
   .flow-step[data-active="true"] {
-    background: var(--offer-step-active-bg, rgba(43, 107, 82, 0.14));
+    background: var(--offer-step-active-bg, rgba(88, 204, 2, 0.14));
     box-shadow: none;
   }
 

@@ -18,37 +18,141 @@ const {
   labels = ['Maths', 'Coding', 'Career Guidance'],
   hint = true,
   maxWidth = '560px',
+  behavior = 'split',
+  variant = 'default',
 } = Astro.props;
+const revealMode = behavior === 'reveal';
+const mathsMode = variant === 'maths';
+const computerScienceMode = variant === 'computer-science';
+const heroMode = variant === 'hero';
+const careerMode = variant === 'career';
 ---
 
-<div class="lo-root" data-liquid-orb style={`--lo-max:${maxWidth}`}>
+<div class:list={["lo-root", revealMode && "lo-root--reveal", mathsMode && "lo-root--maths", computerScienceMode && "lo-root--computer-science", heroMode && "lo-root--hero", careerMode && "lo-root--career"]} data-liquid-orb data-orb-behavior={behavior} style={`--lo-max:${maxWidth}`}>
   <div
     class="lo-stage"
     role="button"
     tabindex="0"
     aria-pressed="false"
-    aria-label="Unfold the orb into Maths, Coding and Career Guidance"
+    aria-label={revealMode ? "Burst the orb to reveal the visual intuition preview" : "Unfold the orb into Maths, Coding and Career Guidance"}
   >
     <div class="lo-glow" aria-hidden="true"></div>
     <div class="lo-shadow" aria-hidden="true"></div>
+    {careerMode && <div class="lo-career-symbols" aria-hidden="true">
+      <span class="lo-career-symbol lo-career-symbol--one">Academic</span>
+      <span class="lo-career-symbol lo-career-symbol--two">Roadmaps</span>
+      <span class="lo-career-symbol lo-career-symbol--three">Coaching</span>
+      <span class="lo-career-symbol lo-career-symbol--four">Skills</span>
+    </div>}
+    {mathsMode && <div class="lo-math-symbols" aria-hidden="true">
+      <span class="lo-math-symbol lo-math-symbol--one">x<sup>2</sup></span>
+      <span class="lo-math-symbol lo-math-symbol--two">π</span>
+      <span class="lo-math-symbol lo-math-symbol--three">∑</span>
+      <span class="lo-math-symbol lo-math-symbol--four">√x</span>
+      <span class="lo-math-symbol lo-math-symbol--five">2ab</span>
+      <span class="lo-math-symbol lo-math-symbol--six">½</span>
+    </div>}
+    {computerScienceMode && <div class="lo-code-symbols" aria-hidden="true">
+      <span class="lo-code-symbol lo-code-symbol--one">C</span>
+      <span class="lo-code-symbol lo-code-symbol--two">#</span>
+      <span class="lo-code-symbol lo-code-symbol--three">Python</span>
+      <span class="lo-code-symbol lo-code-symbol--four">AI</span>
+      <span class="lo-code-symbol lo-code-symbol--five">&lt;/&gt;</span>
+      <span class="lo-code-symbol lo-code-symbol--six">01</span>
+    </div>}
     {labels.map((l, i) => <span class="lo-label" data-i={i} aria-hidden="true">{l}</span>)}
   </div>
-  {hint && (
-    <p class="lo-hint" data-open="Click again to gather them back" data-closed="Click the orb to unfold">
-      Click the orb to unfold
+  {hint && !revealMode && (
+    <p
+      class="lo-hint"
+      data-open={revealMode ? "Preview revealed" : "Click again to gather them back"}
+      data-closed={revealMode ? "Click the orb to reveal the preview" : "Click the orb to unfold"}
+    >
+      {revealMode ? "Click the orb to reveal the preview" : "Click the orb to unfold"}
     </p>
   )}
 </div>
 
 <style>
   .lo-root {
-    --lo-label-bg: var(--pill-bg, #e3efe8);
-    --lo-label-fg: var(--brand-green, #2b6b52);
+    --lo-label-bg: var(--pill-bg, #efffe5);
+    --lo-label-fg: var(--brand-green, #58cc02);
     --lo-hint-fg: var(--text-muted, #5b6472);
     width: 100%;
     max-width: var(--lo-max, 560px);
     margin-inline: auto;
     text-align: center;
+  }
+  .lo-root--reveal {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 1.5rem;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    border-radius: inherit;
+    background: var(--bg-primary);
+    box-shadow: var(--shadow-card);
+  }
+  .lo-root--reveal.lo-is-revealed { display: none !important; }
+  .lo-root--reveal .lo-stage {
+    flex: 0 1 auto;
+    width: min(100%, 350px);
+    max-height: 100%;
+  }
+  .lo-root--maths {
+    --lo-glow-1: rgba(242, 124, 35, .36);
+    --lo-glow-2: rgba(255, 183, 112, .2);
+    --lo-under-1: rgba(184, 78, 15, .28);
+    --lo-under-2: rgba(222, 111, 39, .16);
+    --lo-under-core: rgba(128, 50, 10, .34);
+  }
+  .lo-root--computer-science {
+    --lo-glow-1: rgba(0, 132, 255, .34);
+    --lo-glow-2: rgba(101, 198, 255, .2);
+    --lo-under-1: rgba(0, 75, 150, .3);
+    --lo-under-2: rgba(30, 130, 205, .16);
+    --lo-under-core: rgba(5, 48, 105, .34);
+  }
+  .lo-root--hero {
+    --lo-glow-1: rgba(63, 190, 255, .3);
+    --lo-glow-2: rgba(142, 235, 215, .18);
+    --lo-under-1: rgba(42, 77, 105, .22);
+    --lo-under-2: rgba(72, 129, 151, .12);
+    --lo-under-core: rgba(28, 54, 78, .28);
+  }
+  .lo-root--career {
+    --lo-glow-1: rgba(141, 232, 76, .36);
+    --lo-glow-2: rgba(197, 247, 142, .22);
+    --lo-under-1: rgba(78, 151, 28, .28);
+    --lo-under-2: rgba(124, 194, 66, .16);
+    --lo-under-core: rgba(49, 103, 16, .3);
+  }
+  .lo-root--reveal .lo-hint {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 1.15rem;
+    margin: 0;
+  }
+  .lo-root--reveal.lo-is-bursting {
+    pointer-events: none;
+    animation: lo-reveal-cover 680ms cubic-bezier(0.18, 0.7, 0.2, 1) both;
+  }
+  .lo-root--reveal.lo-is-bursting .lo-stage :global(canvas) {
+    animation: lo-reveal-orb 680ms cubic-bezier(0.18, 0.7, 0.2, 1) both;
+  }
+  .lo-root--reveal.lo-is-bursting .lo-stage.lo-fallback::after {
+    animation: lo-reveal-orb 680ms cubic-bezier(0.18, 0.7, 0.2, 1) both;
+  }
+  .lo-root--reveal.lo-is-bursting .lo-shadow,
+  .lo-root--reveal.lo-is-bursting .lo-glow {
+    animation: lo-reveal-orb 680ms cubic-bezier(0.18, 0.7, 0.2, 1) both;
   }
   .lo-stage {
     position: relative;
@@ -62,7 +166,9 @@ const {
   .lo-stage:focus-visible { outline: 2px solid var(--lo-label-fg); outline-offset: 6px; border-radius: 24px; }
   .lo-glow {
     position: absolute; inset: 6%; border-radius: 50%; pointer-events: none; filter: blur(14px);
-    background: radial-gradient(closest-side, var(--lo-glow-1, rgba(70,130,255,.26)), var(--lo-glow-2, rgba(60,200,170,.10)) 55%, transparent 75%);
+    background:
+      radial-gradient(ellipse 42% 34% at 67% 39%, rgba(0, 102, 179, 0.22), transparent 100%),
+      radial-gradient(closest-side, var(--lo-glow-1, rgba(88,204,2,.24)), var(--lo-glow-2, rgba(137,226,25,.14)) 55%, transparent 75%);
   }
   .lo-stage :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   /* Floating: the orb bobs gently while a soft glow + shadow below breathes in sync */
@@ -74,18 +180,24 @@ const {
   }
   .lo-shadow::before {
     content: ''; position: absolute; inset: 0; border-radius: 50%; filter: blur(11px);
-    background: radial-gradient(closest-side, var(--lo-under-1, rgba(12,20,40,.38)), var(--lo-under-2, rgba(16,26,51,.16)) 60%, transparent 100%);
+    background: radial-gradient(closest-side, var(--lo-under-1, rgba(49,112,0,.28)), var(--lo-under-2, rgba(75,125,30,.14)) 60%, transparent 100%);
   }
   .lo-shadow::after {
     content: ''; position: absolute; inset: 14% 14%; border-radius: 50%; filter: blur(5px);
-    background: radial-gradient(closest-side, var(--lo-under-core, rgba(8,14,28,.56)), transparent 92%);
+    background: radial-gradient(closest-side, var(--lo-under-core, rgba(35,75,0,.38)), transparent 92%);
   }
   .lo-stage[aria-pressed="true"] .lo-shadow { top: 90%; width: 64%; }
   .lo-stage :global(canvas), .lo-label { animation: lo-float 6s ease-in-out infinite; }
   @keyframes lo-float  { 0%, 100% { translate: 0 -7px; } 50% { translate: 0 7px; } }
   @keyframes lo-shadow { 0%, 100% { scale: .84; opacity: .72; } 50% { scale: 1.04; opacity: 1; } }
+  @keyframes lo-reveal-cover { to { opacity: 0; transform: scale(1.04); filter: blur(8px); } }
+  @keyframes lo-reveal-orb { 45% { transform: scale(1.28); opacity: 1; filter: blur(2px); } to { transform: scale(1.8); opacity: 0; filter: blur(12px); } }
   @media (prefers-reduced-motion: reduce) {
     .lo-shadow, .lo-stage :global(canvas), .lo-label { animation: none; }
+    .lo-root--reveal.lo-is-bursting,
+    .lo-root--reveal.lo-is-bursting .lo-stage :global(canvas),
+    .lo-root--reveal.lo-is-bursting .lo-shadow,
+    .lo-root--reveal.lo-is-bursting .lo-glow { animation-duration: 1ms; }
   }
   .lo-label {
     position: absolute; transform: translate(-50%, 0); opacity: 0; pointer-events: none; white-space: nowrap;
@@ -97,15 +209,138 @@ const {
   .lo-stage.lo-fallback { cursor: default; }
   .lo-stage.lo-fallback::after {
     content: ''; position: absolute; inset: 19%; border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #bfe0ff, #4d9ef7 40%, #1238b8 85%);
+    background:
+      radial-gradient(ellipse 42% 34% at 67% 39%, rgba(0, 102, 179, 0.34), transparent 100%),
+      radial-gradient(circle at 35% 30%, #d8ffb8, #89e219 40%, #397f00 85%);
   }
   .lo-stage.lo-fallback .lo-label { display: none; }
+  .lo-root--reveal .lo-stage::after {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    inset: 18%;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 32% 25%, rgba(255, 255, 255, 0.98), transparent 18%),
+      radial-gradient(ellipse at 62% 66%, rgba(88, 204, 2, 0.82), transparent 63%),
+      radial-gradient(circle at 36% 32%, #67b7f5 0%, #0872bf 52%, #064c8d 100%);
+    box-shadow: inset -12px -18px 34px rgba(0, 48, 96, 0.34), 0 18px 42px rgba(0, 102, 179, 0.18);
+    opacity: 1;
+    pointer-events: none;
+    transition: opacity 180ms ease-out;
+  }
+  .lo-root--maths.lo-root--reveal .lo-stage::after {
+    background:
+      radial-gradient(circle at 32% 25%, rgba(255, 255, 255, .98), transparent 18%),
+      radial-gradient(ellipse at 62% 66%, rgba(255, 133, 48, .76), transparent 63%),
+      radial-gradient(circle at 36% 32%, #ffe1bc 0%, #f28c28 50%, #b84b0a 100%);
+    box-shadow: inset -12px -18px 34px rgba(118, 45, 8, .34), 0 18px 42px rgba(220, 105, 30, .22);
+  }
+  .lo-root--maths .lo-math-symbol {
+    border-color: rgba(255, 236, 214, .7);
+    background: rgba(145, 57, 11, .26);
+  }
+  .lo-root--computer-science.lo-root--reveal .lo-stage::after {
+    background:
+      radial-gradient(circle at 32% 25%, rgba(255, 255, 255, .98), transparent 18%),
+      radial-gradient(ellipse at 62% 66%, rgba(65, 177, 255, .74), transparent 63%),
+      radial-gradient(circle at 36% 32%, #c7eaff 0%, #248fe0 50%, #064b91 100%);
+    box-shadow: inset -12px -18px 34px rgba(0, 44, 96, .36), 0 18px 42px rgba(0, 112, 205, .22);
+  }
+  .lo-root--career.lo-root--reveal .lo-stage::after {
+    background:
+      radial-gradient(circle at 32% 25%, rgba(255, 255, 255, .98), transparent 18%),
+      radial-gradient(ellipse at 62% 66%, rgba(177, 241, 105, .76), transparent 63%),
+      radial-gradient(circle at 36% 32%, #e6ffc7 0%, #9be34d 50%, #4b9b20 100%);
+    box-shadow: inset -12px -18px 34px rgba(40, 98, 14, .28), 0 18px 42px rgba(112, 194, 45, .2);
+  }
+  .lo-math-symbols,
+  .lo-code-symbols,
+  .lo-career-symbols {
+    position: absolute;
+    z-index: 2;
+    inset: 16%;
+    pointer-events: none;
+  }
+  .lo-math-symbol,
+  .lo-code-symbol,
+  .lo-career-symbol {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    min-width: 1.65em;
+    height: 1.65em;
+    padding: 0 .22em;
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 999px;
+    color: rgba(255, 255, 255, .94);
+    background: rgba(3, 70, 126, .24);
+    box-shadow: 0 4px 18px rgba(0, 54, 103, .12);
+    font: 600 clamp(15px, 2.5vw, 23px)/1 Georgia, serif;
+    text-shadow: 0 1px 7px rgba(0, 45, 91, .45);
+    backdrop-filter: blur(3px);
+    animation: lo-math-drift 4.8s ease-in-out infinite;
+  }
+  .lo-code-symbol {
+    min-width: 2em;
+    padding-inline: .55em;
+    border-color: rgba(190, 232, 255, .68);
+    color: #eef9ff;
+    background: rgba(0, 62, 125, .3);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: clamp(12px, 2vw, 17px);
+    letter-spacing: -.06em;
+  }
+  .lo-career-symbol {
+    min-height: 2em;
+    padding-inline: .8em;
+    border-color: rgba(239, 255, 218, .72);
+    color: #f7ffed;
+    background: rgba(59, 111, 18, .28);
+    font: 600 clamp(11px, 1.55vw, 15px)/1 ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+  .lo-math-symbol sup { font-size: .56em; line-height: 0; }
+  .lo-math-symbol--one { left: 19%; top: 16%; }
+  .lo-math-symbol--two { right: 17%; top: 23%; animation-delay: -1.2s; }
+  .lo-math-symbol--three { left: 13%; top: 53%; animation-delay: -2.1s; }
+  .lo-math-symbol--four { right: 12%; top: 57%; animation-delay: -.7s; }
+  .lo-math-symbol--five { left: 35%; top: 75%; animation-delay: -1.7s; }
+  .lo-math-symbol--six { right: 31%; top: 9%; animation-delay: -2.8s; }
+  .lo-code-symbol--one { left: 18%; top: 17%; }
+  .lo-code-symbol--two { right: 14%; top: 24%; animation-delay: -1.4s; }
+  .lo-code-symbol--three { left: 12%; top: 54%; animation-delay: -2.2s; }
+  .lo-code-symbol--four { right: 12%; top: 57%; animation-delay: -.8s; }
+  .lo-code-symbol--five { left: 35%; top: 75%; animation-delay: -1.8s; }
+  .lo-code-symbol--six { right: 31%; top: 9%; animation-delay: -2.7s; }
+  .lo-career-symbol--one { left: 7%; top: 21%; }
+  .lo-career-symbol--two { right: 4%; top: 38%; animation-delay: -1.4s; }
+  .lo-career-symbol--three { left: 3%; top: 61%; animation-delay: -2.2s; }
+  .lo-career-symbol--four { right: 16%; top: 75%; animation-delay: -.8s; }
+  .lo-root--maths.lo-is-bursting .lo-math-symbols { animation: lo-reveal-orb 680ms cubic-bezier(.18,.7,.2,1) both; }
+  .lo-root--computer-science.lo-is-bursting .lo-code-symbols { animation: lo-reveal-orb 680ms cubic-bezier(.18,.7,.2,1) both; }
+  .lo-root--career.lo-is-bursting .lo-career-symbols { animation: lo-reveal-orb 680ms cubic-bezier(.18,.7,.2,1) both; }
+  @keyframes lo-math-drift { 0%, 100% { translate: 0 -4px; } 50% { translate: 0 5px; } }
+  .lo-root--reveal .lo-stage :global(canvas) { z-index: 1; }
+  .lo-root--hero .lo-stage.lo-fallback::after {
+    background:
+      radial-gradient(ellipse 24% 18% at 72% 35%, rgba(255, 150, 72, .28), transparent 100%),
+      radial-gradient(ellipse 42% 34% at 67% 39%, rgba(77, 220, 255, .44), transparent 100%),
+      radial-gradient(circle at 35% 30%, #dcffe8, #49bff1 42%, #1238b8 88%);
+  }
+  .lo-root--reveal .lo-stage.lo-webgl-ready::after { opacity: 0; }
+  .lo-root--reveal.lo-is-bursting .lo-stage::after {
+    animation: lo-reveal-orb 680ms cubic-bezier(0.18, 0.7, 0.2, 1) both;
+  }
 </style>
 
 <script>
   // @ts-nocheck
   const cleanups = [];
   let swapGen = 0;
+  let orbModulePromise;
 
   function scheduleOrbMount(fn) {
     if ('requestIdleCallback' in window) {
@@ -116,41 +351,143 @@ const {
     return () => window.clearTimeout(id);
   }
 
+  function mountStaticFallback(root) {
+    const stage = root.querySelector('.lo-stage');
+    const hint = root.querySelector('.lo-hint');
+    if (!stage) return () => {};
+    stage.classList.add('lo-fallback');
+    stage.querySelector('canvas')?.remove();
+    if (root.dataset.orbBehavior !== 'reveal') return () => {};
+
+    let timer = 0, opened = false;
+    const reveal = () => {
+      if (opened) return;
+      opened = true;
+      root.classList.add('lo-is-bursting');
+      stage.setAttribute('aria-pressed', 'true');
+      if (hint) hint.textContent = hint.dataset.open;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      timer = window.setTimeout(() => {
+        const content = root.closest('[data-orb-reveal]')?.querySelector('[data-orb-reveal-content]');
+        if (content) {
+          content.removeAttribute('data-locked');
+          content.removeAttribute('aria-hidden');
+          content.inert = false;
+        }
+        root.classList.add('lo-is-revealed');
+      }, reduced ? 0 : 680);
+    };
+    const onKey = (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        reveal();
+      }
+    };
+    stage.addEventListener('click', reveal);
+    stage.addEventListener('keydown', onKey);
+    return () => {
+      window.clearTimeout(timer);
+      stage.removeEventListener('click', reveal);
+      stage.removeEventListener('keydown', onKey);
+    };
+  }
+
   function init() {
+    document.querySelectorAll('[data-orb-reveal]').forEach((shell) => {
+      if (shell.querySelector('[data-liquid-orb]')) return;
+      const content = shell.querySelector('[data-orb-reveal-content]');
+      if (!content) return;
+      content.removeAttribute('data-locked');
+      content.removeAttribute('aria-hidden');
+      content.inert = false;
+    });
+
     const roots = Array.from(document.querySelectorAll('[data-liquid-orb]')).filter(
       (root) => !root.dataset.loReady
     );
     if (roots.length === 0) return;
+    const gen = ++swapGen;
 
     roots.forEach((root) => {
+      const stage = root.querySelector('.lo-stage');
+      if (!stage) return;
       root.dataset.loReady = 'pending';
-    });
+      stage.classList.add('lo-fallback');
+      let canceled = false;
+      let observer;
+      let cancelSchedule = () => {};
 
-    const gen = ++swapGen;
-    let mounted = false;
-    const cancelSchedule = scheduleOrbMount(() => {
-      if (gen !== swapGen) return;
-      import('../scripts/liquid-orb').then(({ mountLiquidOrb }) => {
-        if (gen !== swapGen) return;
-        mounted = true;
-        roots.forEach((root) => {
-          if (!document.body.contains(root) || root.dataset.loReady === '1') return;
-          root.dataset.loReady = '1';
-          cleanups.push(mountLiquidOrb(root));
+      const cleanupWait = () => {
+        canceled = true;
+        observer?.disconnect();
+        cancelSchedule();
+        if (root.dataset.loReady === 'pending') delete root.dataset.loReady;
+      };
+      cleanups.push(cleanupWait);
+
+      const load = () => {
+        if (canceled || gen !== swapGen) return;
+        cancelSchedule = scheduleOrbMount(() => {
+          if (canceled || gen !== swapGen || !document.body.contains(root)) return;
+          orbModulePromise ??= import('../scripts/liquid-orb');
+          orbModulePromise.then(({ mountLiquidOrb }) => {
+            if (canceled || gen !== swapGen || !document.body.contains(root)) return;
+            root.dataset.loReady = '1';
+            try {
+              cleanups.push(mountLiquidOrb(root));
+            } catch (error) {
+              console.error('Liquid orb failed to mount:', error);
+              cleanups.push(mountStaticFallback(root));
+            }
+          }).catch((error) => {
+            if (canceled || gen !== swapGen || !document.body.contains(root)) return;
+            console.error('Liquid orb module failed to load:', error);
+            root.dataset.loReady = '1';
+            cleanups.push(mountStaticFallback(root));
+          });
         });
-      });
-    });
-    cleanups.push(() => {
-      cancelSchedule();
-      if (!mounted) {
-        roots.forEach((root) => {
-          if (root.dataset.loReady === 'pending') delete root.dataset.loReady;
-        });
+      };
+
+      if ('IntersectionObserver' in window) {
+        observer = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            observer = undefined;
+            load();
+          }
+        }, { rootMargin: '240px 0px' });
+        observer.observe(stage);
+      } else {
+        load();
       }
     });
   }
 
   init();
+  if (import.meta.hot) {
+    import.meta.hot.dispose(() => {
+      swapGen++;
+      cleanups.splice(0).forEach((fn) => fn());
+      document.querySelectorAll('[data-orb-reveal]').forEach((shell) => {
+        const root = shell.querySelector('[data-liquid-orb]');
+        const content = shell.querySelector('[data-orb-reveal-content]');
+        if (content) {
+          content.setAttribute('data-locked', '');
+          content.setAttribute('aria-hidden', 'true');
+          content.inert = true;
+        }
+        if (root) {
+          root.classList.remove('lo-is-revealed', 'lo-is-bursting', 'lo-fallback', 'lo-webgl-ready');
+          root.hidden = false;
+          delete root.dataset.loReady;
+          const stage = root.querySelector('.lo-stage');
+          const hint = root.querySelector('.lo-hint');
+          stage?.setAttribute('aria-pressed', 'false');
+          if (hint) hint.textContent = hint.dataset.closed;
+        }
+      });
+    });
+  }
   document.addEventListener('astro:before-swap', () => {
     swapGen++;
     cleanups.splice(0).forEach((fn) => fn());

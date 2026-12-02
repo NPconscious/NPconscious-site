@@ -25,16 +25,56 @@ export function mountLiquidOrb(root) {
   const hint = root.querySelector('.lo-hint');
   const labs = Array.from(root.querySelectorAll('.lo-label'));
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealMode = root.dataset.orbBehavior === 'reveal';
+  let revealTimeout = 0, destroyed = false, teardown = () => {};
+
+  function revealBehindOrb() {
+    const shell = root.closest('[data-orb-reveal]');
+    const content = shell && shell.querySelector('[data-orb-reveal-content]');
+    if (content) {
+      content.removeAttribute('data-locked');
+      content.removeAttribute('aria-hidden');
+      content.inert = false;
+      content.querySelector('[role="tab"]')?.focus({ preventScroll: true });
+    }
+    teardown();
+    root.classList.add('lo-is-revealed');
+  }
+
+  function startReveal() {
+    if (!revealMode || root.classList.contains('lo-is-bursting')) return;
+    root.classList.add('lo-is-bursting');
+    stage.setAttribute('aria-pressed', 'true');
+    if (hint) hint.textContent = hint.dataset.open;
+    revealTimeout = window.setTimeout(revealBehindOrb, reduce ? 0 : 680);
+  }
 
   let renderer;
   try {
     renderer = new WebGLRenderer({ alpha: true, antialias: true });
   } catch (e) {
     stage.classList.add('lo-fallback');
-    return () => {};
+    if (!revealMode) return () => {};
+    const onFallbackClick = () => startReveal();
+    const onFallbackKey = (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        startReveal();
+      }
+    };
+    stage.addEventListener('click', onFallbackClick);
+    stage.addEventListener('keydown', onFallbackKey);
+    teardown = () => {
+      if (destroyed) return;
+      destroyed = true;
+      window.clearTimeout(revealTimeout);
+      stage.removeEventListener('click', onFallbackClick);
+      stage.removeEventListener('keydown', onFallbackKey);
+    };
+    return teardown;
   }
   renderer.setClearColor(0x000000, 0);
-  const dprCap = window.innerWidth < 700 ? 1.25 : 1.75; // the raymarched liquid is fill-rate heavy
+  const dprCap = window.innerWidth < 700 ? 1.2 : 1.45; // keep raymarching within a mobile-friendly fill rate
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
   stage.appendChild(renderer.domElement);
 
@@ -52,7 +92,7 @@ export function mountLiquidOrb(root) {
     'mix(mix(hash(i+vec3(0.0,0.0,1.0)),hash(i+vec3(1.0,0.0,1.0)),f.x),mix(hash(i+vec3(0.0,1.0,1.0)),hash(i+vec3(1.0,1.0,1.0)),f.x),f.y),f.z);}';
   const lV = 'varying vec2 vUv;void main(){vUv=position.xy;gl_Position=vec4(position.xy,0.0,1.0);}';
   const lF = NZ +
-    'uniform float uTime;uniform float uP;uniform float uGlass;uniform float uHover;uniform float uRipT;uniform float uRipA;' +
+    'uniform float uTime;uniform float uP;uniform float uGlass;uniform float uHover;uniform float uRipT;uniform float uRipA;uniform float uOrange;uniform float uBlue;uniform float uCareerGreen;uniform float uHeroOriginal;' +
     'uniform float uK;uniform float uR;uniform float uAsp;uniform float uTan;' +
     'uniform vec3 uC0;uniform vec3 uC1;uniform vec3 uC2;uniform vec3 uPtrW;uniform vec3 uRipW;varying vec2 vUv;' +
     'float smin(float a,float b,float k){float h=clamp(0.5+0.5*(b-a)/k,0.0,1.0);return mix(b,a,h)-k*h*(1.0-h);}' +
@@ -77,15 +117,25 @@ export function mountLiquidOrb(root) {
     ' vec3 q=p*0.8;q+=0.6*vec3(vn(q*1.2+uTime*0.05),vn(q*1.2+7.0-uTime*0.04),vn(q*1.2+3.0));' +
     ' float g=smoothstep(0.50,0.78,vn(q*1.4+vec3(5.0,uTime*0.06,1.0)));' +
     ' float o=smoothstep(0.52,0.80,vn(q*1.3+vec3(-3.0,2.0,uTime*0.05)));' +
-    ' vec3 col=mix(vec3(0.07,0.22,0.72),vec3(0.30,0.62,0.98),clamp(n.y*0.5+0.55+0.15*vn(q*2.0),0.0,1.0));' +
-    ' col=mix(col,vec3(0.13,0.72,0.55),g*0.55);col=mix(col,vec3(0.98,0.74,0.28),o*0.45);' +
+    ' float blueAccent=0.72+0.28*smoothstep(0.56,0.84,vn(q*1.55+vec3(-4.0,5.0,uTime*0.035)));' +
+    ' vec3 col=mix(vec3(0.18,0.48,0.02),vec3(0.54,0.88,0.12),clamp(n.y*0.5+0.55+0.15*vn(q*2.0),0.0,1.0));' +
+    ' col=mix(col,vec3(0.20,0.78,0.04),g*0.55);col=mix(col,vec3(1.0,0.78,0.04),o*0.45);col=mix(col,vec3(0.01,0.32,0.72),blueAccent);' +
     ' float a0=pow(max(1.0-length(p-uC0)/(uR*1.8),0.0),2.0);float a1=pow(max(1.0-length(p-uC1)/(uR*1.8),0.0),2.0);float a2=pow(max(1.0-length(p-uC2)/(uR*1.8),0.0),2.0);' +
     ' vec3 wt=vec3(a0,a1,a2)/(a0+a1+a2+0.001);' +
-    ' vec3 tint=wt.x*vec3(0.22,0.52,1.0)+wt.y*vec3(0.13,0.78,0.58)+wt.z*vec3(0.98,0.76,0.30);' +
+    ' vec3 tintGreen=wt.x*vec3(0.54,0.88,0.12)+wt.y*vec3(0.20,0.78,0.04)+wt.z*vec3(1.0,0.78,0.04);' +
+    ' vec3 tint=mix(tintGreen,vec3(0.01,0.32,0.72),0.80);' +
     ' col=mix(col,tint,smoothstep(0.12,0.55,uP)*0.75);' +
+    ' vec3 heroCol=mix(vec3(0.07,0.22,0.72),vec3(0.30,0.62,0.98),clamp(n.y*0.5+0.55+0.15*vn(q*2.0),0.0,1.0));' +
+    ' heroCol=mix(heroCol,vec3(0.13,0.72,0.55),g*0.55);heroCol=mix(heroCol,vec3(0.98,0.74,0.28),o*0.45);heroCol=mix(heroCol,vec3(1.0,0.43,0.12),o*0.16);' +
+    ' col=mix(col,heroCol,uHeroOriginal);' +
+    ' col=mix(col,vec3(0.95,0.43,0.10),uOrange);' +
+    ' col=mix(col,vec3(0.035,0.42,0.88),uBlue);' +
+    ' col=mix(col,vec3(0.55,0.88,0.28),uCareerGreen);' +
     ' vec3 L=normalize(vec3(-0.4,0.7,0.6));vec3 h=normalize(L+v);' +
     ' float spec=pow(max(dot(n,h),0.0),70.0);float soft=pow(max(dot(n,h),0.0),8.0)*0.18;' +
-    ' col+=vec3(0.75,0.95,1.0)*fr*0.55+vec3(1.0)*spec*0.9+vec3(0.8,0.95,1.0)*soft;col*=0.92+0.1*ndv;' +
+    ' vec3 rimTint=mix(vec3(0.88,1.0,0.72),vec3(0.75,0.95,1.0),uHeroOriginal);' +
+    ' vec3 softTint=mix(vec3(0.88,1.0,0.72),vec3(0.8,0.95,1.0),uHeroOriginal);' +
+    ' col+=rimTint*fr*0.55+vec3(1.0)*spec*0.9+softTint*soft;col*=0.92+0.1*ndv;' +
     ' float a=mix(0.90,0.97,fr);a=mix(a,clamp(0.14+0.62*fr+spec*0.8,0.0,0.95),uGlass);' +
     ' gl_FragColor=vec4(col,a*edge);}';
 
@@ -93,6 +143,10 @@ export function mountLiquidOrb(root) {
     vertexShader: lV, fragmentShader: lF, transparent: true, depthTest: false, depthWrite: false,
     uniforms: {
       uTime: { value: 0 }, uP: { value: 0 }, uGlass: { value: 0 }, uHover: { value: 0 }, uRipT: { value: 9 }, uRipA: { value: 0.09 },
+      uOrange: { value: root.classList.contains('lo-root--maths') ? 0.9 : 0 },
+      uBlue: { value: root.classList.contains('lo-root--computer-science') ? 0.9 : 0 },
+      uCareerGreen: { value: root.classList.contains('lo-root--career') ? 0.9 : 0 },
+      uHeroOriginal: { value: root.classList.contains('lo-root--hero') ? 1 : 0 },
       uK: { value: 0.03 }, uR: { value: 1.25 }, uAsp: { value: 1 }, uTan: { value: Math.tan((FOV * Math.PI) / 360) },
       uC0: { value: new Vector3() }, uC1: { value: new Vector3() }, uC2: { value: new Vector3() },
       uPtrW: { value: new Vector3(0, 0, 1.25) }, uRipW: { value: new Vector3(0, 0, 1.25) },
@@ -110,7 +164,7 @@ export function mountLiquidOrb(root) {
     ' float h=clamp(vP.y*uK+0.5+0.08*sin(vP.x*5.0+vP.z*4.0+uTime*0.6),0.0,1.0);' +
     ' vec3 col=mix(uC1,uC2,smoothstep(0.0,1.0,h));col=mix(col,uC3,smoothstep(0.55,1.0,h)*0.5);' +
     ' vec3 L=normalize(vec3(-0.4,0.7,0.6));vec3 hv=normalize(L+v);float spec=pow(max(dot(n,hv),0.0),70.0);float soft=pow(max(dot(n,hv),0.0),8.0)*0.18;' +
-    ' col+=vec3(0.75,0.95,1.0)*fr*0.5+vec3(1.0)*spec*0.9+vec3(0.8,0.95,1.0)*soft;gl_FragColor=vec4(col,mix(0.92,0.98,fr));}';
+    ' col+=vec3(0.88,1.0,0.72)*fr*0.5+vec3(1.0)*spec*0.9+vec3(0.88,1.0,0.72)*soft;gl_FragColor=vec4(col,mix(0.92,0.98,fr));}';
   const allMats = [];
   function M(c1, c2, c3, k) {
     const m = new ShaderMaterial({
@@ -119,7 +173,7 @@ export function mountLiquidOrb(root) {
     });
     allMats.push(m); return m;
   }
-  const BD = 0x1238b8, BL = 0x4d9ef7, GR = 0x22b88c, GO = 0xfabd47;
+  const BD = 0x397f00, BL = 0x58cc02, GR = 0x89e219, GO = 0xffc800;
   const V = (x, y) => new Vector3(x, y, 0);
   function addBar(grp, mat, a, b, r) {
     const A = V(a[0], a[1]), B = V(b[0], b[1]);
@@ -182,6 +236,13 @@ export function mountLiquidOrb(root) {
   }
   function onLeave() { tgtHover = 0; }
   function toggle() {
+    if (revealMode) {
+      u.uRipW.value.copy(ptr).normalize().multiplyScalar(1.25);
+      u.uRipA.value = 0.34;
+      ripT = 0;
+      startReveal();
+      return;
+    }
     T = T ? 0 : 1; ripT = 0;
     u.uRipW.value.copy(ptr).normalize().multiplyScalar(1.25); u.uRipA.value = T ? 0.10 : 0.06; settled = false;
     stage.setAttribute('aria-pressed', String(!!T));
@@ -205,7 +266,7 @@ export function mountLiquidOrb(root) {
     return dt;
   };
   const tmp = new Vector3(), sp = reduce ? 0.25 : 2.5;
-  let t = 0, raf = 0, onScreen = true;
+  let t = 0, raf = 0, onScreen = !('IntersectionObserver' in window), firstFrame = true;
 
   function frame() {
     raf = 0;
@@ -235,9 +296,18 @@ export function mountLiquidOrb(root) {
       }
     }
     renderer.render(scene, camera);
+    if (firstFrame) {
+      firstFrame = false;
+      const gl = renderer.getContext();
+      if (gl.getError() === gl.NO_ERROR) {
+        stage.classList.remove('lo-fallback');
+        stage.classList.add('lo-webgl-ready');
+      }
+      else stage.classList.add('lo-fallback');
+    }
     schedule();
   }
-  function schedule() { if (!raf && onScreen && !document.hidden) { getDelta(); raf = requestAnimationFrame(frame); } }
+  function schedule() { if (!destroyed && !raf && onScreen && !document.hidden) { getDelta(); raf = requestAnimationFrame(frame); } }
   const io = window.IntersectionObserver
     ? new IntersectionObserver((en) => { onScreen = en[0].isIntersecting; if (onScreen) schedule(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } })
     : null;
@@ -247,7 +317,10 @@ export function mountLiquidOrb(root) {
   schedule();
 
   /* ---------------- teardown (route changes / view transitions) ---------------- */
-  return function destroy() {
+  teardown = function destroy() {
+    if (destroyed) return;
+    destroyed = true;
+    window.clearTimeout(revealTimeout);
     if (raf) cancelAnimationFrame(raf);
     if (io) io.disconnect(); if (ro) ro.disconnect(); else window.removeEventListener('resize', resize);
     document.removeEventListener('visibilitychange', onVis);
@@ -258,4 +331,5 @@ export function mountLiquidOrb(root) {
     renderer.dispose(); renderer.domElement.remove();
     delete root.dataset.loReady;
   };
+  return teardown;
 }

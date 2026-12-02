@@ -1,13 +1,11 @@
 ---
 import ThinkingFlowCard from "./ThinkingFlowCard.astro";
+import LiquidOrb from "./LiquidOrb.astro";
 
-const fillerContent = {
+const sectionContent = {
   heading: "Computer Science",
-  highlights: [
-    { label: "Learn", text: "Beginner Python and web basics" },
-    { label: "Format", text: "Small batches, live mentor-led sessions" },
-    { label: "Schedule", text: "Weekend and weekday slots" },
-  ],
+  tagline: "Learn to Build Your Own Logic.",
+  description: "We teach you the fundamentals so well that you can figure out the rest on your own.",
   ctaLabel: "Explore Computer Science",
   ctaHref: "/computer-science",
 };
@@ -16,24 +14,19 @@ const fillerContent = {
 <!-- Row 2: Computer Science (Copy Left, Interactive Thinking Flow Right) -->
 <div class="offering-row offering-row--reverse">
   <div class="offering-copy offering-copy--cs" data-reveal>
-    <h2 class="section-h2 !text-3xl sm:!text-4xl">{fillerContent.heading}</h2>
+    <h2 class="section-h2 !text-3xl sm:!text-4xl">{sectionContent.heading}</h2>
 
-    <ul class="offering-bullets--cs">
-      {
-        fillerContent.highlights.map((item) => (
-          <li class="flex items-start gap-2.5">
-            <span class="mt-[10px] h-1.5 w-1.5 rounded-full bg-[var(--accent-sage)] shrink-0" aria-hidden="true" />
-            <span>
-              <strong class="font-semibold text-[var(--text-primary)]">{item.label}:</strong> {item.text}
-            </span>
-          </li>
-        ))
-      }
-    </ul>
+    <div class="space-y-2">
+      <div class="home-slogan home-slogan--computer-science">
+        <img class="home-slogan__art" src="/home-study-mentor.webp" alt="" aria-hidden="true" width="1200" height="675" loading="lazy" decoding="async" style="display:none" />
+        <h3 class="text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-primary)]">{sectionContent.tagline}</h3>
+      </div>
+      <p class="text-base sm:text-lg leading-relaxed italic text-[var(--text-secondary)]">{sectionContent.description}</p>
+    </div>
 
     <div>
-      <a href={fillerContent.ctaHref} class="btn-pill-primary">
-        <span>{fillerContent.ctaLabel}</span>
+      <a href={sectionContent.ctaHref} class="btn-pill-primary btn-pill-subject btn-pill-subject--computer-science">
+        <span>{sectionContent.ctaLabel}</span>
         <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
         </svg>
@@ -42,6 +35,11 @@ const fillerContent = {
   </div>
 
   <div class="offering-panel-col min-w-0" data-reveal>
-    <ThinkingFlowCard />
+    <div class="orb-preview-reveal" data-orb-reveal>
+      <div class="orb-preview-reveal__content" data-orb-reveal-content data-locked inert aria-hidden="true">
+        <ThinkingFlowCard />
+      </div>
+      <LiquidOrb labels={[]} behavior="reveal" variant="computer-science" maxWidth="350px" />
+    </div>
   </div>
 </div>
