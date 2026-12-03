@@ -281,10 +281,16 @@
 
   @media (max-width: 819px) {
     .home-slogan__art { right: -44px; width: 300px; height: 169px; }
-    .home-slogan--hero .home-slogan__art { left: -135px; right: auto; width: 280px; height: 158px; transform: translateY(-50%); clip-path: inset(0 0 0 55%); }
+    .home-slogan--hero .home-slogan__art { left: auto; right: -126px; width: 280px; height: 158px; transform: translateY(-50%); clip-path: inset(0 0 0 55%); }
     .home-slogan--maths .home-slogan__art { top: -54px; right: -170px; left: auto; width: 275px; height: 155px; transform: translateY(-15%); clip-path: inset(8% 0 0 55%); }
     .home-slogan--computer-science .home-slogan__art { top: 0; left: -280px; right: auto; width: 280px; height: 158px; transform: translateY(-15%); clip-path: inset(18% 55% 0 0); }
     .home-slogan--career .home-slogan__art { top: -28px; right: -215px; left: auto; width: 240px; height: 135px; transform: none; clip-path: inset(0 0 0 42%); }
+  }
+
+  @media (max-width: 639px) {
+    #reviews-carousel-stage [data-review-card] {
+      width: min(296px, calc(100% - 1rem)) !important;
+    }
   }
 
   .orb-preview-reveal__content[data-locked] {
