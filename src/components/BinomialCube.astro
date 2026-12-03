@@ -1,0 +1,440 @@
+---
+/**
+ * BinomialCube.astro — guided (a+b)³ cube for the Mathematics hero.
+ * Sibling of LiquidOrb: same canvas setup idea, solid + geometric instead of liquid.
+ *
+ * Usage:  import BinomialCube from '../components/BinomialCube.astro';
+ *         <BinomialCube layout="stacked" />
+ */
+interface Props {
+  class?: string;
+  layout?: 'split' | 'stacked';
+}
+
+const { class: className = '', layout = 'stacked' } = Astro.props;
+
+const steps = [
+  { title: 'Whole cube',     caption: 'This cube is a + b long on every side.',                         label: null },
+  { title: 'Split into 8',   caption: 'Cut it along three flat planes and you get 8 pieces.',            label: null },
+  { title: 'The big block',  caption: 'This big block is a × a × a.',                                    label: 'a³' },
+  { title: 'Three slabs',    caption: 'Three flat slabs, each a × a × b.',                               label: '3 × a²b' },
+  { title: 'Three rods',     caption: 'Three long rods, each a × b × b.',                                label: '3 × ab²' },
+  { title: 'The small cube', caption: 'One little cube, b × b × b.',                                     label: 'b³' },
+  { title: 'Rebuilt',        caption: 'Put them back and a³ + 3a²b + 3ab² + b³ fills the whole cube.',   label: null },
+];
+---
+
+<section
+  class:list={['bc', layout === 'stacked' && 'bc--stacked', className]}
+  data-binomial-cube
+  data-bc-state="loading"
+  data-step="0"
+  data-captions={JSON.stringify(steps.map((s) => s.caption))}
+  data-labels={JSON.stringify(steps.map((s) => s.label))}
+  aria-label="Interactive cube showing why (a + b) cubed expands the way it does"
+>
+  <div class="bc__stage">
+    <div
+      class="bc__canvas"
+      data-canvas
+      role="img"
+      aria-label="A 3D cube made of 8 coloured blocks that splits apart and fits back together"
+    >
+      <div class="bc__skeleton" aria-hidden="true">
+        <div class="bc__skeleton-shadow"></div>
+        <svg class="bc__skeleton-cube" viewBox="0 0 220 220" fill="none">
+          <path class="bc__facet bc__facet--top" d="M110 28 L186 70 L110 112 L34 70 Z" />
+          <path class="bc__facet bc__facet--left" d="M34 70 L110 112 L110 192 L34 150 Z" />
+          <path class="bc__facet bc__facet--right" d="M110 112 L186 70 L186 150 L110 192 Z" />
+          <path class="bc__skeleton-edge" d="M110 28 L186 70 L186 150 L110 192 L34 150 L34 70 Z M34 70 L110 112 L186 70 M110 112 L110 192" />
+        </svg>
+      </div>
+    </div>
+    <p class="bc__hint" data-hint>Tap cube or Next to split</p>
+  </div>
+
+  <div class="bc__panel">
+    <div class="bc__formula" role="group" aria-label="Formula">
+      <button type="button" class="bc-lhs" data-term="lhs" data-go-step="0" data-state="on" aria-label="Show whole cube (a + b) cubed" aria-pressed="true">(a+b)<sup>3</sup></button>
+      <span class="bc-op" data-term="op" data-state="on">=</span>
+      <button type="button" class="bc-term" data-term="a3" data-go-step="2" data-state="on" style="--c: var(--bc-a3-ui); --p: var(--bc-a3-piece)" aria-label="Focus a cubed block" aria-pressed="false">a<sup>3</sup></button>
+      <span class="bc-op" data-term="op" data-state="on">+</span>
+      <button type="button" class="bc-term" data-term="a2b" data-go-step="3" data-state="on" style="--c: var(--bc-a2b-ui); --p: var(--bc-a2b-piece)" aria-label="Focus 3 a squared b slabs" aria-pressed="false">3a<sup>2</sup>b</button>
+      <span class="bc-op" data-term="op" data-state="on">+</span>
+      <button type="button" class="bc-term" data-term="ab2" data-go-step="4" data-state="on" style="--c: var(--bc-ab2-ui); --p: var(--bc-ab2-piece)" aria-label="Focus 3 a b squared rods" aria-pressed="false">3ab<sup>2</sup></button>
+      <span class="bc-op" data-term="op" data-state="on">+</span>
+      <button type="button" class="bc-term" data-term="b3" data-go-step="5" data-state="on" style="--c: var(--bc-b3-ui); --p: var(--bc-b3-piece)" aria-label="Focus b cubed small cube" aria-pressed="false">b<sup>3</sup></button>
+    </div>
+
+    <p class="bc__caption" data-caption aria-live="polite" aria-atomic="true">{steps[0].caption}</p>
+
+    <div class="bc__controls">
+      <div class="bc__btns">
+        <button type="button" class="bc__btn" data-back disabled>Back</button>
+        <button type="button" class="bc__btn bc__btn--primary" data-next>Next</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // @ts-nocheck
+  let cubeModulePromise;
+  let swapGen = 0;
+  const cleanups = [];
+
+  function scheduleCubeMount(cb) {
+    if (typeof window === 'undefined') return () => {};
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(cb, { timeout: 140 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const rafId = window.requestAnimationFrame(cb);
+    return () => window.cancelAnimationFrame(rafId);
+  }
+
+  function boot() {
+    const roots = Array.from(document.querySelectorAll('[data-binomial-cube]')).filter(
+      (el) => !el.__bc && !el.dataset.bcLoading
+    );
+    if (roots.length === 0) return;
+
+    const gen = ++swapGen;
+    roots.forEach((root) => {
+      const canvasHost = root.querySelector('[data-canvas]');
+      if (!canvasHost) return;
+      root.dataset.bcLoading = '1';
+      root.dataset.bcState = 'loading';
+
+      let canceled = false;
+      let observer;
+      let cancelSchedule = () => {};
+
+      const cancelWait = () => {
+        canceled = true;
+        observer?.disconnect();
+        cancelSchedule();
+        delete root.dataset.bcLoading;
+      };
+      cleanups.push(cancelWait);
+
+      const load = () => {
+        if (canceled || gen !== swapGen) return;
+        cancelSchedule = scheduleCubeMount(() => {
+          if (canceled || gen !== swapGen || !document.body.contains(root)) return;
+          cubeModulePromise ??= import('../scripts/binomial-cube');
+          cubeModulePromise.then(({ mountBinomialCube }) => {
+            if (canceled || gen !== swapGen || !document.body.contains(root)) return;
+            delete root.dataset.bcLoading;
+            try {
+              const dispose = mountBinomialCube(root);
+              if (typeof dispose === 'function') cleanups.push(dispose);
+            } catch (error) {
+              console.error('BinomialCube failed to mount:', error);
+              root.dataset.bcState = 'fallback';
+            }
+          }).catch((error) => {
+            if (canceled || gen !== swapGen || !document.body.contains(root)) return;
+            console.error('BinomialCube module failed to load:', error);
+            delete root.dataset.bcLoading;
+            root.dataset.bcState = 'fallback';
+          });
+        });
+      };
+
+      if ('IntersectionObserver' in window) {
+        observer = new IntersectionObserver((entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            observer.disconnect();
+            observer = undefined;
+            load();
+          }
+        }, { rootMargin: '200px 0px' });
+        observer.observe(canvasHost);
+      } else {
+        load();
+      }
+    });
+  }
+
+  boot();
+  document.addEventListener('astro:page-load', boot);
+  document.addEventListener('astro:before-swap', () => {
+    swapGen++;
+    cleanups.splice(0).forEach((fn) => fn());
+    document.querySelectorAll('[data-binomial-cube]').forEach((el) => el.__bc?.dispose());
+  });
+</script>
+
+<style>
+  .bc {
+    --bc-text: var(--text-primary, #4b4b4b);
+    --bc-muted: var(--text-muted, #777777);
+    --bc-surface: var(--bg-primary, #ffffff);
+    --bc-border: var(--border-subtle, rgba(75, 75, 75, 0.12));
+    /* defaults until JS fills in the palette */
+    --bc-a3-piece: #9db0f7;  --bc-a3-pill: #1f5ca8;  --bc-a3-ui: #1f5ca8;
+    --bc-a2b-piece: #8fd4cc; --bc-a2b-pill: #14766b; --bc-a2b-ui: #14766b;
+    --bc-ab2-piece: #f4c79c; --bc-ab2-pill: #a65710; --bc-ab2-ui: #a65710;
+    --bc-b3-piece: #99d9b8;  --bc-b3-pill: #2e6b00;  --bc-b3-ui: #2e6b00;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2.5rem);
+    align-items: center;
+    color: var(--bc-text);
+    font-family: var(--font-sans);
+  }
+
+  .bc--stacked {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.45rem;
+  }
+
+  .bc__stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+  .bc__canvas {
+    position: relative;
+    width: 100%;
+    height: clamp(280px, 38vw, 480px);
+    cursor: grab;
+  }
+  .bc__canvas:active { cursor: grabbing; }
+  .bc--stacked .bc__canvas {
+    height: clamp(250px, 28vw, 345px);
+  }
+  .bc__canvas :global(.bc__gl) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 260ms ease-out;
+  }
+  .bc[data-bc-state='ready'] .bc__canvas :global(.bc__gl) { opacity: 1; }
+  .bc__canvas :global(.bc__labels) { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+
+  /* Cubical skeleton placeholder shown until first WebGL frame renders */
+  .bc__skeleton {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    transition: opacity 260ms ease-out, visibility 0s;
+  }
+  .bc[data-bc-state='ready'] .bc__skeleton {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 260ms ease-out, visibility 0s 260ms;
+  }
+  .bc__skeleton-shadow {
+    position: absolute;
+    bottom: 12%;
+    width: 44%;
+    height: 9%;
+    border-radius: 50%;
+    filter: blur(10px);
+    background: color-mix(in srgb, var(--bc-muted) 22%, transparent);
+    animation: bc-skeleton-shadow 2s ease-in-out infinite;
+  }
+  .bc__skeleton-cube {
+    width: min(64%, 220px);
+    height: auto;
+    animation: bc-skeleton-float 2s ease-in-out infinite;
+  }
+  .bc__facet {
+    transition: opacity 0.25s ease;
+    animation: bc-skeleton-shimmer 1.8s ease-in-out infinite;
+  }
+  .bc__facet--top {
+    fill: color-mix(in srgb, var(--bc-muted) 14%, var(--bc-surface));
+    animation-delay: 0s;
+  }
+  .bc__facet--left {
+    fill: color-mix(in srgb, var(--bc-muted) 20%, var(--bc-surface));
+    animation-delay: 0.22s;
+  }
+  .bc__facet--right {
+    fill: color-mix(in srgb, var(--bc-muted) 26%, var(--bc-surface));
+    animation-delay: 0.44s;
+  }
+  .bc__skeleton-edge {
+    stroke: color-mix(in srgb, var(--bc-muted) 34%, transparent);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .bc[data-bc-state='fallback'] .bc__skeleton-cube,
+  .bc[data-bc-state='fallback'] .bc__skeleton-shadow,
+  .bc[data-bc-state='fallback'] .bc__facet {
+    animation: none;
+  }
+  @keyframes bc-skeleton-shimmer {
+    0%, 100% { opacity: 0.52; }
+    50% { opacity: 1; }
+  }
+  @keyframes bc-skeleton-float {
+    0%, 100% { transform: translateY(-4px); }
+    50% { transform: translateY(4px); }
+  }
+  @keyframes bc-skeleton-shadow {
+    0%, 100% { transform: scale(0.92); opacity: 0.65; }
+    50% { transform: scale(1.04); opacity: 1; }
+  }
+
+  .bc__hint {
+    margin: 0;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--bc-border);
+    background: color-mix(in srgb, var(--bc-surface) 88%, transparent);
+    color: var(--bc-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-subtle);
+    transition: opacity 0.3s ease, visibility 0s;
+  }
+  .bc__hint.is-gone { opacity: 0; visibility: hidden; transition: opacity 0.3s ease, visibility 0s 0.3s; }
+
+  /* 3D label pills (created by JS, so :global) */
+  .bc :global(.bc-label) {
+    --pill: #397f00;
+    display: inline-block; padding: 0.3rem 0.78rem; border-radius: 999px;
+    background: var(--pill); color: #fff;
+    font: 600 0.9375rem/1.2 var(--font-sans); letter-spacing: 0.01em; white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    opacity: 0; transform: translateY(6px) scale(0.92);
+    transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+  .bc :global(.bc-label--tick) { padding: 0.14rem 0.58rem; font-size: 0.85rem; }
+  .bc :global(.bc-label.is-on) { opacity: 1; transform: none; }
+
+  .bc__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+  .bc--stacked .bc__panel {
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+    align-items: center;
+    text-align: center;
+  }
+
+  .bc__formula {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.12em 0.16em;
+    font-size: clamp(1.12rem, 1.85vw, 1.48rem); font-weight: 600; line-height: 1.45;
+  }
+  .bc--stacked .bc__formula {
+    justify-content: center;
+    font-size: clamp(1.02rem, 1.4vw, 1.24rem);
+    gap: 0.1em 0.12em;
+  }
+  .bc__formula [data-term] {
+    padding: 0.14em 0.3em; border-radius: 0.45em;
+    white-space: nowrap;
+    transition: opacity 0.35s ease, transform 0.35s ease, background-color 0.35s ease, max-width 0.35s ease, padding 0.35s ease;
+  }
+  .bc__formula [data-go-step] {
+    appearance: none; background: none; border: 0; font: inherit; color: inherit; cursor: pointer;
+    min-height: 36px; display: inline-flex; align-items: baseline; justify-content: center;
+  }
+  .bc-lhs { color: var(--bc-text); }
+  .bc-term { color: var(--c); box-shadow: inset 0 -3px 0 var(--p); }
+  @media (hover: hover) and (pointer: fine) {
+    .bc__formula [data-go-step]:hover {
+      background: color-mix(in srgb, var(--c, var(--bc-text)) 12%, transparent);
+      transform: translateY(-1px);
+    }
+  }
+  .bc__formula [data-go-step]:active { transform: scale(0.97); }
+  .bc__formula [data-go-step]:focus-visible { outline: 2px solid var(--accent-sage, #397f00); outline-offset: 2px; }
+  .bc-op { color: var(--bc-muted); padding-inline: 0.1em !important; }
+  [data-state='off'] { opacity: 0; max-width: 0; padding-inline: 0 !important; overflow: hidden; pointer-events: none; }
+  [data-state='dim'] { opacity: 0.38; max-width: 8ch; }
+  [data-state='on'] { opacity: 1; max-width: 8ch; }
+  [data-state='active'] {
+    opacity: 1; max-width: 8ch; transform: scale(1.07);
+    background: color-mix(in srgb, var(--c, var(--bc-text)) 16%, transparent);
+  }
+
+  .bc__caption {
+    margin: 0;
+    min-height: 2.2em;
+    font-size: 0.96875rem;
+    line-height: 1.45;
+    color: var(--bc-muted);
+  }
+
+  .bc__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem 1.25rem;
+    width: 100%;
+  }
+  .bc--stacked .bc__controls {
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .bc__btns { display: flex; gap: 0.75rem; }
+  .bc__btn {
+    min-width: 44px; min-height: 44px; padding: 0.55rem 1.35rem; border-radius: 9999px;
+    border: 1px solid var(--bc-border); background: var(--btn-secondary-bg, #ffffff); color: var(--bc-text);
+    box-shadow: 0 3px 0 0 var(--btn-secondary-lip, rgba(75, 75, 75, 0.18));
+    font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+    transition: transform 100ms ease-out, box-shadow 100ms ease-out, background-color 150ms ease-out;
+  }
+  .bc__btn--primary {
+    background: var(--cta-primary, #58cc02);
+    border-color: transparent;
+    color: var(--cta-primary-fg, #1c3300);
+    box-shadow: 0 3px 0 0 var(--cta-primary-lip, #58a700);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .bc__btn:not(:disabled):hover {
+      background: var(--btn-secondary-hover, #f2f8ee);
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 0 var(--btn-secondary-lip, rgba(75, 75, 75, 0.18));
+    }
+    .bc__btn--primary:not(:disabled):hover {
+      background: var(--cta-primary-hover, #61d600);
+      box-shadow: 0 2px 0 0 var(--cta-primary-lip, #58a700);
+    }
+  }
+  .bc__btn:not(:disabled):active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 0 var(--btn-secondary-lip, rgba(75, 75, 75, 0.18));
+  }
+  .bc__btn--primary:not(:disabled):active {
+    box-shadow: 0 1px 0 0 var(--cta-primary-lip, #58a700);
+  }
+  .bc__btn:disabled { opacity: 0.42; cursor: default; box-shadow: none; }
+  .bc__btn:focus-visible { outline: 2px solid var(--accent-sage, #397f00); outline-offset: 2px; }
+
+  @media (max-width: 767px) {
+    .bc { grid-template-columns: 1fr; }
+    .bc__canvas,
+    .bc--stacked .bc__canvas { height: clamp(230px, 68vw, 315px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bc :global(.bc-label) { transform: none; transition: opacity 0.15s ease; }
+    .bc__formula [data-term] { transition: opacity 0.15s ease; }
+    [data-state='active'] { transform: none; }
+    .bc__btn { transition: none; transform: none; }
+    .bc__skeleton-cube, .bc__skeleton-shadow, .bc__facet { animation: none; transform: none; }
+    .bc__skeleton, .bc__canvas :global(.bc__gl) { transition: opacity 0.15s ease; }
+  }
+</style>

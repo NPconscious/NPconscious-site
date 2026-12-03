@@ -4,3 +4,6 @@ docs
 .env
 .env.*
 .env.*
+.playwright-report/
+.playwright-mcp/
+.github/

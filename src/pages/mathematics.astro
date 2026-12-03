@@ -1,5 +1,6 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+import BinomialCube from "../components/BinomialCube.astro";
 import SanctuaryCta from "../components/SanctuaryCta.astro";
 ---
 
@@ -7,27 +8,62 @@ import SanctuaryCta from "../components/SanctuaryCta.astro";
   title="Mathematics Mentorship"
   description="Curiosity-first mathematics mentorship for Grades 1–12, Money & Mathematics, and Engineering Mathematics across CBSE, ICSE, Cambridge, and IB."
 >
-  <!-- Hero Section: Warm Beige + Interactive Intuition Lab -->
-  <section class="surface-beige px-5 pt-12 pb-16 sm:pt-16 sm:pb-20 lg:px-8 lg:pt-20 lg:pb-24">
-    <div class="container-feature">
-      <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
-        <!-- Left Hero Copy -->
-        <div class="space-y-6 lg:col-span-6">
-          <h1 class="display-h1" data-hero-reveal>
-            Making Mathematics<br />
+  <!-- Hero Section: Slogan & Highlights Left + 3D (a+b)³ Binomial Cube Right -->
+  <section class="surface-beige overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:pt-28 lg:pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <!-- Left Column: Maths Slogan, Structured Highlights & Actions (matches Home 7-col slot) -->
+        <div class="order-1 lg:col-span-7" data-hero-reveal>
+          <h1 class="maths-hero-headline text-[var(--ink)]">
+            Making<br />
+            Mathematics<br />
             Natural Again.
           </h1>
 
-          <p class="max-w-xl text-base sm:text-lg leading-relaxed text-[var(--text-secondary)]" data-hero-reveal>
-            We help students build lasting fundamentals through curiosity, questioning, and visual models across Grades 1–12, practical finance, and B.Tech Engineering Mathematics.
-          </p>
+          <ul
+            aria-label="Mathematics mentorship highlights"
+            class="mt-7 lg:mt-8 space-y-4 lg:space-y-[18px]"
+          >
+            <li class="flex items-center gap-3.5 text-[17px] sm:text-[18px] font-medium leading-snug text-[var(--ink)]">
+              <svg class="h-[21px] w-[21px] shrink-0 text-[var(--brand-green)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <span>1-to-1 Personalised Mentorship</span>
+            </li>
+            <li class="flex items-center gap-3.5 text-[17px] sm:text-[18px] font-medium leading-snug text-[var(--ink)]">
+              <svg class="h-[21px] w-[21px] shrink-0 text-[var(--brand-green)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+                <line x1="12" y1="22.08" x2="12" y2="12" />
+              </svg>
+              <span>Visual Intuition Over Rote Memorization</span>
+            </li>
+            <li class="flex items-center gap-3.5 text-[17px] sm:text-[18px] font-medium leading-snug text-[var(--ink)]">
+              <svg class="h-[21px] w-[21px] shrink-0 text-[var(--brand-green)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                <path d="M8 7h6" />
+                <path d="M8 11h8" />
+              </svg>
+              <span>Grades 1–12, Money &amp; Math &amp; B.Tech</span>
+            </li>
+            <li class="flex items-center gap-3.5 text-[17px] sm:text-[18px] font-medium leading-snug text-[var(--ink)]">
+              <svg class="h-[21px] w-[21px] shrink-0 text-[var(--brand-green)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 3v18h18" />
+                <path d="m19 9-5 5-4-4-3 3" />
+              </svg>
+              <span>Daily &amp; Weekly Progress Reports</span>
+            </li>
+          </ul>
 
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1" data-hero-reveal>
+          <div class="mt-8 lg:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
             <a
               href="https://wa.me/918011236456?text=Hi%2C%20I%20would%20like%20to%20book%20a%20free%20demo%20session%20for%20my%20child."
               target="_blank"
               rel="noopener noreferrer"
-              class="btn-pill-primary"
+              class="btn-pill-primary btn-pill-subject btn-pill-subject--maths"
             >
               <span>Book Free 1-on-1 Demo</span>
               <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -41,148 +77,85 @@ import SanctuaryCta from "../components/SanctuaryCta.astro";
               </svg>
             </a>
           </div>
-
-          <p class="text-xs font-medium text-[var(--text-muted)] pt-1" data-hero-reveal>
-            160+ active learners · 1-on-1 dedicated mentors · Student-first pacing
-          </p>
         </div>
 
-        <!-- Right Hero Visual: Interactive Intuition Lab -->
-        <div class="lg:col-span-6" data-hero-reveal>
-          <div class="sanctuary-card p-6 sm:p-8 space-y-5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-semibold text-[var(--text-muted)]">The Intuition Lab</span>
-              <span class="rounded-full bg-[var(--accent-sage-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-sage)]">
-                Interactive Example
-              </span>
-            </div>
+        <!-- Right Column: Interactive 3D (a+b)³ Binomial Cube (matches Home 5-col orb slot) -->
+        <div class="order-2 lg:col-span-5 lg:-mt-4" data-hero-reveal>
+          <BinomialCube layout="stacked" />
+        </div>
+      </div>
+    </div>
+  </section>
 
-            <h2 class="text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
-              Why does <span class="rounded-lg bg-[var(--bg-sand-soft)] px-2 py-0.5 font-mono text-[var(--text-primary)]">(-1) × (-1) = +1</span>?
-            </h2>
+  <!-- Programs & Curriculums Section (White Surface) -->
+  <section id="programs" class="surface-white section-pad border-t border-[var(--border-subtle)] scroll-mt-24">
+    <div class="container-nav space-y-8 sm:space-y-10">
+      <div class="text-center">
+        <h2 class="section-h2">Structured Curriculums</h2>
+      </div>
 
-            <!-- Intuition Switcher -->
-            <div class="flex rounded-full bg-[var(--bg-secondary)] p-1 text-xs font-semibold border border-[var(--border-subtle)]" role="tablist" aria-label="Explanation comparison">
-              <button
-                id="btn-rote"
-                type="button"
-                role="tab"
-                aria-selected="false"
-                class="flex-1 rounded-full py-2 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition cursor-pointer"
-              >
-                Conventional Rote
-              </button>
-              <button
-                id="btn-intuition"
-                type="button"
-                role="tab"
-                aria-selected="true"
-                class="flex-1 rounded-full py-2 bg-[var(--bg-primary)] text-[var(--text-primary)] shadow-[var(--shadow-subtle)] font-semibold transition cursor-pointer"
-              >
-                The NPconscious Way
-              </button>
-            </div>
+      <!-- Centered Slidable Curriculum Filter Bar -->
+      <div class="curriculum-slider-shell" data-curriculum-shell>
+        <button
+          type="button"
+          class="curriculum-arrow"
+          data-slider-prev
+          aria-label="Scroll curriculum categories left"
+          hidden
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
 
-            <div class="min-h-[140px] border-t border-[var(--border-subtle)] pt-4">
-              <div id="view-rote" class="hidden space-y-2">
-                <p class="text-xs font-semibold text-[var(--accent-ochre)]">Rote Rule</p>
-                <p class="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  "Two minuses make a plus. Don't ask why: just memorize the formula and practice it 30 times for tomorrow's test."
-                </p>
-                <p class="text-xs text-[var(--text-muted)]">
-                  Focuses on short-term memorization without conceptual understanding.
-                </p>
-              </div>
-
-              <div id="view-intuition" class="space-y-2">
-                <p class="text-xs font-semibold text-[var(--accent-sage)]">Visual Intuition</p>
-                <p class="text-sm text-[var(--text-primary)] leading-relaxed font-medium">
-                  Imagine walking backward <span class="font-mono font-semibold text-[var(--accent-ochre)]">(-1)</span>. Now play that video in reverse <span class="font-mono font-semibold text-[var(--accent-ochre)]">(-1)</span>. What do you see? You are walking <span class="font-semibold text-[var(--accent-sage)] underline">forward (+1)</span>.
-                </p>
-                <p class="text-xs text-[var(--text-muted)]">
-                  Geometric reasoning: Two 180° reversals point straight forward.
-                </p>
-              </div>
-            </div>
+        <div class="curriculum-slider-wrap" data-slider-wrap>
+          <div class="curriculum-slider" data-curriculum-slider role="tablist" aria-label="Mathematics program categories">
+            <span class="curriculum-slider__thumb" data-curriculum-thumb aria-hidden="true"></span>
+            <button type="button" role="tab" aria-selected="true" data-filter="applied" class="curriculum-tab filter-tab is-active">
+              Financial &amp; Daily Tuitions
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="all" class="curriculum-tab filter-tab">
+              All Programs
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="school" class="curriculum-tab filter-tab">
+              School Foundations (Grades 1–10)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="higher" class="curriculum-tab filter-tab">
+              Higher STEM &amp; College (Grades 11–12 &amp; B.Tech)
+            </button>
           </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Pedagogical Foundation: 3 Pillars with Inertia Motion (White Surface) -->
-  <section class="surface-white section-pad border-y border-[var(--border-subtle)]">
-    <div class="container-feature space-y-12">
-      <div class="max-w-2xl space-y-3">
-        <h2 class="section-h2">Start With Curiosity</h2>
-        <p class="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
-          Children are pattern explorers by nature. We nurture that instinct so mathematical reasoning feels as direct as everyday speech.
-        </p>
-      </div>
-
-      <div class="grid gap-10 md:grid-cols-3">
-        <article class="border-t border-[var(--border-strong)] pt-6 space-y-2.5">
-          <h3 class="text-xl font-semibold text-[var(--text-primary)]">Question First</h3>
-          <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
-            Why does a formula exist? When learners discover the human puzzle a formula was built to solve, equations become practical tools rather than chores to memorize.
-          </p>
-        </article>
-
-        <article class="border-t border-[var(--border-strong)] pt-6 space-y-2.5">
-          <h3 class="text-xl font-semibold text-[var(--text-primary)]">Visualize &amp; Play</h3>
-          <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
-            We use geometric derivations, physical analogies, and interactive visual models so students see numbers behaving before they manipulate abstract symbols.
-          </p>
-        </article>
-
-        <article class="border-t border-[var(--border-strong)] pt-6 space-y-2.5">
-          <h3 class="text-xl font-semibold text-[var(--text-primary)]">Lifelong Retention</h3>
-          <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
-            Concepts anchored in intuition stay with learners far longer. Students build independent reasoning for STEM, board examinations, and everyday logic.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Programs & Curriculums Section (Beige Surface) -->
-  <section id="programs" class="surface-beige section-pad">
-    <div class="container-nav space-y-10">
-      <div class="max-w-2xl space-y-3">
-        <h2 class="section-h2">Structured Curriculums for Every Stage</h2>
-        <p class="text-sm sm:text-base text-[var(--text-secondary)]">
-          Whether your child is building early numeracy or tackling higher secondary calculus, choose the track aligned with their stage and school board.
-        </p>
-      </div>
-
-      <!-- Pill Filter Tabs -->
-      <div class="flex flex-wrap items-center gap-2.5" role="tablist" aria-label="Mathematics program categories">
-        <button type="button" data-filter="all" class="filter-tab pill-tab is-active">
-          All Programs
-        </button>
-        <button type="button" data-filter="school" class="filter-tab pill-tab">
-          School Foundations (Grades 1–10)
-        </button>
-        <button type="button" data-filter="higher" class="filter-tab pill-tab">
-          Higher STEM &amp; College (Grades 11–12 &amp; B.Tech)
-        </button>
-        <button type="button" data-filter="applied" class="filter-tab pill-tab">
-          Financial &amp; Daily Tuitions
+        <button
+          type="button"
+          class="curriculum-arrow"
+          data-slider-next
+          aria-label="Scroll curriculum categories right"
+          hidden
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
         </button>
       </div>
 
-      <!-- 6 Mathematics Program Cards (Preserved) -->
-      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="programs-grid">
+      <!-- 6 Mathematics Program Cards (defaults to Financial & Daily Tuitions) -->
+      <div class="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto" id="programs-grid">
         <!-- Program 1 (Featured): Money & Mathematics -->
         <article
           data-category="applied"
           class="program-card sanctuary-card sanctuary-card-interactive relative flex flex-col justify-between border-[var(--text-primary)] p-7"
         >
           <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="rounded-full bg-[var(--accent-ochre-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-ochre)]">
-                Featured · Ages 12+ &amp; Adults
-              </span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded-full bg-[var(--cta-primary)] px-2.5 py-1 text-xs font-semibold text-[var(--cta-primary-fg)]">
+                  Popular
+                </span>
+                <span class="rounded-full bg-[var(--accent-ochre-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-ochre)]">
+                  Ages 12+ &amp; Adults
+                </span>
+              </div>
               <span class="text-xs font-medium text-[var(--text-muted)]">Practical Math</span>
             </div>
             <h3 class="text-xl font-semibold text-[var(--text-primary)]">Money &amp; Mathematics</h3>
@@ -208,7 +181,7 @@ import SanctuaryCta from "../components/SanctuaryCta.astro";
         </article>
 
         <!-- Program 2: Foundation Mathematics -->
-        <article data-category="school" class="program-card sanctuary-card sanctuary-card-interactive flex flex-col justify-between p-7">
+        <article data-category="school" class="program-card hidden sanctuary-card sanctuary-card-interactive flex flex-col justify-between p-7">
           <div>
             <div class="flex items-center justify-between gap-2 mb-4">
               <span class="rounded-full bg-[var(--accent-sage-soft)] px-3 py-1 text-xs font-semibold text-[var(--accent-sage)]">
@@ -239,7 +212,7 @@ import SanctuaryCta from "../components/SanctuaryCta.astro";
         </article>
 
         <!-- Program 3: Mathematics Concepts I -->
-        <article data-category="school" class="program-card sanctuary-card sanctuary-card-interactive flex flex-col justify-between p-7">
+        <article data-category="school" class="program-card hidden sanctuary-card sanctuary-card-interactive flex flex-col justify-between p-7">
           <div>
             <div class="flex items-center justify-between gap-2 mb-4">
               <span class="rounded-full bg-[var(--bg-sand-soft)] px-3 py-1 text-xs font-semibold text-[var(--text-primary)]">
@@ -270,7 +243,7 @@ import SanctuaryCta from "../components/SanctuaryCta.astro";
         </article>
 
         <!-- Program 4: Mathematics Concepts II -->
-        <article data-category="higher" class="program-card sanctuary-card sanctuary-card-interactive flex flex-col justify-between p-7">
+        <article data-category="higher" class="program-card hidden sanctuary-card sanctuary-card-interactive flex flex-col justify-between p-7">
           <div>
             <div class="flex items-center justify-between gap-2 mb-4">
               <span class="rounded-full bg-[var(--bg-sand-soft)] px-3 py-1 text-xs font-semibold text-[var(--text-primary)]">
@@ -301,7 +274,7 @@ import SanctuaryCta from "../components/SanctuaryCta.astro";
         </article>
 
         <!-- Program 5: Engineering Mathematics -->
-        <article data-category="higher" class="program-card sanctuary-card sanctuary-card-interactive flex flex-col justify-between p-7">
+        <article data-category="higher" class="program-card hidden sanctuary-card sanctuary-card-interactive flex flex-col justify-between p-7">
           <div>
             <div class="flex items-center justify-between gap-2 mb-4">
               <span class="rounded-full bg-[var(--bg-sand-soft)] px-3 py-1 text-xs font-semibold text-[var(--text-primary)]">
@@ -365,106 +338,242 @@ import SanctuaryCta from "../components/SanctuaryCta.astro";
     </div>
   </section>
 
-  <!-- Why Visual Intuition Matters + "If Relevant" Cross-Links (White Surface) -->
-  <section class="surface-white section-pad border-t border-[var(--border-subtle)]">
-    <div class="container-feature">
-      <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
-        <div class="lg:col-span-5">
-          <img
-            src="/graph.webp"
-            alt="Overcoming math anxiety through visual intuition at NPconscious"
-            class="w-full h-auto rounded-2xl border border-[var(--border-subtle)]"
-            width="1024"
-            height="576"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
-        <div class="space-y-6 lg:col-span-7">
-          <div class="space-y-3">
-            <h2 class="section-h2">Mathematics Connects Naturally to Other Goals</h2>
-            <p class="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
-              Most students join for Mathematics alone, and that is all they need. If relevant along the way, learners can also explore:
-            </p>
-          </div>
-          <div class="grid gap-6 sm:grid-cols-2 border-t border-[var(--border-subtle)] pt-6">
-            <a href="/computer-science" class="group block space-y-1.5">
-              <span class="text-xs font-semibold text-[var(--text-muted)]">If Relevant</span>
-              <h3 class="text-base font-semibold text-[var(--text-primary)] group-hover:underline">Computer Science →</h3>
-              <p class="text-xs leading-relaxed text-[var(--text-secondary)]">Apply logical thinking to programming and problem solving.</p>
-            </a>
-            <a href="/career-guidance" class="group block space-y-1.5">
-              <span class="text-xs font-semibold text-[var(--accent-sage)]">When Useful · Free</span>
-              <h3 class="text-base font-semibold text-[var(--text-primary)] group-hover:underline">Free Career Guidance →</h3>
-              <p class="text-xs leading-relaxed text-[var(--text-secondary)]">Explore academic choices, streams, coaching, or overseas study.</p>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <SanctuaryCta
-    heading="See How Natural Mathematics Feels When Curiosity Comes First"
-    description="Book a free 30-minute 1-on-1 demo assessment or write to help@npconscious.com with your child's grade and board."
-    primaryLabel="Book Free Demo on WhatsApp"
-    primaryHref="https://wa.me/918011236456?text=Hi%2C%20I%20would%20like%20to%20book%20a%20free%20demo%20session."
-    secondaryLabel="View Admission & Assessment Tracks"
-    secondaryHref="/admission?interest=mathematics"
+    variant="home"
+    heading="Let's find your next step."
+    description="Whether you are looking for Mathematics mentorship, exploring Computer Science, seeking free Career Guidance, or unsure where to begin, we are here to listen."
+    primaryLabel="Let's start our Conversation"
+    secondaryLabel="Go to Admission & Intake"
+    secondaryHref="/admission"
   />
 </MainLayout>
 
 <script>
   function initMathematicsPage() {
-    const btnRote = document.getElementById("btn-rote");
-    const btnIntuition = document.getElementById("btn-intuition");
-    const viewRote = document.getElementById("view-rote");
-    const viewIntuition = document.getElementById("view-intuition");
-
-    if (btnRote && btnIntuition && viewRote && viewIntuition) {
-      const setMode = (mode: "rote" | "intuition") => {
-        const isRote = mode === "rote";
-        btnRote.setAttribute("aria-selected", String(isRote));
-        btnIntuition.setAttribute("aria-selected", String(!isRote));
-
-        btnRote.classList.toggle("bg-[var(--bg-primary)]", isRote);
-        btnRote.classList.toggle("text-[var(--text-primary)]", isRote);
-        btnRote.classList.toggle("shadow-[var(--shadow-subtle)]", isRote);
-        btnRote.classList.toggle("font-semibold", isRote);
-        btnRote.classList.toggle("text-[var(--text-muted)]", !isRote);
-
-        btnIntuition.classList.toggle("bg-[var(--bg-primary)]", !isRote);
-        btnIntuition.classList.toggle("text-[var(--text-primary)]", !isRote);
-        btnIntuition.classList.toggle("shadow-[var(--shadow-subtle)]", !isRote);
-        btnIntuition.classList.toggle("font-semibold", !isRote);
-        btnIntuition.classList.toggle("text-[var(--text-muted)]", isRote);
-
-        viewRote.classList.toggle("hidden", !isRote);
-        viewIntuition.classList.toggle("hidden", isRote);
-        (isRote ? viewRote : viewIntuition).classList.add("tab-panel-enter");
-      };
-
-      btnRote.onclick = () => setMode("rote");
-      btnIntuition.onclick = () => setMode("intuition");
-    }
-
+    const wrap = document.querySelector<HTMLElement>("[data-slider-wrap]");
+    const slider = document.querySelector<HTMLElement>("[data-curriculum-slider]");
+    const thumb = document.querySelector<HTMLElement>("[data-curriculum-thumb]");
+    const prevBtn = document.querySelector<HTMLButtonElement>("[data-slider-prev]");
+    const nextBtn = document.querySelector<HTMLButtonElement>("[data-slider-next]");
     const filterTabs = document.querySelectorAll<HTMLButtonElement>(".filter-tab");
     const programCards = document.querySelectorAll<HTMLElement>(".program-card");
 
+    const syncArrows = () => {
+      if (!wrap || !prevBtn || !nextBtn) return;
+      const overflows = wrap.scrollWidth > wrap.clientWidth + 2;
+      prevBtn.hidden = !overflows;
+      nextBtn.hidden = !overflows;
+      if (overflows) {
+        prevBtn.disabled = wrap.scrollLeft <= 2;
+        nextBtn.disabled = wrap.scrollLeft + wrap.clientWidth >= wrap.scrollWidth - 2;
+      }
+    };
+
+    const syncThumb = (tab: HTMLElement | null, scrollIntoView = false) => {
+      if (!slider || !thumb || !tab) return;
+      thumb.style.width = `${tab.offsetWidth}px`;
+      thumb.style.transform = `translateX(${tab.offsetLeft}px)`;
+      if (scrollIntoView) {
+        tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+      syncArrows();
+    };
+
+    const grid = document.getElementById("programs-grid");
+
+    const applyFilter = (filter: string, animate = false) => {
+      if (grid) {
+        const isAll = filter === "all";
+        grid.classList.toggle("lg:grid-cols-3", isAll);
+        grid.classList.toggle("max-w-4xl", !isAll);
+        grid.classList.toggle("mx-auto", !isAll);
+      }
+      programCards.forEach((card) => {
+        const match = filter === "all" || card.dataset.category === filter;
+        card.classList.toggle("hidden", !match);
+        if (animate && match) card.classList.add("tab-panel-enter");
+      });
+    };
+
+    const activeInitial = document.querySelector<HTMLButtonElement>(".filter-tab.is-active");
+    applyFilter(activeInitial?.dataset.filter || "applied");
+    syncThumb(activeInitial);
+    document.fonts?.ready.then(() => {
+      syncThumb(document.querySelector<HTMLButtonElement>(".filter-tab.is-active"));
+    });
+
+    if (slider && wrap) {
+      const ro = new ResizeObserver(() => {
+        syncThumb(document.querySelector<HTMLButtonElement>(".filter-tab.is-active"));
+      });
+      ro.observe(slider);
+      ro.observe(wrap);
+      wrap.addEventListener("scroll", syncArrows, { passive: true });
+      if (prevBtn) prevBtn.onclick = () => wrap.scrollBy({ left: -200, behavior: "smooth" });
+      if (nextBtn) nextBtn.onclick = () => wrap.scrollBy({ left: 200, behavior: "smooth" });
+      document.addEventListener("astro:before-swap", () => {
+        ro.disconnect();
+        wrap.removeEventListener("scroll", syncArrows);
+      }, { once: true });
+    }
+
     filterTabs.forEach((tab) => {
       tab.onclick = () => {
-        filterTabs.forEach((t) => t.classList.remove("is-active"));
-        tab.classList.add("is-active");
-
-        const filter = tab.dataset.filter || "all";
-        programCards.forEach((card) => {
-          const match = filter === "all" || card.dataset.category === filter;
-          card.classList.toggle("hidden", !match);
-          if (match) card.classList.add("tab-panel-enter");
+        filterTabs.forEach((t) => {
+          t.classList.remove("is-active");
+          t.setAttribute("aria-selected", "false");
         });
+        tab.classList.add("is-active");
+        tab.setAttribute("aria-selected", "true");
+        syncThumb(tab, true);
+
+        applyFilter(tab.dataset.filter || "all", true);
       };
     });
   }
 
   document.addEventListener("astro:page-load", initMathematicsPage);
 </script>
+
+<style>
+  .maths-hero-headline {
+    font-size: clamp(2.35rem, 4.1vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-kerning: normal;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  .curriculum-slider-shell {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: 100%;
+  }
+
+  .curriculum-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-subtle);
+    cursor: pointer;
+    transition: opacity 150ms ease, background-color 150ms ease, transform 120ms ease;
+  }
+  .curriculum-arrow[hidden] {
+    display: none;
+  }
+  .curriculum-arrow:disabled {
+    opacity: 0.36;
+    cursor: default;
+    box-shadow: none;
+  }
+  .curriculum-arrow:not(:disabled):active {
+    transform: scale(0.95);
+  }
+  .curriculum-arrow:focus-visible {
+    outline: 2px solid var(--accent-sage, #397f00);
+    outline-offset: 2px;
+  }
+
+  .curriculum-slider-wrap {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    padding-block: 4px;
+  }
+  .curriculum-slider-wrap::-webkit-scrollbar {
+    display: none;
+  }
+
+  .curriculum-slider {
+    position: relative;
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.25rem;
+    margin-inline: auto;
+    padding: 0.35rem;
+    border-radius: 9999px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-subtle);
+    box-shadow: var(--shadow-subtle);
+  }
+
+  .curriculum-slider__thumb {
+    position: absolute;
+    top: 0.35rem;
+    bottom: 0.35rem;
+    left: 0;
+    border-radius: 9999px;
+    background: var(--cta-primary);
+    box-shadow: 0 2px 0 0 var(--cta-primary-lip, #58a700);
+    pointer-events: none;
+    transition:
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .curriculum-tab {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    white-space: nowrap;
+    min-height: 44px;
+    padding: 0 1.15rem;
+    border: 0;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    scroll-snap-align: center;
+    transition: color 200ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .curriculum-tab:not(.is-active):hover {
+      color: var(--text-primary);
+    }
+  }
+
+  .curriculum-tab.is-active {
+    color: var(--cta-primary-fg, #1c3300);
+    font-weight: 600;
+  }
+
+  .curriculum-tab:focus-visible {
+    outline: 2px solid var(--accent-sage, #397f00);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 639px) {
+    .maths-hero-headline {
+      font-size: clamp(2.1rem, 8.8vw, 2.85rem);
+    }
+    .curriculum-tab {
+      font-size: 0.85rem;
+      padding: 0 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .curriculum-slider__thumb,
+    .curriculum-tab {
+      transition: none;
+    }
+  }
+</style>
