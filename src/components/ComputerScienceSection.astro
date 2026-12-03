@@ -1,6 +1,5 @@
 ---
 import ThinkingFlowCard from "./ThinkingFlowCard.astro";
-import LiquidOrb from "./LiquidOrb.astro";
 
 const sectionContent = {
   heading: "Computer Science",
@@ -35,11 +34,6 @@ const sectionContent = {
   </div>
 
   <div class="offering-panel-col min-w-0" data-reveal>
-    <div class="orb-preview-reveal" data-orb-reveal>
-      <div class="orb-preview-reveal__content" data-orb-reveal-content data-locked inert aria-hidden="true">
-        <ThinkingFlowCard />
-      </div>
-      <LiquidOrb labels={[]} behavior="reveal" variant="computer-science" maxWidth="350px" />
-    </div>
+    <ThinkingFlowCard />
   </div>
 </div>

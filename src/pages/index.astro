@@ -1,7 +1,6 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
 import Hero from "../components/Hero.astro";
-import LiquidOrb from "../components/LiquidOrb.astro";
 import SanctuaryCta from "../components/SanctuaryCta.astro";
 import ComputerScienceSection from "../components/ComputerScienceSection.astro";
 
@@ -46,9 +45,7 @@ const carouselSlides = [
       <!-- Row 1: Mathematics (Visual Left, Copy Right) -->
       <div class="offering-row">
         <div class="offering-panel-col min-w-0" data-reveal>
-          <div class="orb-preview-reveal" data-orb-reveal>
-            <div class="orb-preview-reveal__content" data-orb-reveal-content data-locked inert aria-hidden="true">
-              <div class="offer-panel offer-panel--liquid offer-panel--maths gap-4">
+          <div class="offer-panel offer-panel--liquid offer-panel--maths gap-4">
             <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
               <defs>
                 <filter id="maths-lens-displace" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
@@ -147,9 +144,6 @@ const carouselSlides = [
                 </div>
               </div>
             </div>
-              </div>
-            </div>
-            <LiquidOrb labels={[]} behavior="reveal" variant="maths" maxWidth="350px" />
           </div>
         </div>
 
@@ -182,9 +176,7 @@ const carouselSlides = [
       <!-- Row 3: Free Career Guidance (Visual Left, Copy Right) -->
       <div class="offering-row">
         <div class="offering-panel-col min-w-0" data-reveal>
-          <div class="orb-preview-reveal" data-orb-reveal>
-            <div class="orb-preview-reveal__content" data-orb-reveal-content data-locked inert aria-hidden="true">
-              <div class="offer-panel offer-panel--liquid offer-panel--career gap-5">
+          <div class="offer-panel offer-panel--liquid offer-panel--career gap-5">
             <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
               <defs>
                 <filter id="career-lens-displace" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
@@ -264,10 +256,7 @@ const carouselSlides = [
                   </a>
                 </div>
               </div>
-              </div>
             </div>
-            </div>
-            <LiquidOrb labels={[]} behavior="reveal" variant="career" maxWidth="350px" />
           </div>
         </div>
 

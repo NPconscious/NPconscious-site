@@ -181,7 +181,7 @@ const directSupportEmails = [
     </style>
   </head>
 
-  <body class:list={["text-[var(--text-primary)] antialiased", isHome && "home-theme"]} id="top">
+  <body class:list={["text-[var(--text-primary)] antialiased", (isHome || isMaths) && "home-theme"]} id="top">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[var(--cta-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--cta-primary-fg)]"

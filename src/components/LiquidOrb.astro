@@ -15,11 +15,12 @@
  * read CSS variables (see :root defaults in <style>) so they can follow your tokens.
  */
 const {
-  labels = ['Maths', 'Coding', 'Career Guidance'],
-  hint = true,
+  labels = ['Mathematics', 'Coding', 'Career Guidance'],
   maxWidth = '560px',
   behavior = 'split',
   variant = 'default',
+  initial = 'split',
+  tip = 'Click to explore',   // text of the cursor-following pill (desktop)
 } = Astro.props;
 const revealMode = behavior === 'reveal';
 const mathsMode = variant === 'maths';
@@ -28,15 +29,33 @@ const heroMode = variant === 'hero';
 const careerMode = variant === 'career';
 ---
 
-<div class:list={["lo-root", revealMode && "lo-root--reveal", mathsMode && "lo-root--maths", computerScienceMode && "lo-root--computer-science", heroMode && "lo-root--hero", careerMode && "lo-root--career"]} data-liquid-orb data-orb-behavior={behavior} style={`--lo-max:${maxWidth}`}>
+<div class:list={["lo-root", revealMode && "lo-root--reveal", mathsMode && "lo-root--maths", computerScienceMode && "lo-root--computer-science", heroMode && "lo-root--hero", careerMode && "lo-root--career"]} data-liquid-orb data-orb-behavior={behavior} data-orb-initial={revealMode ? "merged" : initial} style={`--lo-max:${maxWidth}`}>
   <div
-    class="lo-stage"
-    role="button"
+    class="lo-stage lo-loading"
+    role="group"
     tabindex="0"
-    aria-pressed="false"
-    aria-label={revealMode ? "Burst the orb to reveal the visual intuition preview" : "Unfold the orb into Maths, Coding and Career Guidance"}
+    data-split={revealMode || initial === 'merged' ? "false" : "true"}
+    aria-label={revealMode ? "Orb preview interaction" : "Explore Mathematics, Coding and Career Guidance"}
   >
+    <div class="lo-skeleton" aria-hidden="true"></div>
     <div class="lo-glow" aria-hidden="true"></div>
+    {!revealMode && (
+      <div class="lo-invite" aria-hidden="true">
+        <svg class="lo-water-svg" viewBox="0 0 200 200" overflow="visible">
+          <defs>
+            <filter id="lo-water-displace" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="0.022 0.028" numOctaves="2" seed="11" result="wave" />
+              <feDisplacementMap in="SourceGraphic" in2="wave" scale="9" xChannelSelector="R" yChannelSelector="G" />
+            </filter>
+          </defs>
+          <g filter="url(#lo-water-displace)">
+            <ellipse class="lo-water-ring lo-water-ring--1" cx="100" cy="166" rx="50" ry="8" fill="none" />
+            <ellipse class="lo-water-ring lo-water-ring--2" cx="100" cy="166" rx="50" ry="8" fill="none" />
+            <ellipse class="lo-water-ring lo-water-ring--3" cx="100" cy="166" rx="50" ry="8" fill="none" />
+          </g>
+        </svg>
+      </div>
+    )}
     <div class="lo-shadow" aria-hidden="true"></div>
     {careerMode && <div class="lo-career-symbols" aria-hidden="true">
       <span class="lo-career-symbol lo-career-symbol--one">Academic</span>
@@ -60,24 +79,25 @@ const careerMode = variant === 'career';
       <span class="lo-code-symbol lo-code-symbol--five">&lt;/&gt;</span>
       <span class="lo-code-symbol lo-code-symbol--six">01</span>
     </div>}
-    {labels.map((l, i) => <span class="lo-label" data-i={i} aria-hidden="true">{l}</span>)}
+    {labels.map((l, i) => (
+      <a class="lo-label" data-i={i} href={['/mathematics', '/computer-science', '/career-guidance'][i]} aria-label={`Explore ${l}`}>
+        <span>{l}</span>
+        <svg class="lo-label-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10M11 6l4 4-4 4"/></svg>
+      </a>
+    ))}
+    {!revealMode && (
+      <span class="lo-tip" aria-hidden="true">
+        <svg class="lo-tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5 18.5 14l-6.1.8-3.2 5.7L5 3.5Z"/></svg>
+        <span>{tip}</span>
+      </span>
+    )}
   </div>
-  {hint && !revealMode && (
-    <p
-      class="lo-hint"
-      data-open={revealMode ? "Preview revealed" : "Click again to gather them back"}
-      data-closed={revealMode ? "Click the orb to reveal the preview" : "Click the orb to unfold"}
-    >
-      {revealMode ? "Click the orb to reveal the preview" : "Click the orb to unfold"}
-    </p>
-  )}
 </div>
 
 <style>
   .lo-root {
     --lo-label-bg: var(--pill-bg, #efffe5);
     --lo-label-fg: var(--brand-green, #58cc02);
-    --lo-hint-fg: var(--text-muted, #5b6472);
     width: 100%;
     max-width: var(--lo-max, 560px);
     margin-inline: auto;
@@ -134,12 +154,6 @@ const careerMode = variant === 'career';
     --lo-under-2: rgba(124, 194, 66, .16);
     --lo-under-core: rgba(49, 103, 16, .3);
   }
-  .lo-root--reveal .lo-hint {
-    position: absolute;
-    inset-inline: 0;
-    bottom: 1.15rem;
-    margin: 0;
-  }
   .lo-root--reveal.lo-is-bursting {
     pointer-events: none;
     animation: lo-reveal-cover 680ms cubic-bezier(0.18, 0.7, 0.2, 1) both;
@@ -162,21 +176,152 @@ const careerMode = variant === 'career';
     outline: none;
     touch-action: pan-y;           /* vertical page scroll still works on touch */
     -webkit-tap-highlight-color: transparent;
+    translate: var(--lo-tx, 0px) var(--lo-ty, 0px);   /* magnetic pull toward the cursor (desktop) */
+    transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), translate 320ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .lo-stage[data-transitioning="true"] { cursor: progress; }
+  .lo-stage:not(.lo-fallback):not([data-transitioning="true"]):active {
+    transform: scale(0.965);
+    transition-duration: 110ms;
   }
   .lo-stage:focus-visible { outline: 2px solid var(--lo-label-fg); outline-offset: 6px; border-radius: 24px; }
   .lo-glow {
     position: absolute; inset: 6%; border-radius: 50%; pointer-events: none; filter: blur(14px);
+    opacity: 0.88;
+    translate: calc(var(--lo-tx, 0px) * -0.6) calc(var(--lo-ty, 0px) * -0.6);
+    transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), opacity 220ms ease, translate 420ms cubic-bezier(0.23, 1, 0.32, 1);
     background:
       radial-gradient(ellipse 42% 34% at 67% 39%, rgba(0, 102, 179, 0.22), transparent 100%),
       radial-gradient(closest-side, var(--lo-glow-1, rgba(88,204,2,.24)), var(--lo-glow-2, rgba(137,226,25,.14)) 55%, transparent 75%);
   }
-  .lo-stage :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .lo-invite {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.85;
+    translate: calc(var(--lo-tx, 0px) * 0.55) calc(var(--lo-ty, 0px) * 0.55);
+    transition: opacity 320ms ease, translate 520ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .lo-stage[data-split="true"] .lo-invite,
+  .lo-stage[data-transitioning="true"] .lo-invite,
+  .lo-stage.lo-loading .lo-invite,
+  .lo-stage.lo-fallback .lo-invite {
+    opacity: 0;
+  }
+  .lo-water-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0.78;
+    transition: opacity 280ms ease;
+  }
+  .lo-water-ring {
+    transform-box: view-box;
+    transform-origin: 100px 166px;
+    vector-effect: non-scaling-stroke;
+    animation: lo-water-ripple 6.4s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  }
+  .lo-water-ring--1 {
+    stroke: rgba(72, 163, 212, 0.2);
+    stroke-width: 1.35;
+    animation-delay: 0s;
+  }
+  .lo-water-ring--2 {
+    stroke: rgba(167, 224, 235, 0.26);
+    stroke-width: 1.1;
+    animation: none;
+    opacity: 0.12;
+  }
+  .lo-water-ring--3 {
+    stroke: rgba(205, 239, 244, 0.18);
+    stroke-width: 1;
+    animation: none;
+    opacity: 0.08;
+  }
+  @keyframes lo-water-ripple {
+    0% { transform: scale(0.8, 0.84) rotate(-1deg); opacity: 0; }
+    16% { opacity: 0.58; }
+    100% { transform: scale(1.2, 1.46) rotate(1.5deg); opacity: 0; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .lo-stage:not(.lo-fallback):not([data-transitioning="true"]):hover {
+      transform: scale(1.028);
+    }
+    .lo-stage:not(.lo-fallback):not([data-transitioning="true"]):hover .lo-glow {
+      transform: scale(1.06);
+      opacity: 1;
+    }
+    .lo-stage[data-split="false"]:not(.lo-fallback):not([data-transitioning="true"]):hover .lo-invite {
+      opacity: 1;
+    }
+    .lo-stage:not(.lo-fallback):not([data-transitioning="true"]):hover .lo-water-svg { opacity: 0.95; }
+    .lo-stage:not(.lo-fallback):not([data-transitioning="true"]):hover .lo-water-ring--1 {
+      stroke: rgba(72, 163, 212, 0.3);
+    }
+    .lo-stage:not(.lo-fallback):not([data-transitioning="true"]):hover .lo-water-ring--2 {
+      stroke: rgba(167, 224, 235, 0.3);
+    }
+    .lo-stage:not(.lo-fallback):not([data-transitioning="true"]):hover .lo-water-ring--3 {
+      stroke: rgba(205, 239, 244, 0.22);
+    }
+  }
+  .lo-stage :global(canvas) {
+    position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none;
+    opacity: 0; transition: opacity 260ms ease-out;
+  }
+  .lo-stage.lo-webgl-ready :global(canvas) { opacity: 1; }
+
+  /* Circular skeleton placeholder shown until WebGL orb renders its first frame */
+  .lo-skeleton {
+    position: absolute;
+    inset: 19%;
+    z-index: 2;
+    border-radius: 50%;
+    pointer-events: none;
+    border: 1px solid var(--border-subtle, rgba(75, 75, 75, 0.14));
+    background: radial-gradient(
+      circle at 34% 30%,
+      color-mix(in srgb, #67b7f5 24%, var(--bg-primary, #ffffff)),
+      color-mix(in srgb, #0872bf 12%, var(--bg-secondary, #f4f7f2)) 62%,
+      transparent 100%
+    );
+    box-shadow: inset 0 0 28px color-mix(in srgb, #49bff1 16%, transparent);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 260ms ease-out, visibility 0s 260ms;
+    animation: lo-skeleton-pulse 1.8s ease-in-out infinite;
+  }
+  .lo-skeleton::after {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-top-color: color-mix(in srgb, #1cb0f6 52%, transparent);
+    border-right-color: color-mix(in srgb, #58cc02 36%, transparent);
+    animation: lo-skeleton-spin 1.35s linear infinite;
+  }
+  .lo-stage.lo-loading:not(.lo-webgl-ready):not(.lo-fallback) .lo-skeleton {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 200ms ease-out, visibility 0s;
+  }
+  .lo-root--reveal .lo-skeleton { display: none; }
+  @keyframes lo-skeleton-pulse {
+    0%, 100% { transform: scale(0.97); opacity: 0.78; }
+    50% { transform: scale(1.02); opacity: 1; }
+  }
+  @keyframes lo-skeleton-spin {
+    to { transform: rotate(360deg); }
+  }
   /* Floating: the orb bobs gently while a soft glow + shadow below breathes in sync */
   .lo-shadow {
-    position: absolute; left: 50%; top: 84%; width: 56%; height: 11%; translate: -50% 0;
+    position: absolute; left: 50%; top: 84%; width: 50%; height: 8%; translate: -50% 0;
+    z-index: 0;
     pointer-events: none;
     animation: lo-shadow 6s ease-in-out infinite;
-    transition: top .9s ease, width .9s ease;
+    transition: top 1.2s ease, width 1.2s ease;
   }
   .lo-shadow::before {
     content: ''; position: absolute; inset: 0; border-radius: 50%; filter: blur(11px);
@@ -186,25 +331,93 @@ const careerMode = variant === 'career';
     content: ''; position: absolute; inset: 14% 14%; border-radius: 50%; filter: blur(5px);
     background: radial-gradient(closest-side, var(--lo-under-core, rgba(35,75,0,.38)), transparent 92%);
   }
-  .lo-stage[aria-pressed="true"] .lo-shadow { top: 90%; width: 64%; }
+  .lo-stage[data-split="true"] .lo-shadow { top: 88%; width: 60%; }
   .lo-stage :global(canvas), .lo-label { animation: lo-float 6s ease-in-out infinite; }
   @keyframes lo-float  { 0%, 100% { translate: 0 -7px; } 50% { translate: 0 7px; } }
   @keyframes lo-shadow { 0%, 100% { scale: .84; opacity: .72; } 50% { scale: 1.04; opacity: 1; } }
   @keyframes lo-reveal-cover { to { opacity: 0; transform: scale(1.04); filter: blur(8px); } }
   @keyframes lo-reveal-orb { 45% { transform: scale(1.28); opacity: 1; filter: blur(2px); } to { transform: scale(1.8); opacity: 0; filter: blur(12px); } }
   @media (prefers-reduced-motion: reduce) {
-    .lo-shadow, .lo-stage :global(canvas), .lo-label { animation: none; }
+    .lo-shadow, .lo-stage :global(canvas), .lo-label, .lo-water-svg, .lo-water-ring, .lo-skeleton, .lo-skeleton::after { animation: none; }
+    .lo-skeleton { transition: opacity 0.15s ease; }
+    .lo-stage[data-nudge] { animation: none !important; }
+    .lo-stage { translate: none !important; }
+    .lo-stage, .lo-glow, .lo-invite, .lo-water-svg { transition: none; transform: none !important; }
+    .lo-water-ring--1 { transform: scale(1.08); opacity: 0.45; }
+    .lo-water-ring--2, .lo-water-ring--3 { display: none; }
     .lo-root--reveal.lo-is-bursting,
     .lo-root--reveal.lo-is-bursting .lo-stage :global(canvas),
     .lo-root--reveal.lo-is-bursting .lo-shadow,
     .lo-root--reveal.lo-is-bursting .lo-glow { animation-duration: 1ms; }
   }
   .lo-label {
-    position: absolute; transform: translate(-50%, 0); opacity: 0; pointer-events: none; white-space: nowrap;
+    position: absolute; transform: translate(-50%, 0); opacity: 0; visibility: hidden; pointer-events: none; white-space: nowrap;
     background: var(--lo-label-bg); color: var(--lo-label-fg);
-    padding: 6px 13px; border-radius: 99px; font-size: 13px; font-weight: 600;
+    min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 15px; border-radius: 99px; font-size: 13px; font-weight: 700; text-decoration: none;
+    box-shadow: 0 4px 12px rgba(40, 92, 0, 0.14), inset 0 0 0 1px rgba(88, 204, 2, 0.24);
+    transition: filter 150ms ease, scale 150ms ease, translate 150ms ease, box-shadow 150ms ease;
   }
-  .lo-hint { margin: 26px 0 0; font-size: 13px; color: var(--lo-hint-fg); }
+  .lo-label-arrow { width: 13px; height: 13px; flex: none; transition: transform 150ms ease; }
+  @media (hover: hover) and (pointer: fine) {
+    .lo-label:hover { filter: brightness(.97); scale: 1.04; translate: 0 -2px; box-shadow: 0 7px 18px rgba(50, 112, 14, .22), inset 0 0 0 1px rgba(88, 204, 2, 0.38); }
+    .lo-label:hover .lo-label-arrow { transform: translateX(2px); }
+  }
+  .lo-label:focus-visible { outline: 3px solid var(--brand-green, #58cc02); outline-offset: 3px; }
+  .lo-stage[data-split="true"] .lo-label { visibility: visible; pointer-events: auto; }
+  .lo-stage[data-transitioning="true"] .lo-label { pointer-events: none; }
+  /* ---- Click affordance: cursor tip, water press/wake ripples, idle nudge ---- */
+  /* Cursor-following pill (mouse only) */
+  .lo-tip {
+    position: absolute; left: var(--tip-x, 50%); top: var(--tip-y, 50%); z-index: 4;
+    display: none; align-items: center; gap: 7px; padding: 8px 13px 8px 10px;
+    border-radius: 999px; background: rgba(15, 23, 42, .9); color: #fff;
+    font-size: 12.5px; font-weight: 700; line-height: 1; white-space: nowrap;
+    pointer-events: none; box-shadow: 0 8px 24px rgba(15, 23, 42, .28);
+  }
+  .lo-tip-icon { width: 15px; height: 15px; flex: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .lo-tip {
+      display: inline-flex; opacity: 0; transform: translate(16px, 20px) scale(.9); transform-origin: left top;
+      transition: opacity 140ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .lo-stage[data-hovering="true"][data-split="false"]:not(.lo-loading):not(.lo-fallback):not([data-transitioning="true"]) .lo-tip {
+      opacity: 1; transform: translate(16px, 20px) scale(1);
+    }
+  }
+
+  /* Water press & wake ripples (created in JS, so it needs :global) */
+  .lo-stage :global(.lo-ripple) {
+    position: absolute; z-index: 3; width: 42%; height: 8%; translate: -50% -50%;
+    border-radius: 50%; pointer-events: none;
+    border: 1px solid rgba(89, 171, 210, .36);
+    background: radial-gradient(ellipse, rgba(169, 224, 239, .14), rgba(105, 179, 214, .08) 54%, transparent 78%);
+    box-shadow: 0 1px 10px rgba(31, 126, 220, .12);
+    animation: lo-ripple 1.45s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  }
+  .lo-stage :global(.lo-ripple)::before,
+  .lo-stage :global(.lo-ripple)::after { content: ''; position: absolute; inset: -24% -10%; border: 1px solid rgba(185, 225, 239, .25); border-radius: 50%; opacity: 0; animation: lo-ripple-echo 1.45s ease-out forwards; }
+  .lo-stage :global(.lo-ripple)::after { inset: -45% -22%; animation-delay: 110ms; border-color: rgba(116, 190, 218, .18); }
+  .lo-stage :global(.lo-ripple--wake) {
+    width: 34%; height: 6%;
+    border-color: rgba(89, 171, 210, .24);
+    background: radial-gradient(ellipse, rgba(169, 224, 239, .08), rgba(105, 179, 214, .04) 54%, transparent 78%);
+    box-shadow: 0 1px 8px rgba(31, 126, 220, .08);
+    animation: lo-ripple 1.8s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+  }
+  @keyframes lo-ripple { from { scale: .48 .58; opacity: .6; } 20% { opacity: .5; } to { scale: 1.08 1.45; opacity: 0; } }
+  @keyframes lo-ripple-echo { 0% { scale: .72 .76; opacity: 0; } 24% { opacity: .65; } 100% { scale: 1.12 1.28; opacity: 0; } }
+
+  /* Idle nudge: a little squish every few seconds until the visitor interacts */
+  @keyframes lo-nudge {
+    0%, 62%, 100% { scale: 1; }
+    70% { scale: .97; }
+    80% { scale: 1.02; }
+    90% { scale: .995; }
+  }
+  .lo-stage[data-nudge="true"][data-split="false"]:not(.lo-fallback):not([data-transitioning="true"]) {
+    animation: lo-nudge 5s ease-in-out 3s infinite;
+  }
+
   /* WebGL unavailable: static soft orb, no interaction */
   .lo-stage.lo-fallback { cursor: default; }
   .lo-stage.lo-fallback::after {
@@ -353,8 +566,8 @@ const careerMode = variant === 'career';
 
   function mountStaticFallback(root) {
     const stage = root.querySelector('.lo-stage');
-    const hint = root.querySelector('.lo-hint');
     if (!stage) return () => {};
+    stage.classList.remove('lo-loading');
     stage.classList.add('lo-fallback');
     stage.querySelector('canvas')?.remove();
     if (root.dataset.orbBehavior !== 'reveal') return () => {};
@@ -365,7 +578,6 @@ const careerMode = variant === 'career';
       opened = true;
       root.classList.add('lo-is-bursting');
       stage.setAttribute('aria-pressed', 'true');
-      if (hint) hint.textContent = hint.dataset.open;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       timer = window.setTimeout(() => {
         const content = root.closest('[data-orb-reveal]')?.querySelector('[data-orb-reveal-content]');
@@ -392,6 +604,87 @@ const careerMode = variant === 'career';
     };
   }
 
+  // Click affordance: cursor tip + magnetic pull (mouse), press ripple + haptic (touch/mouse), idle nudge.
+  // Sits around the canvas, so it works with whatever scripts/liquid-orb does inside it.
+  function mountAffordance(root) {
+    const stage = root.querySelector('.lo-stage');
+    if (!stage || root.dataset.loAff) return () => {};
+    root.dataset.loAff = '1';
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const live = () => !stage.classList.contains('lo-loading') && !stage.classList.contains('lo-fallback') && stage.dataset.transitioning !== 'true';
+    const quiet = () => { stage.dataset.nudge = 'false'; };
+    const resetTilt = () => { stage.style.removeProperty('--lo-tx'); stage.style.removeProperty('--lo-ty'); };
+
+    if (root.dataset.orbBehavior !== 'reveal' && stage.dataset.split !== 'true' && !reduced.matches) {
+      stage.dataset.nudge = 'true';
+    }
+
+    let lastWakeAt = 0;
+    let lastWakeX = 0;
+    let lastWakeY = 0;
+    const spawnRipple = (x, y, wake = false) => {
+      const rip = document.createElement('span');
+      rip.className = wake ? 'lo-ripple lo-ripple--wake' : 'lo-ripple';
+      rip.setAttribute('aria-hidden', 'true');
+      rip.style.left = x + 'px';
+      rip.style.top = y + 'px';
+      rip.addEventListener('animationend', () => rip.remove(), { once: true });
+      stage.appendChild(rip);
+    };
+
+    const onEnter = (e) => {
+      if (e.pointerType !== 'mouse' || !fine.matches) return;
+      stage.dataset.hovering = 'true';
+      quiet();
+    };
+    const onMove = (e) => {
+      if (e.pointerType !== 'mouse' || !fine.matches) return;
+      const r = stage.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      stage.style.setProperty('--tip-x', x + 'px');
+      stage.style.setProperty('--tip-y', y + 'px');
+      if (!reduced.matches) {
+        stage.style.setProperty('--lo-tx', ((x / r.width - 0.5) * 16).toFixed(1) + 'px');
+        stage.style.setProperty('--lo-ty', ((y / r.height - 0.5) * 16).toFixed(1) + 'px');
+        const now = performance.now();
+        if (live() && stage.dataset.split !== 'true' && now - lastWakeAt > 520 && Math.hypot(x - lastWakeX, y - lastWakeY) > 26) {
+          lastWakeAt = now;
+          lastWakeX = x;
+          lastWakeY = y;
+          spawnRipple(x, stage.clientHeight * 0.84, true);
+        }
+      }
+    };
+    const onLeave = () => { delete stage.dataset.hovering; resetTilt(); };
+    const onDown = (e) => {
+      quiet();
+      if (!live() || e.target.closest('.lo-label') || reduced.matches) return;
+      if (e.pointerType === 'touch') navigator.vibrate?.(10);
+      const r = stage.getBoundingClientRect();
+      // A tap on the orb sends a soft wake across the liquid plane beneath it.
+      spawnRipple(e.clientX - r.left, r.height * 0.84, false);
+    };
+
+    stage.addEventListener('pointerenter', onEnter);
+    stage.addEventListener('pointermove', onMove);
+    stage.addEventListener('pointerleave', onLeave);
+    stage.addEventListener('pointerdown', onDown);
+    stage.addEventListener('keydown', quiet);
+    return () => {
+      stage.removeEventListener('pointerenter', onEnter);
+      stage.removeEventListener('pointermove', onMove);
+      stage.removeEventListener('pointerleave', onLeave);
+      stage.removeEventListener('pointerdown', onDown);
+      stage.removeEventListener('keydown', quiet);
+      stage.querySelectorAll('.lo-ripple').forEach((n) => n.remove());
+      delete stage.dataset.hovering;
+      delete stage.dataset.nudge;
+      resetTilt();
+      delete root.dataset.loAff;
+    };
+  }
+
   function init() {
     document.querySelectorAll('[data-orb-reveal]').forEach((shell) => {
       if (shell.querySelector('[data-liquid-orb]')) return;
@@ -411,8 +704,10 @@ const careerMode = variant === 'career';
     roots.forEach((root) => {
       const stage = root.querySelector('.lo-stage');
       if (!stage) return;
+      cleanups.push(mountAffordance(root));
       root.dataset.loReady = 'pending';
-      stage.classList.add('lo-fallback');
+      stage.classList.add('lo-loading');
+      stage.classList.remove('lo-fallback');
       let canceled = false;
       let observer;
       let cancelSchedule = () => {};
@@ -481,9 +776,8 @@ const careerMode = variant === 'career';
           root.hidden = false;
           delete root.dataset.loReady;
           const stage = root.querySelector('.lo-stage');
-          const hint = root.querySelector('.lo-hint');
+          stage?.classList.remove('lo-loading', 'lo-fallback', 'lo-webgl-ready');
           stage?.setAttribute('aria-pressed', 'false');
-          if (hint) hint.textContent = hint.dataset.closed;
         }
       });
     });
