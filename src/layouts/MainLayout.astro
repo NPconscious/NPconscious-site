@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { ClientRouter } from "astro:transitions";
+import SanctuaryCta from "../components/SanctuaryCta.astro";
 
 interface Props {
   title?: string;
@@ -32,23 +33,6 @@ const navItems = [
   { href: "/admission", label: "Admission", active: isAdmission },
 ];
 
-const directSupportEmails = [
-  {
-    label: "HELP & SUPPORT",
-    email: "help@npconscious.com",
-    href: "https://mail.google.com/mail/?view=cm&fs=1&to=help@npconscious.com",
-  },
-  {
-    label: "ADMISSIONS",
-    email: "admission@npconscious.com",
-    href: "https://mail.google.com/mail/?view=cm&fs=1&to=admission@npconscious.com",
-  },
-  {
-    label: "ADMINISTRATION",
-    email: "admin@npconscious.com",
-    href: "https://mail.google.com/mail/?view=cm&fs=1&to=admin@npconscious.com",
-  },
-];
 ---
 
 <!doctype html>
@@ -181,7 +165,7 @@ const directSupportEmails = [
     </style>
   </head>
 
-  <body class:list={["text-[var(--text-primary)] antialiased", (isHome || isMaths) && "home-theme"]} id="top">
+  <body class:list={["text-[var(--text-primary)] antialiased", "home-theme"]} id="top">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[var(--cta-primary)] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[var(--cta-primary-fg)]"
@@ -422,6 +406,16 @@ const directSupportEmails = [
       <slot />
     </main>
 
+    {!isHome && <SanctuaryCta
+      variant="home"
+      heading="Let's find your next step."
+      description="Whether you are looking for Mathematics mentorship, exploring Computer Science, seeking free Career Guidance, or unsure where to begin, we are here to listen."
+      primaryLabel="Let's start our Conversation"
+      primaryHref="/admission#book-assessment"
+      secondaryLabel="Go to Admission & Intake"
+      secondaryHref="/admission"
+    />}
+
     <!-- Floating WhatsApp Action -->
     <aside aria-label="Contact via WhatsApp" class="fixed bottom-5 right-5 z-40" style="view-transition-name: floating-whatsapp;">
       <a
@@ -439,182 +433,14 @@ const directSupportEmails = [
     </aside>
 
     <!-- Footer -->
-    <footer class="border-t border-[var(--border-subtle)]">
-      <div class="px-5 pt-14 pb-24 lg:px-8 lg:pt-16 lg:pb-24">
+    <footer class="border-0 bg-[#58cc02]">
+      <div class="px-5 pt-0 pb-6 lg:px-8">
         <div class="container-feature">
-          <div class="grid grid-cols-1 items-start gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_0.9fr_1.3fr] lg:gap-12">
-            <!-- Column 1: Brand Info -->
-            <div class="md:col-span-2 lg:col-span-1">
-              <a
-                href="/"
-                class="footer-link inline-block rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent-sage)]"
-                aria-label="NPconscious home"
-              >
-                <span class="brand-logo-chip">
-                  <picture>
-                    <source srcset="/site.webp" type="image/webp" />
-                    <img
-                      src="/site.png"
-                      alt="NPconscious"
-                      class="h-[38px] w-auto object-contain"
-                      width="300"
-                      height="93"
-                      loading="lazy"
-                      decoding="async"
-                      onerror="this.onerror=null; this.src='/site.png';"
-                    />
-                  </picture>
-                </span>
-              </a>
-              <p class="mt-4 text-base font-semibold leading-snug text-[var(--text-primary)]">
-                NPconscious: A Sanctuary for Young Minds
-              </p>
-              <p class="mt-2 max-w-[36ch] text-sm font-normal leading-6 text-[var(--text-secondary)]">
-                Maths, Computer Science and free career guidance for CBSE, ICSE, IGCSE and IB students.
-              </p>
-            </div>
-
-            <!-- Column 2: Explore -->
-            <div>
-              <p class="mb-4 text-xs font-bold uppercase tracking-[0.08em] text-[var(--accent-sage)]">
-                Explore
-              </p>
-              <ul class="space-y-3 text-sm font-normal leading-6">
-                <li>
-                  <a
-                    href="/"
-                    class="footer-link rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-sage)]"
-                  >
-                    Home
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/mathematics"
-                    class="footer-link rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-sage)]"
-                  >
-                    Mathematics
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/computer-science"
-                    class="footer-link rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-sage)]"
-                  >
-                    Computer Science
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/career-guidance"
-                    class="footer-link inline-flex items-center gap-2 rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-sage)]"
-                  >
-                    <span>Career Guidance</span>
-                    <span class="inline-flex items-center rounded-full bg-[var(--accent-sage-soft)] px-2.5 py-0.5 text-xs font-semibold leading-none text-[var(--brand-green)]">
-                      Free
-                    </span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/founder"
-                    class="footer-link rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-sage)]"
-                  >
-                    Our Vision &amp; Philosophy
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="/admission"
-                    class="footer-link rounded-sm hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-sage)]"
-                  >
-                    Admission
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Column 3: Direct Support -->
-            <div>
-              <p class="mb-4 text-xs font-bold uppercase tracking-[0.08em] text-[var(--accent-sage)]">
-                Direct Support
-              </p>
-
-              <!-- Primary Phone & WhatsApp Icon Badges -->
-              <div class="space-y-3">
-                <a
-                  href="tel:+918011236456"
-                  class="group inline-flex w-full items-center gap-3 rounded-lg py-0.5 text-sm font-semibold text-[var(--ink)] visited:text-[var(--ink)] no-underline transition-colors hover:text-[var(--accent-sage)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-sage)]"
-                >
-                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--bg-icon-muted)] text-[var(--text-muted)] transition-colors group-hover:bg-[var(--bg-icon-muted-hover)]" aria-hidden="true">
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-                    </svg>
-                  </span>
-                  <span>+91 80112 36456</span>
-                </a>
-
-                <a
-                  href="https://wa.me/918011236456"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="group inline-flex w-full items-center gap-3 rounded-lg py-0.5 text-sm font-medium text-[var(--ink)] visited:text-[var(--ink)] no-underline transition-colors hover:text-[var(--accent-sage)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-sage)]"
-                >
-                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--pill-bg)] text-[var(--brand-green)] transition-colors group-hover:bg-[var(--brand-green)] group-hover:text-[var(--accent-sage-fg)]" aria-hidden="true">
-                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                      <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
-                      <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
-                    </svg>
-                  </span>
-                  <span>WhatsApp Academic Support</span>
-                </a>
-              </div>
-
-              <!-- Subtle Horizontal Divider -->
-              <hr class="my-4 border-0 border-t border-[var(--border-subtle)]" />
-
-              <!-- Stacked Two-Line Email Channels & Response Time Note -->
-              <div>
-                <!--email_off-->
-                <div class="space-y-3.5">
-                  {
-                    directSupportEmails.map((item) => (
-                      <div class="flex items-center gap-3">
-                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--bg-icon-muted)] text-[var(--text-muted)]" aria-hidden="true">
-                          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                            <rect width="20" height="16" x="2" y="4" rx="2" />
-                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                          </svg>
-                        </span>
-                        <div class="min-w-0">
-                          <span class="block text-[11px] font-semibold uppercase tracking-[0.05em] leading-tight text-[var(--text-muted)]">
-                            {item.label}
-                          </span>
-                          <a
-                            href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="mt-0.5 block rounded-sm text-[14px] font-medium leading-snug text-[var(--ink)] visited:text-[var(--ink)] no-underline transition-colors hover:text-[var(--accent-sage)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-sage)] break-words"
-                          >
-                            {item.email}
-                          </a>
-                        </div>
-                      </div>
-                    ))
-                  }
-                </div>
-                <!--/email_off-->
-                <p class="mt-4 text-[13px] font-normal leading-5 text-[var(--text-muted)]">
-                  Response time: Usually within 2 hours
-                </p>
-              </div>
-            </div>
-          </div>
 
           <!-- Bottom Bar -->
-          <div class="mt-10 flex flex-col gap-4 border-t border-[var(--border-subtle)] pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div class="mt-0 flex flex-col gap-4 border-t border-[#3ca500] pt-4 sm:flex-row sm:items-center sm:justify-between">
             <p class="text-[13px] font-normal text-[var(--text-secondary)]">
-              © 2026 NPconscious. All rights reserved.
+              © 2026 NPconscious&trade;. All rights reserved.
             </p>
             <div class="flex items-center justify-between gap-4 sm:justify-end">
               <p class="text-[13px] font-normal text-[var(--text-muted)]">

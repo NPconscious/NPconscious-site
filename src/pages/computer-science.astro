@@ -1,6 +1,5 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
-import SanctuaryCta from "../components/SanctuaryCta.astro";
 
 const SHOW_FILLER_NOTE = true;
 
@@ -83,16 +82,6 @@ const content = {
           "Discuss tech pathways, degree choices, or coaching options with zero counselling fees.", // FILLER
       },
     ],
-  },
-  closingCta: {
-    heading: "Want Updates When Computer Science Cohorts Open?", // FILLER
-    description:
-      "Tell us your grade and the topics you are curious about. Our team will share upcoming cohort dates with you.", // FILLER
-    primaryLabel: "Share Interest on WhatsApp",
-    primaryHref:
-      "https://wa.me/918011236456?text=Hi%20NPconscious%20team%2C%20please%20share%20upcoming%20Computer%20Science%20cohort%20details%20with%20me.", // FILLER
-    secondaryLabel: "Go to Intake Form",
-    secondaryHref: "/admission?interest=computer-science",
   },
 };
 ---
@@ -202,12 +191,4 @@ const content = {
     </div>
   </section>
 
-  <SanctuaryCta
-    heading={content.closingCta.heading}
-    description={content.closingCta.description}
-    primaryLabel={content.closingCta.primaryLabel}
-    primaryHref={content.closingCta.primaryHref}
-    secondaryLabel={content.closingCta.secondaryLabel}
-    secondaryHref={content.closingCta.secondaryHref}
-  />
 </MainLayout>

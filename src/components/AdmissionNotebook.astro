@@ -1,0 +1,498 @@
+---
+const notebookPages = [
+  {
+    kicker: "MATHS ASSESSMENT",
+    title: "Choose your class range",
+    summary: "A live, one-on-one assessment helps us understand how the student thinks.",
+    points: [
+      "Classes 1–5 · 30 minutes",
+      "Classes 6–10 · 30 minutes",
+      "Classes 11–12 · 30 minutes",
+    ],
+    note: "A discovery session, not a high-pressure exam.",
+  },
+  {
+    kicker: "OTHER TRACKS",
+    title: "Pick the right format",
+    summary: "The first step depends on the programme the student wants to explore.",
+    points: [
+      "Engineering Mathematics · written test · 1 hour",
+      "Money & Mathematics · MSQ-based assessment",
+      "Not sure yet? We can help you choose.",
+    ],
+    note: "Share your interest in the intake form.",
+  },
+  {
+    kicker: "THE SESSION",
+    title: "What happens next",
+    summary: "We listen first, then agree on a useful next step together.",
+    points: [
+      "Tell us the student’s grade and interests.",
+      "Meet for a visual, one-on-one Maths session.",
+      "Get feedback and a suggested learning path.",
+    ],
+    note: "Parents are welcome to join the conversation.",
+  },
+  {
+    kicker: "TEST-DAY NOTES",
+    title: "A few helpful details",
+    summary: "A calm start helps students show how they reason and solve problems.",
+    points: [
+      "Please arrive 5 minutes before the session.",
+      "Calculators are not allowed for school tracks.",
+      "A parent is required for Classes 1–5.",
+    ],
+    note: "For Classes 6–12, parents are welcome but optional.",
+  },
+  {
+    kicker: "AFTER THE ASSESSMENT",
+    title: "Leave with a clear next step",
+    summary: "We use the conversation to understand what would support the learner best.",
+    points: [
+      "Receive qualitative feedback.",
+      "Explore a suitable Maths track or free career guidance.",
+      "Ask for updates when Computer Science cohorts open.",
+    ],
+    note: "There are no compulsory programme bundles.",
+  },
+];
+---
+
+<div class="admission-notebook" data-admission-notebook aria-label="Interactive admission test notebook">
+  <div class="admission-notebook__cover">
+    <div class="admission-notebook__header">
+      <span class="admission-notebook__brand-mark" aria-hidden="true">NP</span>
+      <div>
+        <span class="admission-notebook__overline">NPconscious</span>
+        <span class="admission-notebook__guide-title">Admission test guide</span>
+      </div>
+      <button type="button" class="admission-notebook__flip-hint" data-notebook-spin aria-label="Rotate the whole notebook 360 degrees">
+        FLIP THROUGH <span aria-hidden="true">↻</span>
+      </button>
+    </div>
+
+    <div class="admission-notebook__page-stage" aria-live="polite">
+      {notebookPages.map((page, index) => (
+        <article
+          class:list={["admission-notebook__page", index === 0 && "is-active"]}
+          data-notebook-page
+          data-page-index={index}
+          aria-hidden={index === 0 ? "false" : "true"}
+          hidden={index !== 0}
+        >
+          <div class="admission-notebook__page-margin" aria-hidden="true">
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <span class="admission-notebook__margin-line"></span>
+          </div>
+          <div class="admission-notebook__page-content">
+            <span class="admission-notebook__kicker">{page.kicker}</span>
+            <h2>{page.title}</h2>
+            <p class="admission-notebook__summary">{page.summary}</p>
+            <ul>
+              {page.points.map((point) => (
+                <li>
+                  <span class="admission-notebook__check" aria-hidden="true">✓</span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+            <div class="admission-notebook__note">
+              <span>FIELD NOTE</span>
+              <p>{page.note}</p>
+            </div>
+          </div>
+          <span class="admission-notebook__page-number">{String(index + 1).padStart(2, "0")}</span>
+        </article>
+      ))}
+    </div>
+
+    <div class="admission-notebook__controls">
+      <button type="button" class="admission-notebook__arrow" data-notebook-prev aria-label="Previous notebook page" disabled>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 7 7m-7-7 7-7" /></svg>
+      </button>
+      <span class="admission-notebook__counter"><span data-notebook-current>01</span><span aria-hidden="true"> / </span>{String(notebookPages.length).padStart(2, "0")}</span>
+      <div class="admission-notebook__progress" aria-hidden="true">
+        {notebookPages.map((_, index) => <span class:list={[index === 0 && "is-current"]} data-notebook-dot></span>)}
+      </div>
+      <button type="button" class="admission-notebook__arrow" data-notebook-next aria-label="Next notebook page">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m0 0-7-7m7 7-7 7" /></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function initAdmissionNotebooks() {
+    document.querySelectorAll<HTMLElement>("[data-admission-notebook]:not([data-ready])").forEach((notebook) => {
+      notebook.dataset.ready = "true";
+      const pages = Array.from(notebook.querySelectorAll<HTMLElement>("[data-notebook-page]"));
+      const previous = notebook.querySelector<HTMLButtonElement>("[data-notebook-prev]");
+      const next = notebook.querySelector<HTMLButtonElement>("[data-notebook-next]");
+      const spin = notebook.querySelector<HTMLButtonElement>("[data-notebook-spin]");
+      const cover = notebook.querySelector<HTMLElement>(".admission-notebook__cover");
+      const currentLabel = notebook.querySelector<HTMLElement>("[data-notebook-current]");
+      const dots = Array.from(notebook.querySelectorAll<HTMLElement>("[data-notebook-dot]"));
+      if (!pages.length || !previous || !next || !currentLabel) return;
+
+      let currentIndex = 0;
+      let isTurning = false;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const updateControls = () => {
+        previous.disabled = currentIndex === 0 || isTurning;
+        next.disabled = currentIndex === pages.length - 1 || isTurning;
+        currentLabel.textContent = String(currentIndex + 1).padStart(2, "0");
+        dots.forEach((dot, index) => dot.classList.toggle("is-current", index === currentIndex));
+      };
+
+      const turnPage = (direction: -1 | 1) => {
+        if (isTurning || cover?.classList.contains("is-spinning")) return;
+        const nextIndex = currentIndex + direction;
+        if (nextIndex < 0 || nextIndex >= pages.length) return;
+
+        const outgoing = pages[currentIndex];
+        const incoming = pages[nextIndex];
+        isTurning = true;
+        incoming.hidden = false;
+        incoming.classList.add("is-under");
+        outgoing.classList.add(direction > 0 ? "turn-forward" : "turn-back");
+        updateControls();
+
+        window.setTimeout(() => {
+          outgoing.hidden = true;
+          outgoing.classList.remove("is-active", "turn-forward", "turn-back");
+          outgoing.setAttribute("aria-hidden", "true");
+          incoming.classList.remove("is-under");
+          incoming.classList.add("is-active");
+          incoming.setAttribute("aria-hidden", "false");
+          currentIndex = nextIndex;
+          isTurning = false;
+          updateControls();
+        }, reducedMotion ? 0 : 720);
+      };
+
+      previous.addEventListener("click", () => turnPage(-1));
+      next.addEventListener("click", () => turnPage(1));
+      spin?.addEventListener("click", () => {
+        if (!cover || reducedMotion || cover.classList.contains("is-spinning")) return;
+        cover.classList.add("is-spinning");
+        const finishSpin = (event: AnimationEvent) => {
+          if (event.target !== cover || event.animationName !== "admission-notebook-spin") return;
+          cover.classList.remove("is-spinning");
+          cover.removeEventListener("animationend", finishSpin);
+        };
+        cover.addEventListener("animationend", finishSpin);
+      });
+      notebook.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight") turnPage(1);
+        if (event.key === "ArrowLeft") turnPage(-1);
+      });
+      updateControls();
+    });
+  }
+
+  document.addEventListener("astro:page-load", initAdmissionNotebooks);
+  initAdmissionNotebooks();
+</script>
+
+<style>
+  .admission-notebook {
+    width: 100%;
+    aspect-ratio: 0.92 / 1;
+    perspective: 1400px;
+  }
+
+  .admission-notebook__cover {
+    position: relative;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #2f7d0b;
+    border-radius: 26px;
+    background: linear-gradient(145deg, #58cc02, #348d00 75%, #286d00);
+    padding: clamp(14px, 3.2vw, 24px);
+    box-shadow: 0 9px 0 #286d00, 0 24px 44px rgb(37 89 13 / 18%);
+    transform: none;
+    transform-style: preserve-3d;
+    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 450ms ease;
+  }
+
+  .admission-notebook__cover.is-spinning {
+    animation: admission-notebook-spin 1.25s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  }
+
+  @keyframes admission-notebook-spin {
+    0% { transform: rotateY(0deg) rotateX(0deg) scale(1); }
+    45% { transform: rotateY(180deg) rotateX(8deg) scale(1.04); }
+    100% { transform: rotateY(360deg) rotateX(0deg) scale(1); }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .admission-notebook__cover:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 0 #286d00, 0 30px 52px rgb(37 89 13 / 20%);
+    }
+  }
+
+  .admission-notebook__header {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    gap: 10px;
+    color: #153d0d;
+  }
+
+  .admission-notebook__brand-mark {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgb(255 255 255 / 65%);
+    border-radius: 12px;
+    background: #efffe5;
+    color: #267300;
+    font-size: 0.78rem;
+    font-weight: 850;
+    letter-spacing: -0.06em;
+    box-shadow: 0 3px 0 rgb(24 67 0 / 18%);
+  }
+
+  .admission-notebook__header > div { display: grid; gap: 1px; }
+  .admission-notebook__overline { font-size: 0.62rem; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; }
+  .admission-notebook__guide-title { font-size: 0.9rem; font-weight: 750; letter-spacing: -0.025em; }
+
+  .admission-notebook__flip-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: auto;
+    border: 1px solid rgb(24 67 0 / 18%);
+    border-radius: 999px;
+    background: rgb(239 255 229 / 72%);
+    padding: 6px 9px;
+    color: #286d00;
+    font-size: 0.54rem;
+    font-weight: 800;
+    letter-spacing: 0.09em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 150ms ease, transform 150ms ease;
+  }
+
+  .admission-notebook__flip-hint:hover { transform: translateY(-1px); background: #fff; }
+  .admission-notebook__flip-hint:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .admission-notebook__flip-hint > span { font-size: 0.85rem; line-height: 1; }
+
+  .admission-notebook__page-stage {
+    position: relative;
+    min-height: 0;
+    flex: 1;
+    margin-top: 12px;
+    margin-left: 11px;
+    perspective: 1400px;
+    transform-style: preserve-3d;
+  }
+
+  .admission-notebook__page-stage::before,
+  .admission-notebook__page-stage::after {
+    position: absolute;
+    inset: 5px 0 -3px 3px;
+    border: 1px solid #e3e8de;
+    border-radius: 4px 16px 16px 4px;
+    background: #f5f6ef;
+    content: "";
+    transform: translate(4px, 3px);
+  }
+
+  .admission-notebook__page-stage::after {
+    inset: 3px 2px -1px 1px;
+    background: #fcfcf8;
+    transform: translate(2px, 1px);
+  }
+
+  .admission-notebook__page {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    overflow: hidden;
+    border: 1px solid #e2e8df;
+    border-radius: 5px 17px 17px 5px;
+    background:
+      linear-gradient(90deg, transparent 0 35px, rgb(239 134 119 / 26%) 35px 36px, transparent 36px),
+      repeating-linear-gradient(to bottom, #fffefa 0 29px, #e8eee2 30px 31px);
+    box-shadow: 5px 4px 0 rgb(33 69 23 / 12%), 0 8px 20px rgb(21 59 7 / 12%);
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+  }
+
+  .admission-notebook__page[hidden] { display: none; }
+  .admission-notebook__page.is-under { z-index: 1; display: block; }
+  .admission-notebook__page.turn-forward { z-index: 4; animation: admission-page-forward 720ms cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+  .admission-notebook__page.turn-back { z-index: 4; animation: admission-page-back 720ms cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+
+  @keyframes admission-page-forward { to { transform: rotateY(-178deg); } }
+  @keyframes admission-page-back { to { transform: rotateY(178deg); } }
+
+  .admission-notebook__page-margin {
+    position: absolute;
+    top: 17px;
+    bottom: 14px;
+    left: 8px;
+    display: flex;
+    width: 24px;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: #93a18d;
+    font-family: ui-monospace, monospace;
+    font-size: 0.58rem;
+    font-weight: 700;
+  }
+
+  .admission-notebook__margin-line { width: 1px; flex: 1; background: #dce4d8; }
+
+  .admission-notebook__page-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    padding: clamp(18px, 4.2vw, 31px) clamp(16px, 4vw, 29px) 20px clamp(43px, 7vw, 56px);
+  }
+
+  .admission-notebook__kicker {
+    width: fit-content;
+    border-radius: 999px;
+    background: #e8f7dd;
+    padding: 5px 9px;
+    color: #397f00;
+    font-size: 0.55rem;
+    font-weight: 850;
+    letter-spacing: 0.09em;
+  }
+
+  .admission-notebook__page h2 {
+    margin: 13px 0 5px;
+    color: #223a28;
+    font-size: clamp(1.15rem, 2.6vw, 1.55rem);
+    font-weight: 780;
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+  }
+
+  .admission-notebook__summary {
+    max-width: 34ch;
+    margin: 0;
+    color: #657366;
+    font-size: clamp(0.68rem, 1.35vw, 0.78rem);
+    line-height: 1.5;
+  }
+
+  .admission-notebook__page ul {
+    display: grid;
+    gap: clamp(7px, 1.5vh, 11px);
+    margin: clamp(12px, 2.4vh, 20px) 0 12px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .admission-notebook__page li {
+    display: grid;
+    grid-template-columns: 20px minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+    color: #344539;
+    font-size: clamp(0.68rem, 1.45vw, 0.82rem);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .admission-notebook__check {
+    display: grid;
+    width: 18px;
+    height: 18px;
+    place-items: center;
+    border-radius: 6px;
+    background: #dff4d0;
+    color: #286d00;
+    font-size: 0.7rem;
+    font-weight: 900;
+  }
+
+  .admission-notebook__note {
+    margin-top: auto;
+    border-left: 3px solid #ffb846;
+    border-radius: 0 9px 9px 0;
+    background: #fff4d9;
+    padding: 8px 10px;
+    color: #5d553f;
+  }
+
+  .admission-notebook__note > span {
+    display: block;
+    margin-bottom: 3px;
+    color: #8a640b;
+    font-size: 0.5rem;
+    font-weight: 850;
+    letter-spacing: 0.12em;
+  }
+
+  .admission-notebook__note p { margin: 0; font-size: 0.65rem; font-weight: 600; line-height: 1.35; }
+  .admission-notebook__page-number { position: absolute; right: 15px; bottom: 11px; color: #879487; font-family: ui-monospace, monospace; font-size: 0.58rem; }
+
+  .admission-notebook__controls {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding-top: 10px;
+  }
+
+  .admission-notebook__arrow {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgb(20 59 10 / 20%);
+    border-radius: 50%;
+    background: #efffe5;
+    color: #1f5600;
+    cursor: pointer;
+    transition: transform 160ms ease, background-color 160ms ease, opacity 160ms ease;
+  }
+
+  .admission-notebook__arrow:hover:not(:disabled) { transform: translateY(-2px); background: #fff; }
+  .admission-notebook__arrow:disabled { cursor: default; opacity: 0.42; }
+  .admission-notebook__arrow:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .admission-notebook__arrow svg { width: 17px; height: 17px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .admission-notebook__counter { color: #163f0b; font-family: ui-monospace, monospace; font-size: 0.7rem; font-weight: 800; white-space: nowrap; }
+
+  .admission-notebook__progress { display: flex; align-items: center; gap: 5px; }
+  .admission-notebook__progress span { width: 5px; height: 5px; border-radius: 999px; background: rgb(25 69 9 / 35%); transition: width 180ms ease, background-color 180ms ease; }
+  .admission-notebook__progress span.is-current { width: 16px; background: #efffe5; }
+
+  @media (max-width: 640px) {
+    .admission-notebook { max-width: 460px; margin-inline: auto; }
+    .admission-notebook__cover { padding: 14px; }
+    .admission-notebook__flip-hint { padding: 5px 7px; font-size: 0.48rem; }
+    .admission-notebook__guide-title { font-size: 0.82rem; }
+    .admission-notebook__page-content { padding-top: 17px; padding-bottom: 16px; }
+    .admission-notebook__page h2 { margin-top: 10px; }
+    .admission-notebook__page ul { gap: 7px; margin-top: 11px; }
+    .admission-notebook__note { padding: 7px 8px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .admission-notebook__cover,
+    .admission-notebook__arrow,
+    .admission-notebook__progress span { transition: none; }
+    .admission-notebook__page.turn-forward,
+    .admission-notebook__page.turn-back { animation-duration: 1ms; }
+    .admission-notebook__cover.is-spinning { animation: none; }
+  }
+</style>

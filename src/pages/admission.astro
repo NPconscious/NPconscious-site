@@ -1,5 +1,6 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+import AdmissionNotebook from "../components/AdmissionNotebook.astro";
 ---
 
 <MainLayout
@@ -34,18 +35,7 @@ import MainLayout from "../layouts/MainLayout.astro";
         </div>
 
         <div class="lg:col-span-5" data-hero-reveal>
-          <div class="overflow-hidden rounded-[24px] border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
-            <img
-              src="/mountain-reflection.webp"
-              alt="Mountain lake reflection representing NPconscious Sanctuary for Young Minds"
-              class="w-full h-auto object-cover"
-              width="800"
-              height="800"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-            />
-          </div>
+          <AdmissionNotebook />
         </div>
       </div>
     </div>
@@ -487,6 +477,7 @@ import MainLayout from "../layouts/MainLayout.astro";
     </div>
   </section>
 </MainLayout>
+
 
 <script>
   function initAdmissionPage() {
