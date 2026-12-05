@@ -16,22 +16,22 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${prefilledMessage}`;
 ---
 
 <section class="surface-beige overflow-hidden">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-24">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-      <!-- Left Column: Copy, Offerings & Action (Takes 7 cols on lg) -->
-      <div class="order-1 lg:order-1 lg:col-span-7">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 xl:py-24">
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12 items-center">
+      <!-- Left Column: Copy, Offerings & Action (Takes 7 cols on xl) -->
+      <div class="order-1 xl:order-1 xl:col-span-7 text-center xl:text-left">
         <!-- Main Headline -->
-        <div class="home-slogan home-slogan--hero">
+        <div class="home-slogan home-slogan--hero mx-auto xl:mx-0">
           <img class="home-slogan__art" src="/home-peeking-student.webp" alt="" aria-hidden="true" width="1200" height="675" fetchpriority="low" decoding="async" style="display:none" />
           <h1 class="hero-headline text-[var(--ink)]">
-            A Sanctuary for<br class="hidden sm:inline" /> Young Minds
+            A Sanctuary for<br /> Young Minds
           </h1>
         </div>
 
         <!-- Structured Vertical Offerings -->
         <ul
           aria-label="Core offerings"
-          class="mt-9 lg:mt-10 space-y-5 lg:space-y-[22px]"
+          class="mt-8 sm:mt-9 xl:mt-10 space-y-4 sm:space-y-5 xl:space-y-[22px] mx-auto w-fit text-left xl:mx-0"
         >
           <li class="flex items-center gap-3.5 text-[18px] sm:text-[19px] font-medium leading-snug text-[var(--ink)]">
             <svg
@@ -87,12 +87,12 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${prefilledMessage}`;
         </ul>
 
         <!-- Primary CTA (WhatsApp) -->
-        <div class="mt-9 lg:mt-10">
+        <div class="mt-8 sm:mt-9 xl:mt-10 flex justify-center xl:block">
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="min-h-[48px] px-6 inline-flex items-center justify-center gap-2 rounded-full font-medium w-full sm:w-auto bg-[var(--brand-green)] text-[var(--accent-sage-fg)] hover:bg-[var(--accent-sage-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-green)] transition-colors"
+            class="min-h-[48px] px-6 inline-flex items-center justify-center gap-2 rounded-full font-medium w-auto bg-[var(--brand-green)] text-[var(--accent-sage-fg)] hover:bg-[var(--accent-sage-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-green)] transition-colors"
           >
             <svg
               class="h-5 w-5 fill-current"
@@ -106,8 +106,8 @@ const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${prefilledMessage}`;
         </div>
       </div>
 
-      <!-- Right Column: Visual Slot (Takes 5 cols on lg) -->
-      <div class="order-2 lg:order-2 lg:col-span-5 flex items-center justify-center relative">
+      <!-- Right Column: Visual Slot (Takes 5 cols on xl) -->
+      <div class="order-2 xl:order-2 xl:col-span-5 flex items-center justify-center relative">
         <div class="home-hero-orb">
           <LiquidOrb variant="hero" behavior="split" initial="merged" />
         </div>

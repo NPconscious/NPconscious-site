@@ -134,6 +134,7 @@ const steps = [
               root.dataset.bcState = 'fallback';
             }
           }).catch((error) => {
+            cubeModulePromise = undefined;
             if (canceled || gen !== swapGen || !document.body.contains(root)) return;
             console.error('BinomialCube module failed to load:', error);
             delete root.dataset.bcLoading;

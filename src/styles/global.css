@@ -279,12 +279,10 @@
     width: min(100%, 560px);
   }
 
-  @media (max-width: 819px) {
-    .home-slogan__art { right: -44px; width: 300px; height: 169px; }
-    .home-slogan--hero .home-slogan__art { left: auto; right: -126px; width: 280px; height: 158px; transform: translateY(-50%); clip-path: inset(0 0 0 55%); }
-    .home-slogan--maths .home-slogan__art { top: -54px; right: -170px; left: auto; width: 275px; height: 155px; transform: translateY(-15%); clip-path: inset(8% 0 0 55%); }
-    .home-slogan--computer-science .home-slogan__art { top: 0; left: -280px; right: auto; width: 280px; height: 158px; transform: translateY(-15%); clip-path: inset(18% 55% 0 0); }
-    .home-slogan--career .home-slogan__art { top: -28px; right: -215px; left: auto; width: 240px; height: 135px; transform: none; clip-path: inset(0 0 0 42%); }
+  @media (max-width: 1279px), (hover: none) and (pointer: coarse) {
+    .home-slogan__art {
+      display: none !important;
+    }
   }
 
   @media (max-width: 639px) {
@@ -1004,7 +1002,29 @@
     color: var(--text-muted);
   }
 
-  @media (min-width: 820px) {
+  @media (max-width: 1279px) {
+    .offering-copy {
+      margin-inline: auto;
+      align-items: center;
+      text-align: center;
+    }
+
+    .offering-head--maths,
+    .offering-head--career {
+      align-items: center;
+    }
+
+    .home-slogan {
+      margin-inline: auto;
+    }
+
+    .offering-panel-col {
+      width: min(100%, 560px);
+      margin-inline: auto;
+    }
+  }
+
+  @media (min-width: 1280px) {
     .offering-row {
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     }
