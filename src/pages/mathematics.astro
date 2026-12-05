@@ -9,10 +9,10 @@ import BinomialCube from "../components/BinomialCube.astro";
 >
   <!-- Hero Section: Slogan & Highlights Left + 3D (a+b)³ Binomial Cube Right -->
   <section class="surface-beige overflow-hidden">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:pt-28 lg:pb-16">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 xl:pt-28 xl:pb-16">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-12 items-start">
         <!-- Left Column: Maths Slogan, Structured Highlights & Actions (matches Home 7-col slot) -->
-        <div class="order-1 lg:col-span-7" data-hero-reveal>
+        <div class="order-1 xl:col-span-7 md:text-center xl:text-left" data-hero-reveal>
           <h1 class="maths-hero-headline text-[var(--ink)]">
             Making<br />
             Mathematics<br />
@@ -21,7 +21,7 @@ import BinomialCube from "../components/BinomialCube.astro";
 
           <ul
             aria-label="Mathematics mentorship highlights"
-            class="mt-7 lg:mt-8 space-y-4 lg:space-y-[18px]"
+            class="mt-7 xl:mt-8 space-y-4 xl:space-y-[18px] md:mx-auto md:w-fit md:text-left xl:mx-0"
           >
             <li class="flex items-center gap-3.5 text-[17px] sm:text-[18px] font-medium leading-snug text-[var(--ink)]">
               <svg class="h-[21px] w-[21px] shrink-0 text-[var(--brand-green)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -57,7 +57,7 @@ import BinomialCube from "../components/BinomialCube.astro";
             </li>
           </ul>
 
-          <div class="mt-8 lg:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+          <div class="mt-8 xl:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center md:justify-center xl:justify-start gap-3.5">
             <a
               href="https://wa.me/918011236456?text=Hi%2C%20I%20would%20like%20to%20book%20a%20free%20demo%20session%20for%20my%20child."
               target="_blank"
@@ -79,7 +79,7 @@ import BinomialCube from "../components/BinomialCube.astro";
         </div>
 
         <!-- Right Column: Interactive 3D (a+b)³ Binomial Cube (matches Home 5-col orb slot) -->
-        <div class="order-2 lg:col-span-5 lg:-mt-4" data-hero-reveal>
+        <div class="order-2 xl:col-span-5 xl:-mt-4" data-hero-reveal>
           <BinomialCube layout="stacked" />
         </div>
       </div>

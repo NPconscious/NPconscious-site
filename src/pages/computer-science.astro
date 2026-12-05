@@ -1,5 +1,6 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+import InsideComputer from "../components/InsideComputer.astro";
 
 const SHOW_FILLER_NOTE = true;
 
@@ -10,9 +11,7 @@ const content = {
       "Computer science and programming learning at NPconscious: building technical thinking, structured reasoning, and practical coding skills through small-batch mentorship.", // FILLER
   },
   hero: {
-    heading: "Computer Science & Programming",
-    subtext:
-      "Helping students build foundational technical knowledge, structured reasoning, and practical programming confidence through small-batch, mentor-led learning.", // FILLER
+    heading: "Learn to Build Your Own Logic.",
     primaryLabel: "Share Your Learning Interest",
     primaryHref: "/admission?interest=computer-science",
     secondaryLabel: "Ask on WhatsApp",
@@ -87,33 +86,72 @@ const content = {
 ---
 
 <MainLayout title={content.seo.title} description={content.seo.description}>
-  <!-- Hero Section -->
-  <section class="surface-beige px-5 pt-14 pb-16 sm:pt-20 sm:pb-20 lg:px-8 lg:pt-24 lg:pb-24">
-    <div class="container-nav">
-      <div class="mx-auto max-w-3xl text-center space-y-6">
-        <h1 class="display-h1" data-hero-reveal>
-          {content.hero.heading}
-        </h1>
+  <!-- Hero Section: CS Slogan, Highlights & CTAs Left + 3D Inside a Computer Right -->
+  <section class="surface-beige overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 xl:pt-24 xl:pb-12">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 items-start">
+        <!-- Left Column: CS Headline, Highlights & Actions -->
+        <div class="order-1 xl:col-span-7 md:text-center xl:text-left" data-hero-reveal>
+          <h1 class="cs-hero-headline text-[var(--ink)]">
+            Learn to<br />
+            Build Your<br />
+            Own Logic.
+          </h1>
 
-        <p class="mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-[var(--text-secondary)]" data-hero-reveal>
-          {content.hero.subtext}
-        </p>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2" data-hero-reveal>
-          <a href={content.hero.primaryHref} class="btn-pill-primary w-full sm:w-auto">
-            <span>{content.hero.primaryLabel}</span>
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </a>
-          <a
-            href={content.hero.secondaryHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-pill-secondary w-full sm:w-auto"
+          <ul
+            aria-label="Computer science mentorship highlights"
+            class="mt-7 xl:mt-8 space-y-4 xl:space-y-[18px] md:mx-auto md:w-fit md:text-left xl:mx-0"
           >
-            <span>{content.hero.secondaryLabel}</span>
-          </a>
+            <li class="flex items-center gap-3.5 text-[17px] sm:text-[18px] font-medium leading-snug text-[var(--ink)]">
+              <svg class="h-[21px] w-[21px] shrink-0 text-[#1cb0f6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2" />
+                <rect x="9" y="9" width="6" height="6" />
+                <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+              </svg>
+              <span>From Hardware Architecture to Logic</span>
+            </li>
+            <li class="flex items-center gap-3.5 text-[17px] sm:text-[18px] font-medium leading-snug text-[var(--ink)]">
+              <svg class="h-[21px] w-[21px] shrink-0 text-[#1cb0f6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+              <span>Structured Reasoning &amp; Real Code</span>
+            </li>
+            <li class="flex items-center gap-3.5 text-[17px] sm:text-[18px] font-medium leading-snug text-[var(--ink)]">
+              <svg class="h-[21px] w-[21px] shrink-0 text-[#1cb0f6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+              <span>Small-Batch, Mentor-Led Guidance</span>
+            </li>
+          </ul>
+
+          <div class="mt-8 xl:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center md:justify-center xl:justify-start gap-3.5">
+            <a
+              href={content.hero.primaryHref}
+              class="btn-pill-primary btn-pill-subject btn-pill-subject--computer-science"
+            >
+              <span>{content.hero.primaryLabel}</span>
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+            <a
+              href={content.hero.secondaryHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-pill-secondary"
+            >
+              <span>{content.hero.secondaryLabel}</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive 3D Inside a Computer Explorer -->
+        <div class="order-2 xl:col-span-5 xl:-mt-6" data-hero-reveal>
+          <InsideComputer layout="stacked" />
         </div>
       </div>
     </div>
@@ -192,3 +230,20 @@ const content = {
   </section>
 
 </MainLayout>
+
+<style>
+  .cs-hero-headline {
+    font-size: clamp(2.35rem, 4.1vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-kerning: normal;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  @media (max-width: 639px) {
+    .cs-hero-headline {
+      font-size: clamp(2.1rem, 8.8vw, 2.85rem);
+    }
+  }
+</style>

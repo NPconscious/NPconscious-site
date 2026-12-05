@@ -1,38 +1,81 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+import StudyGlobe from "../components/StudyGlobe.astro";
 ---
 
 <MainLayout
   title="Free Career Guidance"
   description="Free, student-first career counselling for academic choices, career paths, coaching options, and overseas education at NPconscious."
 >
-  <!-- Hero Section -->
-  <section class="surface-beige px-5 pt-14 pb-16 sm:pt-20 sm:pb-20 lg:px-8 lg:pt-24 lg:pb-24">
-    <div class="container-nav">
-      <div class="mx-auto max-w-3xl text-center space-y-6">
-        <h1 class="display-h1" data-hero-reveal>
-          Free Career &amp; Academic Guidance
-        </h1>
+  <!-- Hero Section: Career Guidance Headline & Highlights Left + 3D Study Globe Right -->
+  <section class="surface-beige overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 xl:pt-24 xl:pb-12">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 items-start">
+        <!-- Left Column: Career Slogan, Highlights & Actions -->
+        <div class="order-1 xl:col-span-7 md:text-center xl:text-left" data-hero-reveal>
+          <h1 class="cg-hero-headline text-[var(--ink)]">
+            Free Career<br />
+            &amp; Academic<br />
+            Guidance.
+          </h1>
 
-        <p class="mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-[var(--text-secondary)]" data-hero-reveal>
-          A listen-first space for students and parents to explore academic choices, career directions, coaching options, and overseas education with <strong class="font-semibold text-[var(--text-primary)]">zero counselling charges</strong>.
-        </p>
-
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2" data-hero-reveal>
-          <a href="/admission?interest=career-guidance" class="btn-pill-sage w-full sm:w-auto">
-            <span>Book a Free Guidance Session</span>
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-          </a>
-          <a
-            href="https://wa.me/918011236456?text=Hi%20NPconscious%20team%2C%20I%27d%20like%20to%20book%20a%20free%20career%20guidance%20session."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-pill-secondary w-full sm:w-auto"
+          <ul
+            aria-label="Career guidance highlights"
+            class="mt-7 xl:mt-8 space-y-4 xl:space-y-[18px] md:mx-auto md:w-fit md:text-left xl:mx-0"
           >
-            <span>Message on WhatsApp</span>
-          </a>
+            <li class="flex items-center gap-3.5 text-[17px] sm:text-[18px] font-medium leading-snug text-[var(--ink)]">
+              <svg class="h-[21px] w-[21px] shrink-0 text-[var(--brand-green)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+              </svg>
+              <span>Academic &amp; Stream Choices</span>
+            </li>
+            <li class="flex items-center gap-3.5 text-[17px] sm:text-[18px] font-medium leading-snug text-[var(--ink)]">
+              <svg class="h-[21px] w-[21px] shrink-0 text-[var(--brand-green)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M2 12h20" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+              <span>Study-Abroad Pathways Across 39+ Countries</span>
+            </li>
+            <li class="flex items-center gap-3.5 text-[17px] sm:text-[18px] font-medium leading-snug text-[var(--ink)]">
+              <svg class="h-[21px] w-[21px] shrink-0 text-[var(--brand-green)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+              <span>Honest Coaching &amp; Budget Comparison</span>
+            </li>
+            <li class="flex items-center gap-3.5 text-[17px] sm:text-[18px] font-medium leading-snug text-[var(--ink)]">
+              <svg class="h-[21px] w-[21px] shrink-0 text-[var(--brand-green)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              <span>1-on-1 Listen-First — Zero Counselling Fees</span>
+            </li>
+          </ul>
+
+          <div class="mt-8 xl:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center md:justify-center xl:justify-start gap-3.5">
+            <a
+              href="/admission?interest=career-guidance"
+              class="btn-pill-primary btn-pill-subject btn-pill-subject--career"
+            >
+              <span>Book a Free Guidance Session</span>
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+            <a
+              href="https://wa.me/918011236456?text=Hi%20NPconscious%20team%2C%20I%27d%20like%20to%20book%20a%20free%20career%20guidance%20session."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-pill-secondary"
+            >
+              <span>Message on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive 3D Study Abroad Globe -->
+        <div class="order-2 xl:col-span-5 xl:-mt-6" data-hero-reveal>
+          <StudyGlobe layout="stacked" />
         </div>
       </div>
     </div>
@@ -143,3 +186,20 @@ import MainLayout from "../layouts/MainLayout.astro";
   </section>
 
 </MainLayout>
+
+<style>
+  .cg-hero-headline {
+    font-size: clamp(2.35rem, 4.1vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-kerning: normal;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  @media (max-width: 639px) {
+    .cg-hero-headline {
+      font-size: clamp(2.1rem, 8.8vw, 2.85rem);
+    }
+  }
+</style>
