@@ -94,6 +94,7 @@
 }
 
 @layer components {
+
   /* Typography Roles */
   .display-h1 {
     font-size: var(--text-h1-size);
@@ -135,7 +136,7 @@
     margin-inline: auto;
   }
 
-  /* Alternating Sanctuary Surfaces with unified clean white grid background */
+  /* Alternating Sanctuary Surfaces with unified clean white grid background **/
   .surface-beige {
     background-color: transparent;
   }
@@ -226,12 +227,15 @@
     opacity: 1;
   }
 
-  .home-slogan > :not(img) {
+  .home-slogan> :not(img) {
     position: relative;
     z-index: 1;
   }
 
-  .home-slogan--hero { width: max-content; }
+  .home-slogan--hero {
+    width: max-content;
+  }
+
   .home-slogan--hero .home-slogan__art {
     left: -365px;
     right: auto;
@@ -280,7 +284,9 @@
   }
 
   @media (max-width: 819px) {
-    .home-slogan__art { display: none !important; }
+    .home-slogan__art {
+      display: none !important;
+    }
   }
 
   @media (max-width: 639px) {
@@ -656,7 +662,7 @@
   }
 
   /* Internal lens grid: larger + offset from page 22px grid, displaced via SVG filter, faded toward edges */
-  .offer-panel--liquid > .lens {
+  .offer-panel--liquid>.lens {
     position: absolute;
     inset: 0;
     z-index: -1;
@@ -786,7 +792,7 @@
     justify-content: stretch;
   }
 
-  .vc-bottom-slot > * {
+  .vc-bottom-slot>* {
     grid-area: 1 / 1;
     justify-self: start;
   }
@@ -904,10 +910,12 @@
   }
 
   @keyframes vc-nudge-down {
+
     0%,
     100% {
       transform: translateY(0);
     }
+
     50% {
       transform: translateY(6px);
     }
@@ -1050,12 +1058,13 @@
       filter: blur(20px);
     }
 
-    .offer-panel--liquid > .lens {
+    .offer-panel--liquid>.lens {
       opacity: 0.7;
     }
   }
 
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+
     .offer-panel,
     .offer-panel--liquid {
       background: var(--bg-secondary);
@@ -1065,12 +1074,13 @@
 
     .offer-panel::before,
     .offer-panel--liquid::after,
-    .offer-panel--liquid > .lens {
+    .offer-panel--liquid>.lens {
       display: none;
     }
   }
 
   @media (prefers-reduced-transparency: reduce) {
+
     .offer-panel,
     .offer-panel--liquid {
       background: var(--bg-secondary);
@@ -1080,7 +1090,7 @@
 
     .offer-panel::before,
     .offer-panel--liquid::after,
-    .offer-panel--liquid > .lens {
+    .offer-panel--liquid>.lens {
       display: none;
     }
   }
@@ -1092,6 +1102,7 @@
     opacity: 0;
     transform: translateY(6px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -1103,6 +1114,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   body,
   .brand-logo-chip,
   #theme-toggle,
