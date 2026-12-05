@@ -283,7 +283,7 @@
     width: min(100%, 560px);
   }
 
-  @media (max-width: 819px) {
+  @media (max-width: 1279px), (hover: none) and (pointer: coarse) {
     .home-slogan__art {
       display: none !important;
     }
@@ -1008,7 +1008,29 @@
     color: var(--text-muted);
   }
 
-  @media (min-width: 820px) {
+  @media (max-width: 1279px) {
+    .offering-copy {
+      margin-inline: auto;
+      align-items: center;
+      text-align: center;
+    }
+
+    .offering-head--maths,
+    .offering-head--career {
+      align-items: center;
+    }
+
+    .home-slogan {
+      margin-inline: auto;
+    }
+
+    .offering-panel-col {
+      width: min(100%, 560px);
+      margin-inline: auto;
+    }
+  }
+
+  @media (min-width: 1280px) {
     .offering-row {
       grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     }

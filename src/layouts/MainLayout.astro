@@ -203,7 +203,7 @@ const navItems = [
         </a>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden lg:flex items-center gap-1 text-sm" aria-label="Primary navigation">
+        <nav class="hidden xl:flex items-center gap-1 text-sm" aria-label="Primary navigation">
           {
             navItems.map((item) => (
               <a
@@ -276,7 +276,7 @@ const navItems = [
             type="button"
             aria-controls="mobile-navigation"
             aria-expanded="false"
-            class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated-soft)] text-[var(--text-primary)] transition hover:bg-[var(--bg-sand-soft)] lg:hidden cursor-pointer"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated-soft)] text-[var(--text-primary)] transition hover:bg-[var(--bg-sand-soft)] xl:hidden cursor-pointer"
           >
             <span class="sr-only">Open navigation menu</span>
             <svg
@@ -299,13 +299,13 @@ const navItems = [
     <!-- Mobile Nav Overlay -->
     <div
       id="mobile-nav-overlay"
-      class="fixed inset-0 z-40 bg-black/35 backdrop-blur-[2px] lg:hidden"
+      class="fixed inset-0 z-40 bg-black/35 backdrop-blur-[2px] xl:hidden"
     ></div>
 
     <!-- Mobile Navigation Drawer -->
     <aside
       id="mobile-navigation"
-      class="fixed inset-y-0 right-0 z-50 flex w-full max-w-xs flex-col overflow-y-auto border-l border-[var(--border-subtle)] bg-[var(--bg-primary)] p-6 shadow-2xl lg:hidden"
+      class="fixed inset-y-0 right-0 z-50 flex w-full max-w-xs flex-col overflow-y-auto border-l border-[var(--border-subtle)] bg-[var(--bg-primary)] p-6 shadow-2xl xl:hidden"
       aria-label="Mobile navigation"
     >
       <div class="mb-7 flex items-center justify-between">
@@ -438,18 +438,18 @@ const navItems = [
         <div class="container-feature">
 
           <!-- Bottom Bar -->
-          <div class="mt-0 flex flex-col gap-4 border-t border-[#3ca500] pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <p class="text-[13px] font-normal text-[var(--text-secondary)]">
+          <div class="mt-0 flex flex-col gap-4 border-t border-[#348f00] pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <p class="text-[13px] font-medium text-[#13330f]">
               © 2026 NPconscious&trade;. All rights reserved.
             </p>
             <div class="flex items-center justify-between gap-4 sm:justify-end">
-              <p class="text-[13px] font-normal text-[var(--text-muted)]">
+              <p class="text-[13px] font-medium text-[#13330f]">
                 Built with Curiosity &amp; Rigor
               </p>
               <a
                 href="#top"
                 aria-label="Back to top"
-                class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated-soft)] text-[var(--text-primary)] transition-colors hover:border-[var(--accent-sage)] hover:bg-[var(--accent-sage)] hover:text-[var(--accent-sage-fg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-sage)]"
+                class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#2d7f00] bg-[#e9ffd8] text-[#13330f] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#13330f]"
               >
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M12 19V5" />

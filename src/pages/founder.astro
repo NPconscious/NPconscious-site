@@ -1,27 +1,29 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
+import GrowingMind from "../components/GrowingMind.astro";
 ---
 
 <MainLayout
   title="Our Vision & Philosophy"
   description="Why NPconscious exists as A Sanctuary for Young Minds: combining emotional safety, curiosity-first learning, and guidance across Mathematics, Computer Science, and free Career Guidance."
 >
-  <!-- Hero Section: Warm Beige -->
-  <section class="surface-beige px-5 pt-12 pb-16 sm:pt-16 sm:pb-20 lg:px-8 lg:pt-20 lg:pb-24">
-    <div class="container-feature">
-      <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+  <!-- Hero Section: Vision Headline Left + 3D Thinker vs Test-Taker Scene Right -->
+  <section class="surface-beige overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 xl:pt-24 xl:pb-12">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 xl:gap-10 items-start">
         <!-- Left Hero Content -->
-        <div class="space-y-6 lg:col-span-7">
-          <h1 class="display-h1" data-hero-reveal>
+        <div class="order-1 xl:col-span-7 md:text-center xl:text-left" data-hero-reveal>
+          <h1 class="vision-hero-headline text-[var(--ink)]">
             Building Thinkers,<br />
-            Not Just Test-Takers
+            Not Just<br />
+            Test-Takers.
           </h1>
 
-          <p class="max-w-2xl text-base sm:text-lg leading-relaxed text-[var(--text-secondary)]" data-hero-reveal>
+          <p class="mt-5 max-w-xl md:mx-auto xl:mx-0 text-base sm:text-lg leading-relaxed text-[var(--text-secondary)]">
             NPconscious began by helping students rediscover mathematics. Today, we are growing into <strong class="font-semibold text-[var(--text-primary)]">A Sanctuary for Young Minds</strong>, a student-friendly space for Mathematics, Computer Science, and free Career Guidance.
           </p>
 
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1" data-hero-reveal>
+          <div class="mt-7 xl:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center md:justify-center xl:justify-start gap-3.5">
             <a
               href="https://wa.me/918011236456?text=Hi%20Nikhil%2C%20I%20would%20love%20to%20connect%20and%20learn%20more%20about%20NPconscious."
               target="_blank"
@@ -45,25 +47,14 @@ import MainLayout from "../layouts/MainLayout.astro";
             <!--/email_off-->
           </div>
 
-          <p class="text-xs font-medium text-[var(--text-muted)] pt-1" data-hero-reveal>
+          <p class="mt-5 text-xs font-medium text-[var(--text-muted)]">
             Nikhil Parag · Information Science Engineer · Ex-Bhanzu, Airbnb, Concentrix
           </p>
         </div>
 
-        <!-- Right Visual -->
-        <div class="lg:col-span-5" data-hero-reveal>
-          <div class="overflow-hidden rounded-[24px] border border-[var(--border-subtle)] bg-[var(--bg-primary)]">
-            <img
-              src="/vision.webp"
-              alt="NPconscious learner-focused vision"
-              class="w-full h-auto object-cover"
-              width="1024"
-              height="683"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-            />
-          </div>
+        <!-- Right Visual: Interactive 3D GrowingMind Terrariums -->
+        <div class="order-2 xl:col-span-5 xl:-mt-6" data-hero-reveal>
+          <GrowingMind layout="stacked" />
         </div>
       </div>
     </div>
@@ -162,3 +153,20 @@ import MainLayout from "../layouts/MainLayout.astro";
   </section>
 
 </MainLayout>
+
+<style>
+  .vision-hero-headline {
+    font-size: clamp(2.35rem, 4.1vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-kerning: normal;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  @media (max-width: 639px) {
+    .vision-hero-headline {
+      font-size: clamp(2.1rem, 8.8vw, 2.85rem);
+    }
+  }
+</style>

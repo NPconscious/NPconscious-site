@@ -1,0 +1,635 @@
+---
+interface Props {
+  layout?: 'split' | 'stacked';
+  class?: string;
+}
+
+const { layout = 'split', class: className = '' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const DEST_CHIPS = [
+  { step: 0, label: 'Globe',  color: '#1cb0f6' },
+  { step: 1, label: 'India',  color: '#f28c28' },
+  { step: 2, label: 'USA',    color: '#1f7edc' },
+  { step: 3, label: 'Europe', color: '#58cc02' },
+];
+---
+
+<section
+  class:list={['sg', layout === 'stacked' && 'sg--stacked', className]}
+  aria-label="Interactive 3D study abroad globe"
+  data-study-globe
+  data-sg-state="loading"
+  data-base={base}
+>
+  <div class="sg__stage">
+    <div class="sg__canvas" data-canvas role="img" aria-label="Interactive 3D Earth — drag to rotate, tap North America or Europe to inspect study destinations"></div>
+
+    <div class="sg__skeleton" aria-hidden="true">
+      <div class="sg__skeleton-shadow"></div>
+      <svg class="sg__skeleton-globe" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="sg__sk-ring" cx="100" cy="100" r="76" />
+        <ellipse class="sg__sk-meridian" cx="100" cy="100" rx="34" ry="76" />
+        <ellipse class="sg__sk-meridian" cx="100" cy="100" rx="60" ry="76" />
+        <path class="sg__sk-lat" d="M27 76 H173 M24 100 H176 M27 124 H173" />
+      </svg>
+      <span class="sg__skeleton-text" data-sg-progress>Loading 3D globe…</span>
+    </div>
+
+    <aside class="sg__panel" data-panel hidden aria-live="polite">
+      <button type="button" class="sg__close" data-close aria-label="Close country details">&times;</button>
+      <span class="sg__tag" data-tag></span>
+      <h3 class="sg__name" data-name></h3>
+
+      <div class="sg__section">
+        <h4>Why study here</h4>
+        <p data-why></p>
+      </div>
+
+      <div class="sg__section">
+        <h4>Top universities</h4>
+        <ul data-uni></ul>
+      </div>
+
+      <div class="sg__section">
+        <h4>Popular fields</h4>
+        <p data-fields></p>
+      </div>
+    </aside>
+
+    <div class="sg__zoom" aria-label="Globe zoom controls">
+      <button type="button" class="sg__zoom-btn" data-zoom-in aria-label="Zoom in">+</button>
+      <button type="button" class="sg__zoom-btn" data-zoom-out aria-label="Zoom out">&minus;</button>
+    </div>
+
+    <p class="sg__hint" data-hint>Tap globe or pick a region</p>
+  </div>
+
+  <div class="sg__controls-panel">
+    <div class="sg__chips" role="group" aria-label="Study abroad countries and regions">
+      {DEST_CHIPS.map((chip) => (
+        <button
+          type="button"
+          class="sg-chip"
+          data-chip
+          data-go-step={String(chip.step)}
+          data-state={chip.step === 0 ? 'active' : 'on'}
+          style={`--chip-c: ${chip.color}`}
+        >
+          {chip.label}
+        </button>
+      ))}
+    </div>
+
+    <div class="sg__controls">
+      <div class="sg__btns">
+        <button type="button" class="sg__btn" data-back disabled>Back</button>
+        <button type="button" class="sg__btn sg__btn--primary" data-next>Next</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Dynamic import keeps globe.gl + GeoJSON + textures out of unrelated routes.
+  // Defers loading until near the viewport and browser idle time.
+  let studyGlobePromise: Promise<typeof import('../scripts/study-globe')> | undefined;
+  const cleanups: Array<() => void> = [];
+  let swapGen = 0;
+
+  function scheduleMount(cb: () => void) {
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(cb, { timeout: 140 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const rafId = window.requestAnimationFrame(cb);
+    return () => window.cancelAnimationFrame(rafId);
+  }
+
+  function boot() {
+    const roots = Array.from(document.querySelectorAll<HTMLElement>('[data-study-globe]')).filter(
+      (el) => !(el as any).__sg && el.dataset.sgLoading !== '1'
+    );
+    if (roots.length === 0) return;
+
+    const gen = ++swapGen;
+    roots.forEach((el) => {
+      el.dataset.sgLoading = '1';
+
+      let canceled = false;
+      let observer: IntersectionObserver | undefined;
+      let cancelSchedule = () => {};
+      const cancelWait = () => {
+        canceled = true;
+        observer?.disconnect();
+        cancelSchedule();
+        delete el.dataset.sgLoading;
+      };
+      cleanups.push(cancelWait);
+
+      const load = () => {
+        if (canceled || gen !== swapGen) return;
+        cancelSchedule = scheduleMount(async () => {
+          if (canceled || gen !== swapGen || !el.isConnected) return;
+          try {
+            studyGlobePromise ??= import('../scripts/study-globe');
+            const { mountStudyGlobe } = await studyGlobePromise;
+            if (canceled || gen !== swapGen || !el.isConnected) return;
+            delete el.dataset.sgLoading;
+            cleanups.push(mountStudyGlobe(el));
+          } catch (err) {
+            studyGlobePromise = undefined;
+            delete el.dataset.sgLoading;
+            if (!canceled && gen === swapGen) {
+              el.dataset.sgState = 'fallback';
+              console.warn('[StudyGlobe] Module failed to load:', err);
+            }
+          }
+        });
+      };
+
+      if ('IntersectionObserver' in window) {
+        observer = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              observer?.disconnect();
+              observer = undefined;
+              load();
+            }
+          },
+          { rootMargin: '180px' }
+        );
+        observer.observe(el);
+      } else {
+        load();
+      }
+    });
+  }
+
+  boot();
+  document.addEventListener('astro:page-load', boot);
+  document.addEventListener('astro:before-swap', () => {
+    swapGen++;
+    cleanups.splice(0).forEach((fn) => fn());
+    document.querySelectorAll<any>('[data-study-globe]').forEach((el) => el.__sg?.dispose());
+  });
+</script>
+
+<style>
+  .sg {
+    --sg-text: var(--text-primary, #4b4b4b);
+    --sg-muted: var(--text-muted, #777777);
+    --sg-surface: var(--bg-primary, #ffffff);
+    --sg-border: var(--border-subtle, rgba(75, 75, 75, 0.12));
+
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2.5rem);
+    align-items: center;
+    color: var(--sg-text);
+    font-family: var(--font-sans);
+  }
+
+  .sg--stacked {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .sg__stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .sg__canvas {
+    position: relative;
+    width: 100%;
+    height: clamp(260px, 34vw, 420px);
+    cursor: grab;
+  }
+  .sg__canvas:active {
+    cursor: grabbing;
+  }
+  .sg--stacked .sg__canvas {
+    height: clamp(295px, 29vw, 390px);
+  }
+
+  .sg__canvas :global(.sg__gl) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 320ms ease-out;
+  }
+  .sg[data-sg-state='ready'] .sg__canvas :global(.sg__gl) {
+    opacity: 1;
+  }
+
+  /* Circular wireframe skeleton matching LiquidOrb while globe data/textures load */
+  .sg__skeleton {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    pointer-events: none;
+    transition: opacity 260ms ease-out, visibility 0s;
+  }
+  .sg[data-sg-state='ready'] .sg__skeleton {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 260ms ease-out, visibility 0s 260ms;
+  }
+  .sg__skeleton-shadow {
+    position: absolute;
+    bottom: 11%;
+    width: 46%;
+    height: 9%;
+    border-radius: 50%;
+    filter: blur(10px);
+    background: color-mix(in srgb, var(--sg-muted) 22%, transparent);
+    animation: sg-sk-shadow 2s ease-in-out infinite;
+  }
+  .sg__skeleton-globe {
+    width: min(64%, 240px);
+    height: auto;
+    animation: sg-sk-float 2.1s ease-in-out infinite;
+  }
+  .sg__sk-ring {
+    fill: color-mix(in srgb, #58cc02 10%, var(--sg-surface));
+    stroke: color-mix(in srgb, #58cc02 45%, transparent);
+    stroke-width: 1.75;
+    animation: sg-sk-pulse 1.8s ease-in-out infinite;
+  }
+  .sg__sk-meridian,
+  .sg__sk-lat {
+    stroke: color-mix(in srgb, #1cb0f6 38%, transparent);
+    stroke-width: 1.25;
+    fill: none;
+  }
+  .sg__skeleton-text {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--sg-muted);
+  }
+  .sg[data-sg-state='fallback'] .sg__skeleton-globe,
+  .sg[data-sg-state='fallback'] .sg__skeleton-shadow,
+  .sg[data-sg-state='fallback'] .sg__sk-ring {
+    animation: none;
+  }
+
+  @keyframes sg-sk-pulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+  @keyframes sg-sk-float {
+    0%, 100% { transform: translateY(-4px); }
+    50% { transform: translateY(4px); }
+  }
+  @keyframes sg-sk-shadow {
+    0%, 100% { transform: scale(0.92); opacity: 0.65; }
+    50% { transform: scale(1.04); opacity: 1; }
+  }
+
+  .sg__hint {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    margin: 0;
+    padding: 0.28rem 0.85rem;
+    white-space: nowrap;
+    pointer-events: none;
+    border-radius: 999px;
+    border: 1px solid var(--sg-border);
+    background: color-mix(in srgb, var(--sg-surface) 90%, transparent);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--sg-muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-subtle);
+    transition: opacity 0.3s ease, visibility 0s;
+  }
+  .sg__hint :global(b) {
+    color: #389d00;
+    font-weight: 600;
+  }
+  :global(.dark) .sg__hint :global(b) {
+    color: #6add12;
+  }
+  .sg__hint.is-gone {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0s 0.3s;
+  }
+
+  /* Floating Country Info Card inside top-right corner */
+  .sg__panel {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    z-index: 5;
+    width: min(226px, 56%);
+    max-height: calc(100% - 14px);
+    overflow-y: auto;
+    padding: 0.56rem 0.72rem;
+    border-radius: 0.85rem;
+    background: color-mix(in srgb, var(--sg-surface) 93%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1.5px solid color-mix(in srgb, #58cc02 52%, var(--sg-border));
+    box-shadow:
+      0 10px 26px rgba(15, 23, 42, 0.12),
+      inset 3px 0 0 #58cc02;
+    text-align: left;
+    scrollbar-width: thin;
+  }
+  .sg__panel[hidden] {
+    display: none;
+  }
+  .sg__close {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--sg-muted);
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .sg__close:hover {
+    color: var(--sg-text);
+    background: color-mix(in srgb, var(--sg-muted) 12%, transparent);
+  }
+  .sg__tag {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #389d00;
+    margin-bottom: 0.1rem;
+  }
+  :global(.dark) .sg__tag {
+    color: #6add12;
+  }
+  .sg__name {
+    margin: 0;
+    padding-right: 1.4rem;
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--sg-text);
+  }
+  .sg__section {
+    margin-top: 0.45rem;
+  }
+  .sg__section h4 {
+    margin: 0 0 0.12rem;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--sg-muted);
+  }
+  .sg__section p,
+  .sg__section ul {
+    margin: 0;
+    font-size: 0.77rem;
+    line-height: 1.38;
+    color: var(--sg-text);
+  }
+  .sg__section ul {
+    padding-left: 1rem;
+  }
+
+  /* Bottom interactive chips + Next/Back panel */
+  .sg__controls-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+  }
+  .sg--stacked .sg__controls-panel {
+    width: 100%;
+    max-width: 520px;
+    margin-inline: auto;
+    align-items: center;
+    text-align: center;
+  }
+
+  .sg__chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.28rem 0.3rem;
+  }
+  .sg-chip {
+    appearance: none;
+    border: 1px solid var(--sg-border);
+    background: color-mix(in srgb, var(--sg-surface) 88%, transparent);
+    color: var(--sg-text);
+    font: 600 0.74rem/1 var(--font-sans);
+    padding: 0.34rem 0.56rem;
+    min-height: 29px;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--chip-c, #58cc02) 55%, transparent);
+    transition: opacity 0.25s ease, transform 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .sg-chip:hover {
+      background: color-mix(in srgb, var(--chip-c, #58cc02) 12%, var(--sg-surface));
+      border-color: color-mix(in srgb, var(--chip-c, #58cc02) 45%, transparent);
+      transform: translateY(-1px);
+    }
+  }
+  .sg-chip:active {
+    transform: scale(0.96);
+  }
+  .sg-chip:focus-visible {
+    outline: 2px solid #58cc02;
+    outline-offset: 2px;
+  }
+  .sg-chip[data-state='dim'] {
+    opacity: 0.44;
+  }
+  .sg-chip[data-state='on'] {
+    opacity: 1;
+  }
+  .sg-chip[data-state='active'] {
+    opacity: 1;
+    transform: scale(1.06);
+    border-color: var(--chip-c, #58cc02);
+    background: color-mix(in srgb, var(--chip-c, #58cc02) 16%, var(--sg-surface));
+    box-shadow: inset 0 -3px 0 var(--chip-c, #58cc02);
+  }
+
+  .sg__zoom {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .sg__zoom-btn {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1px solid var(--sg-border);
+    background: color-mix(in srgb, var(--sg-surface) 90%, transparent);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--sg-text);
+    font: 600 1.05rem/1 var(--font-sans);
+    cursor: pointer;
+    box-shadow: var(--shadow-subtle);
+    transition: transform 100ms ease, background-color 150ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .sg__zoom-btn:hover {
+      background: var(--btn-secondary-hover, #f2f8ee);
+      transform: translateY(-1px);
+    }
+  }
+  .sg__zoom-btn:active {
+    transform: scale(0.95);
+  }
+  .sg__zoom-btn:focus-visible {
+    outline: 2px solid #58cc02;
+    outline-offset: 2px;
+  }
+
+  .sg__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    width: 100%;
+    margin-top: 0.05rem;
+  }
+  .sg__btns {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .sg__btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.55rem 1.35rem;
+    border-radius: 9999px;
+    border: 1px solid var(--sg-border);
+    background: var(--btn-secondary-bg, #ffffff);
+    color: var(--sg-text);
+    box-shadow: 0 3px 0 0 var(--btn-secondary-lip, rgba(75, 75, 75, 0.18));
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 100ms ease-out, box-shadow 100ms ease-out, background-color 150ms ease-out;
+  }
+  .sg__btn--primary {
+    background: #58cc02;
+    border-color: transparent;
+    color: #173a13;
+    box-shadow: 0 3px 0 0 #389d00;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .sg__btn:not(:disabled):hover {
+      background: var(--btn-secondary-hover, #f2f8ee);
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 0 var(--btn-secondary-lip, rgba(75, 75, 75, 0.18));
+    }
+    .sg__btn--primary:not(:disabled):hover {
+      background: #6add12;
+      box-shadow: 0 2px 0 0 #389d00;
+    }
+  }
+  .sg__btn:not(:disabled):active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 0 var(--btn-secondary-lip, rgba(75, 75, 75, 0.18));
+  }
+  .sg__btn--primary:not(:disabled):active {
+    box-shadow: 0 1px 0 0 #389d00;
+  }
+  .sg__btn:disabled {
+    opacity: 0.42;
+    cursor: default;
+    box-shadow: none;
+  }
+  .sg__btn:focus-visible {
+    outline: 2px solid #58cc02;
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 1279px) {
+    .sg--stacked .sg__canvas {
+      height: clamp(305px, 44vw, 395px);
+    }
+    .sg--stacked .sg__controls-panel {
+      max-width: 560px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .sg {
+      grid-template-columns: 1fr;
+    }
+    .sg__canvas,
+    .sg--stacked .sg__canvas {
+      height: clamp(285px, 74vw, 355px);
+    }
+    .sg-chip {
+      min-height: 34px;
+      padding: 0.34rem 0.65rem;
+      font-size: 0.76rem;
+    }
+    .sg__panel {
+      width: min(204px, 58%);
+      padding: 0.48rem 0.62rem;
+    }
+    .sg__name {
+      font-size: 0.88rem;
+    }
+    .sg__section p,
+    .sg__section ul {
+      font-size: 0.72rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sg-chip,
+    .sg__btn {
+      transition: none;
+      transform: none;
+    }
+    .sg__skeleton-globe,
+    .sg__skeleton-shadow,
+    .sg__sk-ring {
+      animation: none;
+      transform: none;
+    }
+    .sg__skeleton,
+    .sg__canvas :global(.sg__gl) {
+      transition: opacity 0.15s ease;
+    }
+  }
+</style>

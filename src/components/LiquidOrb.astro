@@ -92,6 +92,9 @@ const careerMode = variant === 'career';
       </span>
     )}
   </div>
+  {!revealMode && (
+    <button type="button" class="lo-hint" data-lo-hint>Click me</button>
+  )}
 </div>
 
 <style>
@@ -385,6 +388,51 @@ const careerMode = variant === 'career';
     }
   }
 
+  /* Frosted pill cue beneath the LiquidOrb matching Maths, CS, Career & Vision */
+  .lo-hint {
+    position: relative;
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: -0.75rem auto 0;
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle, rgba(75, 75, 75, 0.12));
+    background: color-mix(in srgb, var(--bg-primary, #ffffff) 90%, transparent);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--text-muted, #777777);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.2;
+    box-shadow: var(--shadow-subtle);
+    cursor: pointer;
+    transition: opacity 0.3s ease, visibility 0s, transform 120ms ease, background-color 150ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .lo-hint:hover {
+      background: var(--bg-primary, #ffffff);
+      color: var(--text-primary, #4b4b4b);
+      transform: translateY(-1px);
+    }
+  }
+  .lo-hint:active {
+    transform: scale(0.96);
+  }
+  .lo-hint:focus-visible {
+    outline: 2px solid var(--lo-label-fg, #58cc02);
+    outline-offset: 2px;
+  }
+  .lo-stage[data-split="true"] + .lo-hint,
+  .lo-stage.lo-fallback + .lo-hint {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0s 0.3s;
+  }
+
   /* Water press & wake ripples (created in JS, so it needs :global) */
   .lo-stage :global(.lo-ripple) {
     position: absolute; z-index: 3; width: 42%; height: 8%; translate: -50% -50%;
@@ -666,12 +714,17 @@ const careerMode = variant === 'career';
       spawnRipple(e.clientX - r.left, r.height * 0.84, false);
     };
 
+    const hintBtn = root.querySelector('[data-lo-hint]');
+    const onHintClick = () => { stage.click(); };
+    hintBtn?.addEventListener('click', onHintClick);
+
     stage.addEventListener('pointerenter', onEnter);
     stage.addEventListener('pointermove', onMove);
     stage.addEventListener('pointerleave', onLeave);
     stage.addEventListener('pointerdown', onDown);
     stage.addEventListener('keydown', quiet);
     return () => {
+      hintBtn?.removeEventListener('click', onHintClick);
       stage.removeEventListener('pointerenter', onEnter);
       stage.removeEventListener('pointermove', onMove);
       stage.removeEventListener('pointerleave', onLeave);
@@ -735,6 +788,7 @@ const careerMode = variant === 'career';
               cleanups.push(mountStaticFallback(root));
             }
           }).catch((error) => {
+            orbModulePromise = undefined;
             if (canceled || gen !== swapGen || !document.body.contains(root)) return;
             console.error('Liquid orb module failed to load:', error);
             root.dataset.loReady = '1';
