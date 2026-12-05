@@ -280,11 +280,41 @@
   }
 
   @media (max-width: 819px) {
-    .home-slogan__art { right: -44px; width: 300px; height: 169px; }
-    .home-slogan--hero .home-slogan__art { left: auto; right: -126px; width: 280px; height: 158px; transform: translateY(-50%); clip-path: inset(0 0 0 55%); }
-    .home-slogan--maths .home-slogan__art { top: -54px; right: -170px; left: auto; width: 275px; height: 155px; transform: translateY(-15%); clip-path: inset(8% 0 0 55%); }
-    .home-slogan--computer-science .home-slogan__art { top: 0; left: -280px; right: auto; width: 280px; height: 158px; transform: translateY(-15%); clip-path: inset(18% 55% 0 0); }
-    .home-slogan--career .home-slogan__art { top: -28px; right: -215px; left: auto; width: 240px; height: 135px; transform: none; clip-path: inset(0 0 0 42%); }
+    .home-slogan,
+    .home-slogan--hero {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .home-slogan__art,
+    .home-slogan--hero .home-slogan__art,
+    .home-slogan--maths .home-slogan__art,
+    .home-slogan--computer-science .home-slogan__art,
+    .home-slogan--career .home-slogan__art {
+      position: relative;
+      inset: auto;
+      align-self: center;
+      width: min(100%, 320px);
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: contain;
+      object-position: center;
+      transform: none;
+      clip-path: none;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .home-slogan__art,
+    .home-slogan--hero .home-slogan__art,
+    .home-slogan--maths .home-slogan__art,
+    .home-slogan--computer-science .home-slogan__art,
+    .home-slogan--career .home-slogan__art {
+      width: min(100%, 280px);
+    }
   }
 
   @media (max-width: 639px) {
